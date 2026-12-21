@@ -1,0 +1,251 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useShop } from "../store";
+import { findProduct, getRelated, formatINR } from "../data/products";
+import ProductCard from "../components/ProductCard";
+import Reveal from "../components/Reveal";
+import { ArrowRight, Check, Heart, Shield, Star, Truck } from "../components/icons";
+
+export default function Product() {
+  const { id } = useParams();
+  const product = findProduct(id);
+  const { addToCart, toggleWishlist, wishlist } = useShop();
+
+  const [size, setSize] = useState("Default");
+  const [qty, setQty] = useState(1);
+  const [activeImg, setActiveImg] = useState(0);
+  const [openAcc, setOpenAcc] = useState(0);
+
+  useEffect(() => {
+    if (product) {
+      setSize(product.sizes ? product.sizes[Math.floor(product.sizes.length / 2)] : "Default");
+    }
+    setQty(1);
+    setActiveImg(0);
+    setOpenAcc(0);
+  }, [id]);
+
+  if (!product) {
+    return (
+      <div className="page">
+        <div className="container">
+          <div className="empty" style={{ marginTop: 40, marginBottom: 90 }}>
+            <h3>Piece not found</h3>
+            <p>This piece may have moved or sold out. Explore the full collection instead.</p>
+            <Link to="/collections" className="btn btn-gold">
+              View All Pieces
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const images = [product.image, ...(product.more || [])];
+  const wished = wishlist.includes(product.id);
+  const badgeText = product.badge || (product.isNew ? "New" : "");
+  const savings = product.compareAt ? product.compareAt - product.price : 0;
+  const related = getRelated(product);
+  const lowStock = product.stock <= 5;
+
+  const accordion = [
+    { title: "Details", body: product.description },
+    {
+      title: "Materials & Care",
+      body: `${product.material}. ${product.care}`,
+    },
+    {
+      title: "Shipping & Returns",
+      body: "Complimentary insured shipping on orders over ₹25,000; otherwise a flat ₹499. Every piece is dispatched from our Jaipur atelier in 1–2 working days and arrives in 3–5 working days. Returns are free within 30 days in original condition.",
+    },
+    {
+      title: "Certificate",
+      body: "Each AURÉA piece ships with a BIS hallmark certificate and a signed authenticity card from our head goldsmith. Diamonds over 0.30 ct include an independent grading report.",
+    },
+  ];
+
+  return (
+    <div className="page">
+      <div className="container">
+        <div className="crumb" style={{ justifyContent: "flex-start" }}>
+          <Link to="/">Home</Link>
+          <i>✦</i>
+          <Link to="/collections">{product.category}</Link>
+          <i>✦</i>
+          <span>{product.name}</span>
+        </div>
+
+        <div className="pdp" style={{ paddingBottom: 90 }}>
+          {/* ---------- Media ---------- */}
+          <div className="pdp-media">
+            <div className="pdp-media-main">
+              {badgeText && <span className="pdp-badge">{badgeText}</span>}
+              <img src={images[activeImg]} alt={product.name} />
+            </div>
+            {images.length > 1 && (
+              <div className="pdp-thumbs">
+                {images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    className={i === activeImg ? "on" : ""}
+                    onClick={() => setActiveImg(i)}
+                    aria-label={`View image ${i + 1}`}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* ---------- Info ---------- */}
+          <div className="pdp-info">
+            <span className="p-cat">{product.category}</span>
+            <h1>{product.name}</h1>
+            <div className="pdp-rating">
+              <span className="p-stars">
+                <Star style={{ width: 13, height: 13 }} /> {product.rating.toFixed(1)}
+              </span>
+              <span>·</span>
+              <span>{product.reviews} reviews</span>
+              <span>·</span>
+              <span>SKU {product.id.slice(0, 6).toUpperCase()}</span>
+            </div>
+
+            <div className="pdp-price-row">
+              <span className="pdp-price">{formatINR(product.price)}</span>
+              {product.compareAt && (
+                <>
+                  <span className="pdp-compare">{formatINR(product.compareAt)}</span>
+                  <span className="pdp-save">Save {formatINR(savings)}</span>
+                </>
+              )}
+            </div>
+
+            <p className="pdp-desc">{product.description}</p>
+
+            <div className="spec-row">
+              {product.specs.map((s) => (
+                <span className="spec" key={s}>
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            {product.sizes && (
+              <div className="size-block">
+                <div className="size-label">
+                  <span>
+                    {product.sizeLabel}
+                    {product.sizeUnit ? ` (${product.sizeUnit})` : ""}
+                  </span>
+                  <button type="button" onClick={() => setOpenAcc(2)}>
+                    Size help
+                  </button>
+                </div>
+                <div className="size-row">
+                  {product.sizes.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      className={`size-btn ${size === s ? "on" : ""}`}
+                      onClick={() => setSize(s)}
+                      aria-pressed={size === s}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                <p className="size-help">{product.sizeHelp}</p>
+              </div>
+            )}
+
+            <div className="buy-row">
+              <div className="qty" aria-label="Quantity">
+                <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                  −
+                </button>
+                <span>{qty}</span>
+                <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(9, q + 1))}>
+                  +
+                </button>
+              </div>
+              <button type="button" className="btn btn-gold" onClick={() => addToCart(product.id, size, qty)}>
+                Add to Bag · {formatINR(product.price * qty)}
+              </button>
+              <button
+                type="button"
+                className={`wish-btn ${wished ? "on" : ""}`}
+                onClick={() => toggleWishlist(product.id)}
+                aria-pressed={wished}
+              >
+                <Heart filled={wished} /> {wished ? "Saved" : "Save"}
+              </button>
+            </div>
+
+            <span className="stock-note">
+              <span className={`stock-dot ${lowStock ? "low" : ""}`} />
+              {lowStock ? `Only ${product.stock} left — made in small batches` : `In stock · ${product.stock} available`}
+            </span>
+
+            <div className="accordion">
+              {accordion.map((a, i) => (
+                <div className={`acc-item ${openAcc === i ? "open" : ""}`} key={a.title}>
+                  <button
+                    type="button"
+                    className="acc-head"
+                    aria-expanded={openAcc === i}
+                    onClick={() => setOpenAcc(openAcc === i ? -1 : i)}
+                  >
+                    {a.title}
+                    <i>+</i>
+                  </button>
+                  <div className="acc-body">
+                    <div>{a.body}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="trust-row">
+              <div>
+                <Truck /> Insured shipping
+              </div>
+              <div>
+                <Shield /> Lifetime care
+              </div>
+              <div>
+                <Check /> 30-day returns
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ---------- Related ---------- */}
+        {related.length > 0 && (
+          <section style={{ paddingBottom: 100 }}>
+            <div className="section-head" style={{ marginBottom: 40 }}>
+              <div className="eyebrow">Complete the look</div>
+              <h2 className="section-title">
+                You may also <em>love</em>
+              </h2>
+            </div>
+            <div className="product-grid">
+              {related.map((p, i) => (
+                <Reveal key={p.id} delay={i * 70}>
+                  <ProductCard product={p} />
+                </Reveal>
+              ))}
+            </div>
+            <div className="section-foot">
+              <Link to="/collections" className="link-arrow">
+                Browse all pieces <ArrowRight style={{ width: 15, height: 15 }} />
+              </Link>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,314 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal";
+import ProductCard from "../components/ProductCard";
+import Newsletter from "../components/Newsletter";
+import { PRODUCTS, CATEGORIES, getAllImages, formatINR } from "../data/products";
+import { MARQUEE, PROMISES, TESTIMONIALS } from "../data/content";
+import {
+  ArrowRight,
+  ArrowLeft,
+  Diamond,
+  Gem,
+  Hand,
+  Shield,
+  Sparkle,
+  Truck,
+  Star,
+} from "../components/icons";
+
+const ICONS = { truck: Truck, shield: Shield, gem: Gem, sparkle: Sparkle };
+
+export default function Home() {
+  const images = getAllImages();
+  const bestsellers = PRODUCTS.filter((p) => p.bestseller).slice(0, 4);
+
+  return (
+    <>
+      {/* ---------- HERO ---------- */}
+      <section className="hero">
+        <div className="hero-bg" style={{ backgroundImage: `url(${images.hero})` }} />
+        <div className="hero-overlay" />
+        <div className="container">
+          <div className="hero-content">
+            <div className="eyebrow fade-up" style={{ animationDelay: "0.05s" }}>
+              Fine Jewellery · Est. 1984
+            </div>
+            <h1 className="hero-title fade-up" style={{ animationDelay: "0.18s" }}>
+              Light, cast
+              <em>in gold.</em>
+            </h1>
+            <p className="hero-sub fade-up" style={{ animationDelay: "0.32s" }}>
+              Hand-finished 18k gold, pearls and ethical diamonds from our Jaipur atelier — jewellery made to be
+              worn every day, and kept for a lifetime.
+            </p>
+            <div className="hero-actions fade-up" style={{ animationDelay: "0.46s" }}>
+              <Link to="/collections" className="btn btn-gold">
+                Explore the Collection
+              </Link>
+              <Link to="/about" className="btn btn-outline">
+                Our Story
+              </Link>
+            </div>
+            <div className="hero-badges fade-up" style={{ animationDelay: "0.6s" }}>
+              <span className="hero-badge">
+                <Diamond /> 18k Solid Gold
+              </span>
+              <span className="hero-badge">
+                <Gem /> Ethical Diamonds
+              </span>
+              <span className="hero-badge">
+                <Hand /> Hand-finished in Jaipur
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="hero-scroll">Scroll</div>
+      </section>
+
+      {/* ---------- MARQUEE ---------- */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...MARQUEE, ...MARQUEE].map((text, i) => (
+            <span className="marquee-item" key={i}>
+              {text} <i>✦</i>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ---------- CATEGORIES ---------- */}
+      <section className="section" id="collections">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div className="eyebrow">The Collections</div>
+              <h2 className="section-title">
+                Find your <em>forever piece</em>
+              </h2>
+              <p className="section-sub">
+                Four families of jewellery, one standard of craft. Every piece is designed in-house and finished by
+                hand.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="cat-grid">
+            {CATEGORIES.map((cat, i) => (
+              <Reveal key={cat.name} delay={i * 90}>
+                <Link to={`/collections?cat=${cat.name}`} className="cat-card" aria-label={`Shop ${cat.name}`}>
+                  <img src={cat.image} alt={cat.name} loading="lazy" />
+                  <div className="cat-shade" />
+                  <div className="cat-info">
+                    <span className="cat-go">
+                      <ArrowRight style={{ width: 16, height: 16 }} />
+                    </span>
+                    <h3>{cat.name}</h3>
+                    <span>{cat.tagline}</span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- BESTSELLERS ---------- */}
+      <section className="section" style={{ paddingTop: 20 }}>
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div className="eyebrow">Most Loved</div>
+              <h2 className="section-title">
+                The pieces everyone <em>asks about</em>
+              </h2>
+              <p className="section-sub">Our bestsellers — chosen by the people who wear them every day.</p>
+            </div>
+          </Reveal>
+          <div className="product-grid">
+            {bestsellers.map((p, i) => (
+              <Reveal key={p.id} delay={i * 80}>
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="section-foot">
+            <Link to="/collections" className="link-arrow">
+              View all pieces <ArrowRight style={{ width: 15, height: 15 }} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- EDITORIAL / ATELIER ---------- */}
+      <section className="section" style={{ paddingTop: 40 }}>
+        <div className="container">
+          <div className="editorial">
+            <Reveal className="editorial-media">
+              <div className="editorial-frame" />
+              <img src={images.editorial} alt="Gold chains in the AURÉA atelier" loading="lazy" />
+              <div className="editorial-tag">
+                <strong>40+</strong>
+                <span>Years at the bench</span>
+              </div>
+            </Reveal>
+            <Reveal className="editorial-body" delay={120}>
+              <div className="eyebrow">The Atelier</div>
+              <h2 className="section-title">
+                Made slowly, <em>worn forever</em>
+              </h2>
+              <p>
+                Our workshop sits in the old jewellers' quarter of Jaipur, where the same families have shaped gold
+                for centuries. We still use the tools they used — and a few new ones.
+              </p>
+              <ul className="feature-list">
+                <li>
+                  <Hand />
+                  <div>
+                    <b>Hand-finishing</b>
+                    <small>Every setting, link and clasp is finished by a master goldsmith.</small>
+                  </div>
+                </li>
+                <li>
+                  <Gem />
+                  <div>
+                    <b>Stones you can trust</b>
+                    <small>Conflict-free diamonds and natural pearls, graded and certified.</small>
+                  </div>
+                </li>
+                <li>
+                  <Shield />
+                  <div>
+                    <b>A lifetime of care</b>
+                    <small>Free polishing, resizing and re-plating, for as long as you own it.</small>
+                  </div>
+                </li>
+              </ul>
+              <Link to="/about" className="link-arrow">
+                Meet the Maison <ArrowRight style={{ width: 15, height: 15 }} />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- HERITAGE BAND ---------- */}
+      <section className="heritage">
+        <div className="hero-bg" style={{ backgroundImage: `url(${images.herit})` }} />
+        <div className="hero-overlay" />
+        <Reveal className="heritage-content">
+          <div className="eyebrow">Since 1984</div>
+          <h2 className="section-title">
+            Three generations of <em>goldsmiths</em>
+          </h2>
+          <p className="section-sub" style={{ marginBottom: 30 }}>
+            From a single bench in Johari Bazaar to a modern maison — the craft has not changed, only the hands it
+            passes through.
+          </p>
+          <Link to="/about" className="btn btn-outline">
+            Discover Our Heritage
+          </Link>
+        </Reveal>
+      </section>
+
+      {/* ---------- PROMISE ---------- */}
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div className="eyebrow">The AURÉA Promise</div>
+              <h2 className="section-title">
+                Luxury, <em>without the worry</em>
+              </h2>
+            </div>
+          </Reveal>
+          <div className="promise-grid">
+            {PROMISES.map((pr, i) => {
+              const Icon = ICONS[pr.icon] || Sparkle;
+              return (
+                <Reveal key={pr.title} delay={i * 80}>
+                  <div className="promise-item">
+                    <div className="promise-icon">
+                      <Icon />
+                    </div>
+                    <h3>{pr.title}</h3>
+                    <p>{pr.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- TESTIMONIALS ---------- */}
+      <Testimonials />
+
+      {/* ---------- NEWSLETTER ---------- */}
+      <Newsletter />
+    </>
+  );
+}
+
+function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const total = TESTIMONIALS.length;
+
+  useEffect(() => {
+    const t = setInterval(() => setIndex((i) => (i + 1) % total), 7000);
+    return () => clearInterval(t);
+  }, [total]);
+
+  const current = TESTIMONIALS[index];
+
+  return (
+    <section className="section" style={{ paddingTop: 20 }}>
+      <div className="container">
+        <Reveal>
+          <div className="testi">
+            <span className="testi-quote-mark">“</span>
+            <div className="testi-slide" key={index}>
+              <div className="testi-stars" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((s) => (
+                  <Star key={s} style={{ width: 13, height: 13, display: "inline", margin: "0 2px" }} />
+                ))}
+              </div>
+              <p className="testi-text">{current.quote}</p>
+              <div className="testi-name">{current.name}</div>
+              <div className="testi-role">{current.role}</div>
+            </div>
+            <div className="testi-nav">
+              <button
+                type="button"
+                className="testi-arrow"
+                aria-label="Previous testimonial"
+                onClick={() => setIndex((i) => (i - 1 + total) % total)}
+              >
+                <ArrowLeft style={{ width: 16, height: 16 }} />
+              </button>
+              <div className="dots">
+                {TESTIMONIALS.map((t, i) => (
+                  <button
+                    key={t.name}
+                    type="button"
+                    className={`dot ${i === index ? "active" : ""}`}
+                    aria-label={`Show testimonial ${i + 1}`}
+                    onClick={() => setIndex(i)}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="testi-arrow"
+                aria-label="Next testimonial"
+                onClick={() => setIndex((i) => (i + 1) % total)}
+              >
+                <ArrowRight style={{ width: 16, height: 16 }} />
+              </button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

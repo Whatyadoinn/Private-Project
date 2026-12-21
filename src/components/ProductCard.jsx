@@ -1,0 +1,56 @@
+import { Link } from "react-router-dom";
+import { useShop } from "../store";
+import { formatINR } from "../data/products";
+import { Heart, Star } from "./icons";
+
+export default function ProductCard({ product }) {
+  const { addToCart, toggleWishlist, wishlist } = useShop();
+  const wished = wishlist.includes(product.id);
+  const defaultSize = product.sizes ? product.sizes[Math.floor(product.sizes.length / 2)] : "Default";
+  const badgeText = product.badge || (product.isNew ? "New" : "");
+
+  return (
+    <article className="p-card">
+      <div className="p-media">
+        <Link to={`/product/${product.id}`} aria-label={product.name}>
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </Link>
+        <div className="p-media-shade" />
+        {badgeText && (
+          <span className={`p-badge ${badgeText.toLowerCase() === "new" ? "new" : ""}`}>{badgeText}</span>
+        )}
+        <button
+          type="button"
+          className={`p-wish ${wished ? "on" : ""}`}
+          onClick={() => toggleWishlist(product.id)}
+          aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-pressed={wished}
+        >
+          <Heart filled={wished} />
+        </button>
+        <div className="p-quick">
+          <button type="button" onClick={() => addToCart(product.id, defaultSize, 1)}>
+            Add to bag — {formatINR(product.price)}
+          </button>
+        </div>
+      </div>
+      <div className="p-info">
+        <span className="p-cat">{product.category}</span>
+        <Link to={`/product/${product.id}`} className="p-name">
+          {product.name}
+        </Link>
+        <p className="p-note">{product.note}</p>
+        <div className="p-foot">
+          <span className="p-price">
+            {formatINR(product.price)}
+            {product.compareAt && <span className="p-compare">{formatINR(product.compareAt)}</span>}
+          </span>
+          <span className="p-stars">
+            <Star filled style={{ width: 12, height: 12 }} /> {product.rating.toFixed(1)}
+            <span>({product.reviews})</span>
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}

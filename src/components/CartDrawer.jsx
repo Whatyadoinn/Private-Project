@@ -1,0 +1,308 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useShop, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, PROMO_CODES } from "../store";
+import { formatINR } from "../data/products";
+import { Close, Trash, Bag, Check, ArrowLeft } from "./icons";
+
+const EMPTY_FORM = { name: "", email: "", phone: "", address: "", city: "", pin: "" };
+
+export default function CartDrawer() {
+  const { items, count, subtotal, drawerOpen, setDrawerOpen, updateQty, removeItem, clearCart, toast } = useShop();
+  const [step, setStep] = useState("bag"); // bag | checkout | done
+  const [promoInput, setPromoInput] = useState("");
+  const [promo, setPromo] = useState(null);
+  const [promoError, setPromoError] = useState("");
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState({});
+  const [order, setOrder] = useState(null);
+
+  const close = () => {
+    setDrawerOpen(false);
+    window.setTimeout(() => {
+      setStep("bag");
+      setErrors({});
+      setOrder(null);
+      setPromoError("");
+    }, 450);
+  };
+
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerOpen]);
+
+  const discount = promo ? Math.round(subtotal * promo.rate) : 0;
+  const afterDiscount = subtotal - discount;
+  const shipping = afterDiscount === 0 ? 0 : afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const total = afterDiscount + shipping;
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+
+  const applyPromo = (e) => {
+    e.preventDefault();
+    const code = promoInput.trim().toUpperCase();
+    if (PROMO_CODES[code]) {
+      setPromo({ code, rate: PROMO_CODES[code] });
+      setPromoInput("");
+      setPromoError("");
+      toast(`Code ${code} applied`);
+    } else {
+      setPromoError("That code is not valid. Try AUREA10.");
+    }
+  };
+
+  const setField = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  const placeOrder = (e) => {
+    e.preventDefault();
+    const next = {};
+    if (form.name.trim().length < 2) next.name = "Please enter your full name";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = "Please enter a valid email";
+    if (!/^[0-9]{10}$/.test(form.phone.replace(/\D/g, ""))) next.phone = "Enter a 10-digit phone number";
+    if (form.address.trim().length < 6) next.address = "Please enter your delivery address";
+    if (form.city.trim().length < 2) next.city = "Please enter your city";
+    if (!/^[0-9]{6}$/.test(form.pin.trim())) next.pin = "Enter a 6-digit PIN code";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    const number = "AUR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    setOrder({ number, total, pieces: count, name: form.name.split(" ")[0], email: form.email });
+    clearCart();
+    setPromo(null);
+    setForm(EMPTY_FORM);
+    setStep("done");
+    toast("Order placed — thank you");
+  };
+
+  return (
+    <>
+      <div className={`drawer-overlay ${drawerOpen ? "open" : ""}`} onClick={close} />
+      <aside className={`drawer ${drawerOpen ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden={!drawerOpen}>
+        <div className="drawer-head">
+          <h2>
+            {step === "checkout" && "Checkout"}
+            {step === "done" && "Order Confirmed"}
+            {step === "bag" && (
+              <>
+                Your Bag <span>({count})</span>
+              </>
+            )}
+          </h2>
+          <button type="button" className="drawer-close" onClick={close} aria-label="Close bag">
+            <Close />
+          </button>
+        </div>
+
+        <div className="drawer-body">
+          {/* ---------- Confirmation ---------- */}
+          {step === "done" && order && (
+            <div className="order-done">
+              <div className="order-check">
+                <Check />
+              </div>
+              <h3>Thank you, {order.name}.</h3>
+              <p>
+                Your order of {order.pieces} {order.pieces === 1 ? "piece" : "pieces"} is confirmed. A receipt is on
+                its way to {order.email}.
+              </p>
+              <div className="order-num">Order {order.number}</div>
+              <p>
+                Total paid: <b style={{ color: "var(--gold-light)" }}>{formatINR(order.total)}</b>
+                <br />
+                Insured delivery in 3–5 working days.
+              </p>
+              <button type="button" className="btn btn-gold btn-block" style={{ marginTop: 22 }} onClick={close}>
+                Continue Shopping
+              </button>
+            </div>
+          )}
+
+          {/* ---------- Empty ---------- */}
+          {step !== "done" && items.length === 0 && (
+            <div className="drawer-empty">
+              <Bag />
+              <h3>Your bag is empty</h3>
+              <p>Discover hand-finished pieces in 18k gold, pearls and ethical diamonds.</p>
+              <Link to="/collections" className="btn btn-outline" onClick={close}>
+                Explore the Collection
+              </Link>
+            </div>
+          )}
+
+          {/* ---------- Bag list ---------- */}
+          {step === "bag" && items.length > 0 && (
+            <>
+              <div className="ship-box">
+                <p>
+                  {remaining > 0 ? (
+                    <>
+                      Add <b>{formatINR(remaining)}</b> more for complimentary insured shipping.
+                    </>
+                  ) : (
+                    <>
+                      You have unlocked <b>complimentary insured shipping</b>.
+                    </>
+                  )}
+                </p>
+                <div className="ship-track">
+                  <div className="ship-fill" style={{ width: `${progress}%` }} />
+                </div>
+              </div>
+
+              {items.map((item) => (
+                <div className="ci" key={`${item.id}-${item.size}`}>
+                  <img className="ci-img" src={item.product.image} alt={item.product.name} />
+                  <div>
+                    <div className="ci-top">
+                      <div>
+                        <Link to={`/product/${item.id}`} className="ci-name" onClick={close}>
+                          {item.product.name}
+                        </Link>
+                        <div className="ci-meta">
+                          {item.product.category}
+                          {item.size !== "Default" ? ` · ${item.size}` : ""}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="ci-remove"
+                        aria-label={`Remove ${item.product.name}`}
+                        onClick={() => removeItem(item.id, item.size)}
+                      >
+                        <Trash />
+                      </button>
+                    </div>
+                    <div className="ci-bottom">
+                      <div className="ci-qty">
+                        <button type="button" aria-label="Decrease quantity" onClick={() => updateQty(item.id, item.size, item.qty - 1)}>
+                          −
+                        </button>
+                        <span>{item.qty}</span>
+                        <button type="button" aria-label="Increase quantity" onClick={() => updateQty(item.id, item.size, item.qty + 1)}>
+                          +
+                        </button>
+                      </div>
+                      <span className="ci-price">{formatINR(item.lineTotal)}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
+
+          {/* ---------- Checkout form ---------- */}
+          {step === "checkout" && items.length > 0 && (
+            <form id="checkout-form" className="checkout" onSubmit={placeOrder} noValidate>
+              <button type="button" className="back-link" onClick={() => setStep("bag")}>
+                <ArrowLeft style={{ width: 14, height: 14 }} /> Back to bag
+              </button>
+              <Field label="Full name" value={form.name} onChange={setField("name")} error={errors.name} autoComplete="name" />
+              <div className="field-row">
+                <Field label="Email" type="email" value={form.email} onChange={setField("email")} error={errors.email} autoComplete="email" />
+                <Field label="Phone" type="tel" value={form.phone} onChange={setField("phone")} error={errors.phone} autoComplete="tel" />
+              </div>
+              <Field label="Delivery address" value={form.address} onChange={setField("address")} error={errors.address} autoComplete="street-address" />
+              <div className="field-row">
+                <Field label="City" value={form.city} onChange={setField("city")} error={errors.city} autoComplete="address-level2" />
+                <Field label="PIN code" value={form.pin} onChange={setField("pin")} error={errors.pin} autoComplete="postal-code" />
+              </div>
+              <p style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.7 }}>
+                This is a demo checkout. No payment is taken and no data leaves your device.
+              </p>
+            </form>
+          )}
+        </div>
+
+        {/* ---------- Footer: bag summary ---------- */}
+        {step === "bag" && items.length > 0 && (
+          <div className="drawer-foot">
+            {promo ? (
+              <div className="promo-applied">
+                <span>Code {promo.code} · −{Math.round(promo.rate * 100)}%</span>
+                <button type="button" onClick={() => setPromo(null)}>
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <form className="promo-row" onSubmit={applyPromo}>
+                <input
+                  type="text"
+                  placeholder="Promo code"
+                  aria-label="Promo code"
+                  value={promoInput}
+                  onChange={(e) => setPromoInput(e.target.value)}
+                />
+                <button type="submit">Apply</button>
+              </form>
+            )}
+            {promoError && <p className="promo-error">{promoError}</p>}
+
+            <div className="summary-row">
+              <span>Subtotal</span>
+              <span>{formatINR(subtotal)}</span>
+            </div>
+            {discount > 0 && (
+              <div className="summary-row discount">
+                <span>Discount</span>
+                <span>−{formatINR(discount)}</span>
+              </div>
+            )}
+            <div className="summary-row">
+              <span>Insured shipping</span>
+              <span>{shipping === 0 ? "Complimentary" : formatINR(shipping)}</span>
+            </div>
+            <div className="summary-row total">
+              <span>Total</span>
+              <strong>{formatINR(total)}</strong>
+            </div>
+
+            <button type="button" className="btn btn-gold btn-block" onClick={() => setStep("checkout")}>
+              Proceed to Checkout
+            </button>
+            <p className="drawer-note">Free 30-day returns · Lifetime care on every piece</p>
+          </div>
+        )}
+
+        {/* ---------- Footer: checkout ---------- */}
+        {step === "checkout" && items.length > 0 && (
+          <div className="drawer-foot">
+            <div className="summary-row">
+              <span>Total ({count} {count === 1 ? "piece" : "pieces"})</span>
+              <strong>{formatINR(total)}</strong>
+            </div>
+            <button type="submit" form="checkout-form" className="btn btn-gold btn-block">
+              Place Order · {formatINR(total)}
+            </button>
+            <p className="drawer-note">Insured delivery in 3–5 working days</p>
+          </div>
+        )}
+      </aside>
+    </>
+  );
+}
+
+function Field({ label, value, onChange, error, type = "text", autoComplete }) {
+  const id = `co-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        type={type}
+        value={value}
+        onChange={onChange}
+        className={error ? "invalid" : ""}
+        autoComplete={autoComplete}
+        aria-invalid={Boolean(error)}
+      />
+      {error && <span className="field-error">{error}</span>}
+    </div>
+  );
+}

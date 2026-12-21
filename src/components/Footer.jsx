@@ -1,0 +1,105 @@
+import { Link } from "react-router-dom";
+import { Diamond, Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link to="/" className="brand">
+              <Diamond />
+              <span>
+                AUR<em>É</em>A
+              </span>
+            </Link>
+            <p>
+              Fine jewellery, hand-finished by three generations of goldsmiths in Jaipur. Made to be worn every
+              day, and kept for a lifetime.
+            </p>
+            <div className="socials">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <Instagram />
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <Facebook />
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest">
+                <Pinterest />
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li>
+                <Link to="/collections">All Pieces</Link>
+              </li>
+              <li>
+                <Link to="/collections?cat=Rings">Rings</Link>
+              </li>
+              <li>
+                <Link to="/collections?cat=Earrings">Earrings</Link>
+              </li>
+              <li>
+                <Link to="/collections?cat=Necklaces">Necklaces</Link>
+              </li>
+              <li>
+                <Link to="/collections?cat=Bracelets">Bracelets</Link>
+              </li>
+              <li>
+                <Link to="/wishlist">Wishlist</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>The Maison</h4>
+            <ul>
+              <li>
+                <Link to="/about">Our Story</Link>
+              </li>
+              <li>
+                <Link to="/about">Craftsmanship</Link>
+              </li>
+              <li>
+                <Link to="/about">Ethical Sourcing</Link>
+              </li>
+              <li>Lifetime Care</li>
+              <li>30-Day Returns</li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Client Concierge</h4>
+            <ul>
+              <li>
+                <a href="mailto:concierge@aurea.example">
+                  <Mail style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
+                  concierge@aurea.example
+                </a>
+              </li>
+              <li>
+                <a href="tel:+911412345678">
+                  <Phone style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
+                  +91 141 234 5678
+                </a>
+              </li>
+              <li>
+                <Pin style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
+                Johari Bazaar, Jaipur
+              </li>
+              <li>Mon – Sat · 10am to 7pm IST</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} AURÉA Fine Jewellery. All rights reserved.</span>
+          <span>✦ BIS Hallmarked · Conflict-free stones</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
