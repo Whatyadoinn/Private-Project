@@ -81,15 +81,15 @@ export default function Navbar() {
     <>
       <header className="site-header">
         <div className="announce" style={{ marginTop: scrolled ? "-34px" : "0" }}>
-          Complimentary insured shipping over ₹25,000 <span className="hide-sm">✦</span>
-          <span className="hide-sm">Use code</span> <b>AUREA10</b> <span className="hide-sm">for 10% off</span>
+          Flat 40% off on all jewellery <span className="hide-sm">✦</span>
+          <span className="hide-sm">Free shipping over</span> <b>₹2,500</b>
         </div>
         <nav className={`nav ${solid ? "scrolled" : ""}`} aria-label="Main">
           <div className="nav-inner">
-            <Link to="/" className="brand" aria-label="AURÉA home">
+            <Link to="/" className="brand" aria-label="ZARMAHÉ home">
               <Diamond />
               <span>
-                AUR<em>É</em>A
+                ZARMAH<em>É</em>
               </span>
             </Link>
 
@@ -145,7 +145,7 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
-        <div className="mobile-menu-foot">Jaipur · Mumbai · Worldwide delivery</div>
+        <div className="mobile-menu-foot">Amritsar · Ludhiana · Worldwide delivery</div>
       </div>
 
       {/* Search overlay */}
@@ -159,7 +159,7 @@ export default function Navbar() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search rings, pearls, diamonds…"
+                placeholder="Search jhumki, chooda, kundan…"
                 aria-label="Search jewellery"
               />
               <button type="button" className="search-close" onClick={() => setSearchOpen(false)}>
@@ -171,7 +171,7 @@ export default function Navbar() {
               <>
                 <p className="search-hint">Popular searches</p>
                 <div className="chips" style={{ marginTop: 12 }}>
-                  {["Diamond", "Pearl", "Gold", "Rings", "Earrings"].map((s) => (
+                  {["Kundan", "Jhumki", "Chooda", "Tikka", "Polki"].map((s) => (
                     <button key={s} type="button" className="chip" onClick={() => setQuery(s)}>
                       {s}
                     </button>

@@ -51,7 +51,7 @@ export default function CartDrawer() {
       setPromoError("");
       toast(`Code ${code} applied`);
     } else {
-      setPromoError("That code is not valid. Try AUREA10.");
+      setPromoError("That code is not valid. Try ZARMAHE10.");
     }
   };
 
@@ -72,7 +72,7 @@ export default function CartDrawer() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    const number = "AUR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const number = "ZAR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
     setOrder({ number, total, pieces: count, name: form.name.split(" ")[0], email: form.email });
     clearCart();
     setPromo(null);
@@ -129,7 +129,7 @@ export default function CartDrawer() {
             <div className="drawer-empty">
               <Bag />
               <h3>Your bag is empty</h3>
-              <p>Discover hand-finished pieces in 18k gold, pearls and ethical diamonds.</p>
+              <p>Discover handcrafted kundan, polki and gold jewellery inspired by Punjab.</p>
               <Link to="/collections" className="btn btn-outline" onClick={close}>
                 Explore the Collection
               </Link>
@@ -266,7 +266,7 @@ export default function CartDrawer() {
             <button type="button" className="btn btn-gold btn-block" onClick={() => setStep("checkout")}>
               Proceed to Checkout
             </button>
-            <p className="drawer-note">Free 30-day returns · Lifetime care on every piece</p>
+            <p className="drawer-note">7-day easy returns · Free shipping over ₹2,500</p>
           </div>
         )}
 

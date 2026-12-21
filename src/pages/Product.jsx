@@ -56,11 +56,11 @@ export default function Product() {
     },
     {
       title: "Shipping & Returns",
-      body: "Complimentary insured shipping on orders over ₹25,000; otherwise a flat ₹499. Every piece is dispatched from our Jaipur atelier in 1–2 working days and arrives in 3–5 working days. Returns are free within 30 days in original condition.",
+      body: "Free insured shipping on orders over ₹2,500; otherwise a flat ₹149. Every piece is dispatched from our Amritsar workshop in 1–2 working days and arrives in 2–5 working days. Returns are free within 7 days in original condition.",
     },
     {
       title: "Certificate",
-      body: "Each AURÉA piece ships with a BIS hallmark certificate and a signed authenticity card from our head goldsmith. Diamonds over 0.30 ct include an independent grading report.",
+      body: "Each ZARMAHÉ piece ships with an authenticity card from our head artisan and a care guide. Every stone is checked by hand before it is boxed.",
     },
   ];
 
@@ -216,7 +216,7 @@ export default function Product() {
                 <Shield /> Lifetime care
               </div>
               <div>
-                <Check /> 30-day returns
+                <Check /> 7-day returns
               </div>
             </div>
           </div>

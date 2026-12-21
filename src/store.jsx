@@ -12,23 +12,23 @@ const readStore = (key, fallback) => {
   }
 };
 
-export const FREE_SHIPPING_THRESHOLD = 25000;
-export const SHIPPING_FEE = 499;
-export const PROMO_CODES = { AUREA10: 0.1, FIRSTLIGHT: 0.15 };
+export const FREE_SHIPPING_THRESHOLD = 2500;
+export const SHIPPING_FEE = 149;
+export const PROMO_CODES = { ZARMAHE10: 0.1, FIRSTLIGHT: 0.15 };
 
 export function ShopProvider({ children }) {
-  const [cart, setCart] = useState(() => readStore("aurea_cart", []));
-  const [wishlist, setWishlist] = useState(() => readStore("aurea_wishlist", []));
+  const [cart, setCart] = useState(() => readStore("zarmahe_cart", []));
+  const [wishlist, setWishlist] = useState(() => readStore("zarmahe_wishlist", []));
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
 
   useEffect(() => {
-    localStorage.setItem("aurea_cart", JSON.stringify(cart));
+    localStorage.setItem("zarmahe_cart", JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem("aurea_wishlist", JSON.stringify(wishlist));
+    localStorage.setItem("zarmahe_wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
   useEffect(() => {

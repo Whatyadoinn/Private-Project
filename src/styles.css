@@ -1,4 +1,4 @@
-/* ============ AURÉA — Fine Jewellery ============ */
+/* ============ ZARMAHÉ — Heritage Jewellery ============ */
 :root {
   --ink: #12060a;
   --ink-2: #1a0a0d;
@@ -2970,5 +2970,80 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============ ZARMAHÉ — Punjabi heritage restyle ============ */
+.announce {
+  background: linear-gradient(90deg, #7a141c 0%, #b3202b 50%, #7a141c 100%);
+  color: #FBEDC6;
+}
+.p-badge.sale {
+  background: #b3202b;
+  color: #FBEDC6;
+  border: 1px solid rgba(251, 237, 198, 0.4);
+}
+.p-badge.top {
+  top: 46px;
+}
+.p-ready {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 5px 10px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  background: rgba(16, 5, 9, 0.72);
+  color: #FBEDC6;
+  border: 1px solid rgba(251, 237, 198, 0.35);
+  backdrop-filter: blur(6px);
+}
+.p-sale-label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.chat-now {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 880;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #1f8a4c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease), filter 0.25s ease;
+}
+.chat-now:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.chat-now svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+@media (max-width: 600px) {
+  .chat-now {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
   }
 }
