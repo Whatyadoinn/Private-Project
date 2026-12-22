@@ -19,6 +19,7 @@ export const PROMO_CODES = { ZARMAHE10: 0.1, FIRSTLIGHT: 0.15 };
 export function ShopProvider({ children }) {
   const [cart, setCart] = useState(() => readStore("zarmahe_cart", []));
   const [wishlist, setWishlist] = useState(() => readStore("zarmahe_wishlist", []));
+  const [user, setUser] = useState(() => readStore("zarmahe_user", null));
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
@@ -30,6 +31,11 @@ export function ShopProvider({ children }) {
   useEffect(() => {
     localStorage.setItem("zarmahe_wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
+
+  useEffect(() => {
+    if (user) localStorage.setItem("zarmahe_user", JSON.stringify(user));
+    else localStorage.removeItem("zarmahe_user");
+  }, [user]);
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -79,6 +85,27 @@ export function ShopProvider({ children }) {
 
   const clearCart = useCallback(() => setCart([]), []);
 
+  const signUp = useCallback(({ name, email }) => {
+    const accounts = readStore("zarmahe_accounts", {});
+    accounts[email.toLowerCase()] = name;
+    localStorage.setItem("zarmahe_accounts", JSON.stringify(accounts));
+    setUser({ name, email });
+  }, []);
+
+  const signIn = useCallback(({ email }) => {
+    const accounts = readStore("zarmahe_accounts", {});
+    const saved = accounts[email.toLowerCase()];
+    const name =
+      saved ||
+      email
+        .split("@")[0]
+        .replace(/[._-]+/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    setUser({ name, email });
+  }, []);
+
+  const signOut = useCallback(() => setUser(null), []);
+
   const toggleWishlist = useCallback(
     (id) => {
       const product = findProduct(id);
@@ -112,6 +139,10 @@ export function ShopProvider({ children }) {
       count,
       subtotal,
       wishlist,
+      user,
+      signIn,
+      signUp,
+      signOut,
       addToCart,
       updateQty,
       removeItem,
@@ -123,7 +154,7 @@ export function ShopProvider({ children }) {
       toast,
       allProducts: PRODUCTS,
     }),
-    [cart, items, count, subtotal, wishlist, addToCart, updateQty, removeItem, clearCart, toggleWishlist, drawerOpen, toasts, toast]
+    [cart, items, count, subtotal, wishlist, user, signIn, signUp, signOut, addToCart, updateQty, removeItem, clearCart, toggleWishlist, drawerOpen, toasts, toast]
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

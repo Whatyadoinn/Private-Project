@@ -9,6 +9,7 @@ import Collections from "./pages/Collections";
 import Product from "./pages/Product";
 import About from "./pages/About";
 import Wishlist from "./pages/Wishlist";
+import Auth from "./pages/Auth";
 import { Check } from "./components/icons";
 
 function ScrollToTop() {
@@ -83,6 +84,7 @@ export default function App() {
             <Route path="/product/:id" element={<Product />} />
             <Route path="/about" element={<About />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/account" element={<Auth />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

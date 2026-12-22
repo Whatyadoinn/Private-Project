@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useShop } from "../store";
 import { PRODUCTS, formatINR } from "../data/products";
-import { Diamond, Search, Heart, Bag, Close, ArrowRight } from "./icons";
+import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -11,7 +11,7 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const { count, wishlist, setDrawerOpen } = useShop();
+  const { count, wishlist, user, setDrawerOpen } = useShop();
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -107,6 +107,9 @@ export default function Navbar() {
               <button type="button" className="icon-btn" aria-label="Search jewellery" onClick={() => setSearchOpen(true)}>
                 <Search />
               </button>
+              <Link to="/account" className="icon-btn" aria-label={user ? `Account, signed in as ${user.name}` : "Sign in"}>
+                <User />
+              </Link>
               <Link to="/wishlist" className="icon-btn" aria-label={`Wishlist, ${wishlist.length} saved`}>
                 <Heart filled={wishlist.length > 0} />
                 {wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}
@@ -133,7 +136,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
-        {[...LINKS, { to: "/wishlist", label: "Wishlist" }].map((l, i) => (
+        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: user ? "My Account" : "Sign In" }].map((l, i) => (
           <Link
             key={l.to}
             to={l.to}

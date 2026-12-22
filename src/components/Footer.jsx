@@ -66,6 +66,9 @@ export default function Footer() {
               <li>
                 <Link to="/collections">Flat 40% Off</Link>
               </li>
+              <li>
+                <Link to="/account">Sign In / Create Account</Link>
+              </li>
               <li>7-Day Returns</li>
               <li>Free Shipping Over ₹2,500</li>
             </ul>
