@@ -78,7 +78,7 @@ function AdminLogin() {
           <div className="rule" />
         </div>
 
-        <div className="account-auth admin-login">
+        <div className="admin-login-card">
           <div className="auth-badge">
             <Lock />
           </div>
@@ -117,7 +117,7 @@ function AdminLogin() {
           </form>
           {isDefault && (
             <p className="note-box" style={{ marginTop: 20 }}>
-              Demo login: <b>admin@aurea.com</b> / <b>admin123</b>. You can change it in Settings after you sign in.
+              Demo login: <b>{DEFAULT_ADMIN.email}</b> / <b>{DEFAULT_ADMIN.password}</b>. You can change it in Settings after you sign in.
             </p>
           )}
         </div>
@@ -353,6 +353,7 @@ const EMPTY_DRAFT = {
   reviews: "0",
   bestseller: false,
   isNew: false,
+  readyToShip: false,
   image: "",
   more: "",
   note: "",
@@ -378,6 +379,7 @@ const toDraft = (p) => ({
   reviews: String(p.reviews ?? 0),
   bestseller: Boolean(p.bestseller),
   isNew: Boolean(p.isNew),
+  readyToShip: Boolean(p.readyToShip),
   image: p.image || "",
   more: (p.more || []).join("\n"),
   note: p.note || "",
@@ -459,6 +461,7 @@ function ProductsAdmin() {
       stock: Math.max(0, Math.round(Number(draft.stock) || 0)),
       bestseller: Boolean(draft.bestseller),
       isNew: Boolean(draft.isNew),
+      readyToShip: Boolean(draft.readyToShip),
       material: draft.material.trim(),
       care: draft.care.trim(),
     };
@@ -502,9 +505,12 @@ function ProductsAdmin() {
                 <label className="check-field">
                   <input type="checkbox" checked={draft.isNew} onChange={(e) => setField("isNew", e.target.checked)} /> Mark as new
                 </label>
+                <label className="check-field">
+                  <input type="checkbox" checked={draft.readyToShip} onChange={(e) => setField("readyToShip", e.target.checked)} /> Ready to ship
+                </label>
               </div>
             </div>
-            <TextField id="ed-image" label="Main image" value={draft.image} onChange={(v) => setField("image", v)} error={errors.image} hint="A path like images/ring-halo.jpg or a full https:// link." full />
+            <TextField id="ed-image" label="Main image" value={draft.image} onChange={(v) => setField("image", v)} error={errors.image} hint="A path like images/necklace-choker-kundan.jpg or a full https:// link." full />
             {draft.image.trim() && <img className="input-preview" src={draft.image.trim()} alt="" />}
             <AreaField id="ed-more" label="More images (one per line)" rows={2} value={draft.more} onChange={(v) => setField("more", v)} />
             <TextField id="ed-note" label="Short note" value={draft.note} onChange={(v) => setField("note", v)} hint="One line shown on cards." full />
@@ -577,9 +583,12 @@ function ProductsAdmin() {
             <tbody>
               {list.map((p) => {
                 const stock = Number(p.stock) || 0;
-                const flags = [p.bestseller ? "Bestseller" : "", p.isNew ? "New" : "", p.badge || ""].filter(
-                  (v, i, a) => v && a.indexOf(v) === i
-                );
+                const flags = [
+                  p.bestseller ? "Bestseller" : "",
+                  p.isNew ? "New" : "",
+                  p.readyToShip ? "Ready to ship" : "",
+                  p.badge || "",
+                ].filter((v, i, a) => v && a.indexOf(v) === i);
                 return (
                   <tr key={p.id}>
                     <td>
@@ -784,8 +793,9 @@ function ContentAdmin() {
       <div className="content-group">
         <h3>Announcement bar</h3>
         <div className="editor-grid">
-          <TextField id="an-line" label="Main line" value={site.announcement.line} onChange={(v) => setAnnounce("line", v)} full />
-          <TextField id="an-code" label="Promo code shown" value={site.announcement.code} onChange={(v) => setAnnounce("code", v)} />
+          <TextField id="an-line" label="Main line" value={site.announcement.line} onChange={(v) => setAnnounce("line", v)} />
+          <TextField id="an-right" label="Second line" value={site.announcement.right} onChange={(v) => setAnnounce("right", v)} />
+          <TextField id="an-code" label="Promo code shown (optional)" value={site.announcement.code} onChange={(v) => setAnnounce("code", v)} />
           <TextField id="an-note" label="Note after code" value={site.announcement.note} onChange={(v) => setAnnounce("note", v)} />
         </div>
       </div>
@@ -1188,7 +1198,7 @@ function PromosAdmin() {
             <input
               id="new-promo-code"
               type="text"
-              placeholder="AUREA20"
+              placeholder="ZARMAHE20"
               value={newPromo.code}
               onChange={(e) => setNewPromo((p) => ({ ...p, code: e.target.value.toUpperCase() }))}
             />

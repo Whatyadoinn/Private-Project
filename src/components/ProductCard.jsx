@@ -9,6 +9,7 @@ export default function ProductCard({ product }) {
   const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : null;
   const defaultSize = sizes ? sizes[Math.floor(sizes.length / 2)] : "Default";
   const badgeText = product.badge || (product.isNew ? "New" : "");
+  const off = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
   const soldOut = Number(product.stock) <= 0;
 
   return (
@@ -18,9 +19,11 @@ export default function ProductCard({ product }) {
           <img src={product.image} alt={product.name} loading="lazy" />
         </Link>
         <div className="p-media-shade" />
+        {off > 0 && <span className="p-badge sale">Save {off}%</span>}
         {badgeText && (
-          <span className={`p-badge ${badgeText.toLowerCase() === "new" ? "new" : ""}`}>{badgeText}</span>
+          <span className={`p-badge top ${badgeText.toLowerCase() === "new" ? "new" : ""}`}>{badgeText}</span>
         )}
+        {product.readyToShip && <span className="p-ready">Ready to ship</span>}
         <button
           type="button"
           className={`p-wish ${wished ? "on" : ""}`}
@@ -44,6 +47,7 @@ export default function ProductCard({ product }) {
         <p className="p-note">{product.note}</p>
         <div className="p-foot">
           <span className="p-price">
+            <span className="p-sale-label">Sale price</span>
             {formatINR(product.price)}
             {product.compareAt && <span className="p-compare">{formatINR(product.compareAt)}</span>}
           </span>

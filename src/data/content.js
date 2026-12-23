@@ -1,70 +1,70 @@
 export const MARQUEE = [
-  "18k Solid Gold",
-  "Ethical Diamonds",
-  "Hand-finished in Jaipur",
-  "Complimentary Insured Shipping",
-  "Lifetime Care",
-  "BIS Hallmarked",
+  "Flat 40% Off",
+  "Handcrafted in Amritsar",
+  "Kundan & Polki",
+  "Ready to Ship",
+  "Bridal Favourites",
+  "Free Shipping Over ₹2,500",
 ];
 
 export const PROMISES = [
   {
     icon: "truck",
-    title: "Complimentary Shipping",
-    text: "Insured, tracked delivery on every order over ₹25,000 — worldwide.",
+    title: "Free Shipping",
+    text: "Insured, tracked delivery on every order over ₹2,500 — across India and worldwide.",
   },
   {
     icon: "shield",
-    title: "Lifetime Care",
-    text: "Free cleaning, polishing and re-plating for as long as you own your piece.",
+    title: "7-Day Easy Returns",
+    text: "Not in love? Send it back within 7 days for a full refund, no questions asked.",
   },
   {
     icon: "gem",
-    title: "Certified Purity",
-    text: "BIS hallmarked 18k gold and conflict-free stones, with a certificate in every box.",
+    title: "Trusted Craft",
+    text: "Hand-finished kundan, polki and gold-plated jewellery, checked by hand before it is boxed.",
   },
   {
     icon: "sparkle",
-    title: "30-Day Returns",
-    text: "Not in love? Send it back within 30 days for a full refund, no questions.",
+    title: "Ready to Ship",
+    text: "Most pieces leave our Amritsar workshop within 24 hours, so they reach you in time for the big day.",
   },
 ];
 
 export const TESTIMONIALS = [
   {
     quote:
-      "The Aurélia ring arrived in the most beautiful box I have ever opened. The diamond catches light from across the room — I have not taken it off since.",
-    name: "Ananya Mehta",
-    role: "Mumbai · Aurélia Halo Diamond Ring",
+      "The Mehar choker arrived in the most beautiful box I have ever opened. Every guest at my mehndi asked where it was from — I have not stopped smiling since.",
+    name: "Simran Kaur",
+    role: "Ludhiana · Mehar Kundan Choker Set",
   },
   {
     quote:
-      "I ordered the Luna necklace for my sister's wedding. The craft is flawless, and the concierge helped me choose the length over WhatsApp in minutes.",
-    name: "Priya Nair",
-    role: "Bengaluru · Luna Layered Necklace",
+      "I ordered the jhumkis for my sister's wedding. The craft is flawless, and the team helped me choose the right set over WhatsApp in minutes.",
+    name: "Harleen Grewal",
+    role: "Chandigarh · Ruby Jhumki Earrings",
   },
   {
     quote:
-      "My third piece from AURÉA and still no regrets. The gold has a warmth that cheaper jewellery simply does not. It feels like it was made for me.",
-    name: "Kavya Reddy",
-    role: "Hyderabad · Rivière Tennis Bracelet",
+      "My third order from ZARMAHÉ and still no regrets. The gold finish has a warmth that cheaper jewellery simply does not. It feels like it was made for me.",
+    name: "Jaspreet Sethi",
+    role: "Delhi · Darshan Maang Tikka",
   },
 ];
 
 export const VALUES = [
   {
     number: "I",
-    title: "Conscience First",
-    text: "Every diamond is conflict-free and traced from mine to setting. Every gram of gold is recycled or responsibly mined. Beauty should never cost the earth.",
+    title: "Rooted in Punjab",
+    text: "Our designs come from the bridal trunks of Punjabi homes — kundan, polki, chooda and kalire. We keep the craft alive and hand it on to the next generation.",
   },
   {
     number: "II",
     title: "Craft Over Speed",
-    text: "A single ring passes through eleven pairs of hands. We do not rush the bench — each piece takes the time it needs, and not a day less.",
+    text: "Every set passes through skilled hands. We do not rush the bench — each piece takes the time it needs, and not a day less.",
   },
   {
     number: "III",
     title: "Made to Outlive Trends",
-    text: "We design for the heirloom, not the season. Clean lines, warm gold and stones chosen to still look right in thirty years.",
+    text: "We design for the heirloom, not the season. Classic shapes, warm gold tones and stones chosen to still look right at your daughter's wedding.",
   },
 ];

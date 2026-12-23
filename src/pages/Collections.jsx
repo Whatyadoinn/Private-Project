@@ -88,11 +88,11 @@ export default function Collections() {
             <span>Collections</span>
           </div>
           <h1>
-            The <em>Collections</em>
+            Flat <em>40% off</em>
           </h1>
           <p>
-            Rings, earrings, necklaces and bracelets in 18k gold, pearls and ethical diamonds. Filter, search and find
-            the one.
+            Necklace sets, earrings, bangles and tikka — handcrafted kundan, polki and gold jewellery at 40% off. Filter,
+            search and find the one.
           </p>
           <div className="rule" />
         </div>

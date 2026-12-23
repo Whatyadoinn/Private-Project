@@ -1,198 +1,242 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useShop } from "../store";
-import { formatINR } from "../data/products";
-import { Bag, Check, Heart, Lock, Pin, Plus, Trash, User } from "../components/icons";
+import { formatINR, getAllImages } from "../data/products";
+import { ArrowRight, Bag, Check, Heart, Lock, Pin, Plus, Trash, User } from "../components/icons";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMPTY_FORM = { name: "", email: "", password: "" };
+const EMPTY_ADDR = { label: "Home", name: "", phone: "", line: "", city: "", pin: "", isDefault: false };
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-const EMPTY_AUTH = { name: "", email: "", phone: "", password: "", confirm: "" };
-const EMPTY_ADDR = { label: "Home", name: "", phone: "", line: "", city: "", pin: "", isDefault: false };
-
-export default function Account() {
+export default function Auth() {
   const { account } = useShop();
+  const images = getAllImages();
 
   return (
-    <div className="page">
+    <section className="auth">
       <div className="container">
-        <div className="page-head">
-          <div className="crumb">
-            <Link to="/">Home</Link>
-            <i>✦</i>
-            <span>Account</span>
+        {account ? (
+          <div className="account-shell">
+            <div className="account-hero">
+              <div className="eyebrow">My Account</div>
+              <div className="account-hero-row">
+                <div className="auth-monogram">{initialsOf(account.name)}</div>
+                <div>
+                  <h1>
+                    Signed in as <em>{account.name.trim().split(/\s+/)[0]}</em>
+                  </h1>
+                  <p className="auth-lede">{account.email}</p>
+                </div>
+              </div>
+            </div>
+            <Dashboard account={account} />
           </div>
-          <h1>
-            {account ? (
-              <>
-                Welcome back, <em>{account.name.split(" ")[0]}</em>
-              </>
-            ) : (
-              <>
-                Your <em>account</em>
-              </>
-            )}
-          </h1>
-          <p>
-            {account
-              ? "Your orders, addresses and details — kept together in one quiet place."
-              : "Sign in to see your orders, save delivery addresses and check out faster."}
-          </p>
-          <div className="rule" />
-        </div>
-
-        {account ? <Dashboard account={account} /> : <AuthView />}
+        ) : (
+          <AuthPanel images={images} />
+        )}
       </div>
-    </div>
+    </section>
   );
 }
 
-/* ================= AUTH ================= */
-function AuthView() {
+function initialsOf(name) {
+  return (name || "Guest")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
+
+/* ================= SIGN IN / CREATE ACCOUNT ================= */
+function AuthPanel({ images }) {
   const { login, register, toast } = useShop();
-  const [mode, setMode] = useState("login");
-  const [form, setForm] = useState(EMPTY_AUTH);
+  const [mode, setMode] = useState("signin");
+  const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [showPw, setShowPw] = useState(false);
 
   const setField = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
-    if (errors[key] || errors.form) setErrors((p) => ({ ...p, [key]: undefined, form: undefined }));
+    if (errors[key] || errors.form) setErrors((er) => ({ ...er, [key]: "", form: "" }));
   };
 
   const switchMode = (next) => {
     setMode(next);
     setErrors({});
+    setShowPw(false);
   };
 
   const submit = (e) => {
     e.preventDefault();
     const next = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = "Please enter a valid email";
-    if (!form.password) next.password = "Please enter your password";
-    if (mode === "register") {
-      if (form.name.trim().length < 2) next.name = "Please enter your full name";
-      if (form.phone.trim() && !/^[0-9]{10}$/.test(form.phone.replace(/\D/g, ""))) {
-        next.phone = "Enter a 10-digit phone number";
-      }
-      if (form.password.length < 6) next.password = "Use at least 6 characters";
-      if (form.confirm !== form.password) next.confirm = "Passwords do not match";
-    }
+    if (mode === "signup" && form.name.trim().length < 2) next.name = "Please enter your full name.";
+    if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email address.";
+    if (form.password.length < 6) next.password = "Use at least 6 characters.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
     const result =
-      mode === "login"
-        ? login({ email: form.email, password: form.password })
-        : register({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+      mode === "signup"
+        ? register({ name: form.name, email: form.email, password: form.password })
+        : login({ email: form.email, password: form.password });
 
     if (!result.ok) {
       setErrors({ form: result.error });
       return;
     }
-    toast(mode === "login" ? `Welcome back, ${result.user.name.split(" ")[0]}` : "Your account is ready");
+    toast(mode === "signup" ? `Welcome to ZARMAHÉ, ${result.user.name.split(" ")[0]}` : `Welcome back, ${result.user.name.split(" ")[0]}`);
+    setForm(EMPTY_FORM);
   };
 
   return (
-    <div className="account-auth">
-      <div className="auth-tabs" role="tablist" aria-label="Account">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "login"}
-          className={`auth-tab ${mode === "login" ? "active" : ""}`}
-          onClick={() => switchMode("login")}
-        >
-          Sign In
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "register"}
-          className={`auth-tab ${mode === "register" ? "active" : ""}`}
-          onClick={() => switchMode("register")}
-        >
-          Create Account
-        </button>
+    <div className="auth-wrap">
+      <div className="auth-media" style={{ backgroundImage: `url(${images.hands})` }}>
+        <div className="auth-media-overlay" />
+        <div className="auth-media-copy">
+          <span>From the atelier</span>
+          <p>Each piece is packed by hand in Amritsar and sent insured to your door.</p>
+        </div>
       </div>
 
-      <form className="form-stack" onSubmit={submit} noValidate>
-        {mode === "register" && (
-          <div className="field">
-            <label htmlFor="acc-name">Full name</label>
-            <input
-              id="acc-name"
-              type="text"
-              value={form.name}
-              onChange={setField("name")}
-              autoComplete="name"
-              className={errors.name ? "invalid" : ""}
-            />
-            {errors.name && <span className="field-error">{errors.name}</span>}
-          </div>
+      <div className="auth-panel">
+        <div className="eyebrow">My Account</div>
+
+        {mode === "signin" ? (
+          <>
+            <h1>
+              Sign in to <em>ZARMAHÉ</em>
+            </h1>
+            <p className="auth-lede">Pick up your saved pieces and keep your orders in one place.</p>
+          </>
+        ) : (
+          <>
+            <h1>
+              Create your <em>account</em>
+            </h1>
+            <p className="auth-lede">Keep your wishlist and checkout details ready for the next visit.</p>
+          </>
         )}
-        <div className="field">
-          <label htmlFor="acc-email">Email</label>
-          <input
-            id="acc-email"
-            type="email"
-            value={form.email}
-            onChange={setField("email")}
-            autoComplete="email"
-            className={errors.email ? "invalid" : ""}
-          />
-          {errors.email && <span className="field-error">{errors.email}</span>}
+
+        <div className="auth-tabs" role="tablist" aria-label="Account options">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "signin"}
+            className={mode === "signin" ? "on" : ""}
+            onClick={() => switchMode("signin")}
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "signup"}
+            className={mode === "signup" ? "on" : ""}
+            onClick={() => switchMode("signup")}
+          >
+            Create account
+          </button>
         </div>
-        {mode === "register" && (
+
+        <form className="auth-form" onSubmit={submit} noValidate>
+          {mode === "signup" && (
+            <div className="field">
+              <label htmlFor="auth-name">Full name</label>
+              <input
+                id="auth-name"
+                type="text"
+                autoComplete="name"
+                value={form.name}
+                onChange={setField("name")}
+                className={errors.name ? "invalid" : ""}
+                placeholder="Simran Kaur"
+              />
+              {errors.name && <span className="field-error">{errors.name}</span>}
+            </div>
+          )}
+
           <div className="field">
-            <label htmlFor="acc-phone">Phone (optional)</label>
+            <label htmlFor="auth-email">Email address</label>
             <input
-              id="acc-phone"
-              type="tel"
-              value={form.phone}
-              onChange={setField("phone")}
-              autoComplete="tel"
-              className={errors.phone ? "invalid" : ""}
+              id="auth-email"
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={setField("email")}
+              className={errors.email ? "invalid" : ""}
+              placeholder="you@email.com"
             />
-            {errors.phone && <span className="field-error">{errors.phone}</span>}
+            {errors.email && <span className="field-error">{errors.email}</span>}
           </div>
-        )}
-        <div className="field">
-          <label htmlFor="acc-pass">Password</label>
-          <input
-            id="acc-pass"
-            type="password"
-            value={form.password}
-            onChange={setField("password")}
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
-            className={errors.password ? "invalid" : ""}
-          />
-          {errors.password && <span className="field-error">{errors.password}</span>}
-        </div>
-        {mode === "register" && (
+
           <div className="field">
-            <label htmlFor="acc-confirm">Confirm password</label>
-            <input
-              id="acc-confirm"
-              type="password"
-              value={form.confirm}
-              onChange={setField("confirm")}
-              autoComplete="new-password"
-              className={errors.confirm ? "invalid" : ""}
-            />
-            {errors.confirm && <span className="field-error">{errors.confirm}</span>}
+            <div className="auth-label-row">
+              <label htmlFor="auth-password">Password</label>
+              {mode === "signin" ? (
+                <button
+                  type="button"
+                  className="auth-forgot"
+                  onClick={() => toast("Password reset is not set up yet. Write to concierge@zarmahe.example.")}
+                >
+                  Forgot password?
+                </button>
+              ) : (
+                <span className="auth-hint">At least 6 characters</span>
+              )}
+            </div>
+            <div className="auth-pw">
+              <input
+                id="auth-password"
+                type={showPw ? "text" : "password"}
+                autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                value={form.password}
+                onChange={setField("password")}
+                className={errors.password ? "invalid" : ""}
+                placeholder="••••••••"
+              />
+              <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>
+                {showPw ? "Hide" : "Show"}
+              </button>
+            </div>
+            {errors.password && <span className="field-error">{errors.password}</span>}
           </div>
-        )}
 
-        {errors.form && <p className="field-error">{errors.form}</p>}
+          {errors.form && <p className="field-error">{errors.form}</p>}
 
-        <button type="submit" className="btn btn-gold btn-block" style={{ marginTop: 6 }}>
-          {mode === "login" ? "Sign In" : "Create Account"}
-        </button>
-      </form>
+          <button className="btn btn-gold btn-block" type="submit">
+            {mode === "signin" ? "Sign in" : "Create account"}
+            <ArrowRight style={{ width: 15, height: 15 }} />
+          </button>
+        </form>
 
-      <p className="note-box" style={{ marginTop: 22 }}>
-        Demo account: details stay in this browser only. Do not use a real password.
-      </p>
+        <p className="auth-switch">
+          {mode === "signin" ? (
+            <>
+              New to ZARMAHÉ?{" "}
+              <button type="button" onClick={() => switchMode("signup")}>
+                Create an account
+              </button>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <button type="button" onClick={() => switchMode("signin")}>
+                Sign in
+              </button>
+            </>
+          )}
+        </p>
+
+        <p className="auth-note">
+          Demo account: details stay in this browser only. Do not use a real password. Need help signing in? Write to{" "}
+          <a href="mailto:concierge@zarmahe.example">concierge@zarmahe.example</a> or call +91 183 234 5678, Mon to
+          Sat, 10am to 7pm IST.
+        </p>
+      </div>
     </div>
   );
 }
@@ -243,28 +287,23 @@ function Dashboard({ account }) {
             );
           })}
         </nav>
-        <div className="side-meta">
-          Member since {formatDate(account.createdAt)}
-        </div>
+        <div className="side-meta">Member since {formatDate(account.createdAt)}</div>
         <button
           type="button"
           className="btn btn-outline btn-sm btn-block"
           style={{ marginTop: 16 }}
           onClick={() => {
             logout();
-            toast("You are signed out");
+            toast("Signed out.");
           }}
         >
-          Sign Out
+          Sign out
         </button>
       </aside>
 
       <div className="account-main">
         {tab === "profile" && (
-          <ProfileTab
-            account={account}
-            stats={{ orders: myOrders.length, spent, wishlist: wishlist.length }}
-          />
+          <ProfileTab account={account} stats={{ orders: myOrders.length, spent, wishlist: wishlist.length }} />
         )}
         {tab === "orders" && <OrdersTab orders={myOrders} />}
         {tab === "addresses" && <AddressesTab addresses={account.addresses || []} />}
@@ -289,7 +328,7 @@ function ProfileTab({ account, stats }) {
     e.preventDefault();
     const next = {};
     if (form.name.trim().length < 2) next.name = "Please enter your full name";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = "Please enter a valid email";
+    if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email";
     if (form.phone.trim() && !/^[0-9]{10}$/.test(form.phone.replace(/\D/g, ""))) {
       next.phone = "Enter a 10-digit phone number";
     }

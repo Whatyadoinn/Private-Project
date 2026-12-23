@@ -34,19 +34,19 @@ export default function Home() {
         <div className="container">
           <div className="hero-content">
             <div className="eyebrow fade-up" style={{ animationDelay: "0.05s" }}>
-              Fine Jewellery · Est. 1984
+              Heritage Jewellery · Inspired by Punjab
             </div>
             <h1 className="hero-title fade-up" style={{ animationDelay: "0.18s" }}>
-              Light, cast
-              <em>in gold.</em>
+              Royal roots,
+              <em>modern craft.</em>
             </h1>
             <p className="hero-sub fade-up" style={{ animationDelay: "0.32s" }}>
-              Hand-finished 18k gold, pearls and ethical diamonds from our Jaipur atelier — jewellery made to be
-              worn every day, and kept for a lifetime.
+              Rooted in Punjab's rich heritage, we bring timeless craftsmanship to life through handcrafted kundan,
+              polki and gold jewellery — made for the wedding day and every celebration after.
             </p>
             <div className="hero-actions fade-up" style={{ animationDelay: "0.46s" }}>
               <Link to="/collections" className="btn btn-gold">
-                Explore the Collection
+                Explore the Wedding Collection
               </Link>
               <Link to="/about" className="btn btn-outline">
                 Our Story
@@ -54,13 +54,13 @@ export default function Home() {
             </div>
             <div className="hero-badges fade-up" style={{ animationDelay: "0.6s" }}>
               <span className="hero-badge">
-                <Diamond /> 18k Solid Gold
+                <Diamond /> Flat 40% Off
               </span>
               <span className="hero-badge">
-                <Gem /> Ethical Diamonds
+                <Gem /> Kundan &amp; Polki
               </span>
               <span className="hero-badge">
-                <Hand /> Hand-finished in Jaipur
+                <Hand /> Hand-finished in Amritsar
               </span>
             </div>
           </div>
@@ -84,13 +84,13 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-head">
-              <div className="eyebrow">The Collections</div>
+              <div className="eyebrow">Timeless Collections</div>
               <h2 className="section-title">
                 Find your <em>forever piece</em>
               </h2>
               <p className="section-sub">
-                Four families of jewellery, one standard of craft. Every piece is designed in-house and finished by
-                hand.
+                Necklace sets, earrings, bangles and tikka — one standard of craft. Every piece is designed in-house
+                and finished by hand.
               </p>
             </div>
           </Reveal>
@@ -120,11 +120,11 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-head">
-              <div className="eyebrow">Most Loved</div>
+              <div className="eyebrow">Flat 40% Off · Most Loved</div>
               <h2 className="section-title">
                 The pieces everyone <em>asks about</em>
               </h2>
-              <p className="section-sub">Our bestsellers — chosen by the people who wear them every day.</p>
+              <p className="section-sub">Our bestsellers, now 40% off — chosen by the brides who wear them every day.</p>
             </div>
           </Reveal>
           <div className="product-grid">
@@ -148,46 +148,46 @@ export default function Home() {
           <div className="editorial">
             <Reveal className="editorial-media">
               <div className="editorial-frame" />
-              <img src={images.editorial} alt="Gold chains in the AURÉA atelier" loading="lazy" />
+              <img src={images.editorial} alt="Handcrafted temple necklace in the ZARMAHÉ atelier" loading="lazy" />
               <div className="editorial-tag">
                 <strong>40+</strong>
-                <span>Years at the bench</span>
+                <span>Years of craft</span>
               </div>
             </Reveal>
             <Reveal className="editorial-body" delay={120}>
-              <div className="eyebrow">The Atelier</div>
+              <div className="eyebrow">From Royal Roots to Modern Craft</div>
               <h2 className="section-title">
                 Made slowly, <em>worn forever</em>
               </h2>
               <p>
-                Our workshop sits in the old jewellers' quarter of Jaipur, where the same families have shaped gold
-                for centuries. We still use the tools they used — and a few new ones.
+                Our workshop sits in the old jewellers' lanes of Amritsar, where the same families have shaped gold
+                for generations. The timeless grandeur of Punjabi royalty lives in every piece we make.
               </p>
               <ul className="feature-list">
                 <li>
                   <Hand />
                   <div>
                     <b>Hand-finishing</b>
-                    <small>Every setting, link and clasp is finished by a master goldsmith.</small>
+                    <small>Every stone, setting and pearl drop is finished by a master artisan.</small>
                   </div>
                 </li>
                 <li>
                   <Gem />
                   <div>
-                    <b>Stones you can trust</b>
-                    <small>Conflict-free diamonds and natural pearls, graded and certified.</small>
+                    <b>Craft you can trust</b>
+                    <small>Kundan, polki and semi-precious stones, checked and certified by hand.</small>
                   </div>
                 </li>
                 <li>
                   <Shield />
                   <div>
-                    <b>A lifetime of care</b>
-                    <small>Free polishing, resizing and re-plating, for as long as you own it.</small>
+                    <b>Care after the wedding</b>
+                    <small>Free cleaning and re-plating for the first year, so your set stays as new.</small>
                   </div>
                 </li>
               </ul>
               <Link to="/about" className="link-arrow">
-                Meet the Maison <ArrowRight style={{ width: 15, height: 15 }} />
+                Meet the House <ArrowRight style={{ width: 15, height: 15 }} />
               </Link>
             </Reveal>
           </div>
@@ -199,16 +199,16 @@ export default function Home() {
         <div className="hero-bg" style={{ backgroundImage: `url(${images.herit})` }} />
         <div className="hero-overlay" />
         <Reveal className="heritage-content">
-          <div className="eyebrow">Since 1984</div>
+          <div className="eyebrow">The Bride &amp; Groom Edit</div>
           <h2 className="section-title">
-            Three generations of <em>goldsmiths</em>
+            Made for your <em>biggest day</em>
           </h2>
           <p className="section-sub" style={{ marginBottom: 30 }}>
-            From a single bench in Johari Bazaar to a modern maison — the craft has not changed, only the hands it
-            passes through.
+            From a single bench in Hall Bazaar to homes across the world — the craft has not changed, only the hands
+            it passes through.
           </p>
-          <Link to="/about" className="btn btn-outline">
-            Discover Our Heritage
+          <Link to="/collections" className="btn btn-outline">
+            Explore the Wedding Collection
           </Link>
         </Reveal>
       </section>
@@ -218,7 +218,7 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-head">
-              <div className="eyebrow">The AURÉA Promise</div>
+              <div className="eyebrow">The ZARMAHÉ Promise</div>
               <h2 className="section-title">
                 Luxury, <em>without the worry</em>
               </h2>

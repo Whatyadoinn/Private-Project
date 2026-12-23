@@ -27,6 +27,13 @@ export const Heart = ({ filled, ...p }) => (
   </svg>
 );
 
+export const User = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
+  </svg>
+);
+
 export const Bag = (p) => (
   <svg {...base} {...p}>
     <path d="M5 8h14l1 12H4L5 8z" />
@@ -125,13 +132,6 @@ export const Pin = (p) => (
   <svg {...base} {...p}>
     <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
     <circle cx="12" cy="9.5" r="2.5" />
-  </svg>
-);
-
-export const User = (p) => (
-  <svg {...base} {...p}>
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
   </svg>
 );
 

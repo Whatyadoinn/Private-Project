@@ -33,40 +33,41 @@ export const ORDER_STATUSES = ["Pending", "Processing", "Shipped", "Delivered", 
 
 export const DEFAULT_SITE = {
   announcement: {
-    line: "Complimentary insured shipping over ₹25,000",
-    code: "AUREA10",
-    note: "for 10% off",
+    line: "Flat 40% off on all jewellery",
+    right: "Free shipping over ₹2,500",
+    code: "",
+    note: "",
   },
   marquee: MARQUEE,
   promises: PROMISES,
   testimonials: TESTIMONIALS,
   values: VALUES,
   promos: [
-    { code: "AUREA10", percent: 10 },
+    { code: "ZARMAHE10", percent: 10 },
     { code: "FIRSTLIGHT", percent: 15 },
   ],
-  freeShippingThreshold: 25000,
-  shippingFee: 499,
+  freeShippingThreshold: 2500,
+  shippingFee: 149,
 };
 
 export const DEFAULT_ADMIN = {
   name: "Store Admin",
-  email: "admin@aurea.com",
+  email: "admin@zarmahe.com",
   password: "admin123",
 };
 
 const K = {
-  cart: "aurea_cart",
-  wishlist: "aurea_wishlist",
-  products: "aurea_products_v1",
-  categories: "aurea_categories_v1",
-  site: "aurea_site_v1",
-  orders: "aurea_orders_v1",
-  users: "aurea_users_v1",
-  session: "aurea_session_v1",
-  subscribers: "aurea_subscribers_v1",
-  admin: "aurea_admin_v1",
-  adminSession: "aurea_admin_session_v1",
+  cart: "zarmahe_cart",
+  wishlist: "zarmahe_wishlist",
+  products: "zarmahe_products_v1",
+  categories: "zarmahe_categories_v1",
+  site: "zarmahe_site_v1",
+  orders: "zarmahe_orders_v1",
+  users: "zarmahe_users_v1",
+  session: "zarmahe_session_v1",
+  subscribers: "zarmahe_subscribers_v1",
+  admin: "zarmahe_admin_v1",
+  adminSession: "zarmahe_admin_session_v1",
 };
 
 const loadSite = () => {
@@ -202,7 +203,7 @@ export function ShopProvider({ children }) {
       const total = afterDiscount + shipping;
 
       const order = {
-        number: "AUR-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        number: "ZAR-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
         date: new Date().toISOString(),
         status: "Pending",
         accountEmail: account ? account.email : null,
@@ -289,7 +290,9 @@ export function ShopProvider({ children }) {
     ({ email, password }) => {
       const clean = email.trim().toLowerCase();
       const user = users.find((u) => u.email.toLowerCase() === clean);
-      if (!user || user.password !== password) return { ok: false, error: "Email or password is not correct." };
+      if (!user || user.password !== password) {
+        return { ok: false, error: "Email or password is not correct. Create an account if you are new." };
+      }
       setSessionId(user.id);
       return { ok: true, user };
     },

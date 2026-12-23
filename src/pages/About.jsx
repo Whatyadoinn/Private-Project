@@ -19,15 +19,15 @@ export default function About() {
         <div className="hero-overlay" />
         <div className="container">
           <div className="about-hero-content fade-up">
-            <div className="eyebrow">Est. 1984 · Jaipur</div>
+            <div className="eyebrow">Est. 1984 · Amritsar</div>
             <h1>
               Three generations.
               <br />
               <em>One obsession.</em>
             </h1>
             <p>
-              AURÉA began at a single bench in Johari Bazaar. Today our pieces are worn in twenty-three countries —
-              and the same family still signs off every setting.
+              ZARMAHÉ began at a single bench in Hall Bazaar, Amritsar. Today our pieces are worn in twenty-three
+              countries — and the same family still signs off every setting.
             </p>
           </div>
         </div>
@@ -46,11 +46,11 @@ export default function About() {
               <div className="story-body">
                 <p>
                   We grew up sweeping gold dust from the workshop floor. We watched our father melt old wedding
-                  jewellery into new bands, and learned that gold has no end — only chapters. That is how AURÉA
+                  jewellery into new bands, and learned that gold has no end — only chapters. That is how ZARMAHÉ
                   still works: slow, careful, and by hand.
                 </p>
                 <p>
-                  Every ring, hoop and pendant is designed under one roof in Jaipur. Our artisans set stones with
+                  Every necklace, jhumki and tikka is designed under one roof in Amritsar. Our artisans set stones with
                   tools that belonged to their grandfathers, and we test each clasp a hundred times before it is
                   boxed. Nothing is rushed. Nothing is outsourced to a factory.
                 </p>
@@ -64,7 +64,7 @@ export default function About() {
               <div className="stat-band">
                 <div>
                   <strong>1984</strong>
-                  <span>Founded in Jaipur</span>
+                  <span>Founded in Amritsar</span>
                 </div>
                 <div>
                   <strong>40+</strong>
@@ -91,7 +91,7 @@ export default function About() {
             <div className="section-head">
               <div className="eyebrow">What We Believe</div>
               <h2 className="section-title">
-                The AURÉA <em>way</em>
+                The ZARMAHÉ <em>way</em>
               </h2>
             </div>
           </Reveal>
@@ -115,10 +115,10 @@ export default function About() {
           <div className="editorial">
             <Reveal className="editorial-media">
               <div className="editorial-frame" />
-              <img src={images.hands} alt="Gold rings and bracelet worn on the hand" loading="lazy" />
+              <img src={images.hands} alt="Antique gold bangles from the ZARMAHÉ atelier" loading="lazy" />
               <div className="editorial-tag">
                 <strong>11</strong>
-                <span>Pairs of hands per ring</span>
+                <span>Pairs of hands per piece</span>
               </div>
             </Reveal>
             <Reveal className="editorial-body" delay={120}>
@@ -128,8 +128,8 @@ export default function About() {
               </h2>
               <p>
                 Wax, flame, file, polish. The first drawing of a piece happens in pencil, the next one in wax, and
-                the last one in gold. Our designers work beside our goldsmiths — so an idea can go from paper to a
-                finished ring without leaving the building.
+                the last one in gold. Our designers work beside our artisans — so an idea can go from paper to a
+                finished necklace without leaving the building.
               </p>
               <ul className="feature-list">
                 <li>
@@ -142,8 +142,8 @@ export default function About() {
                 <li>
                   <Gem />
                   <div>
-                    <b>Recycled 18k gold</b>
-                    <small>We refine and reuse old gold, and trace every new gram to a responsible source.</small>
+                    <b>Trusted materials</b>
+                    <small>Kundan, polki and semi-precious stones, checked by hand and set in gold-plated brass.</small>
                   </div>
                 </li>
               </ul>
@@ -192,12 +192,12 @@ export default function About() {
           <h2>
             Find the one that feels <em style={{ color: "var(--gold-light)", fontStyle: "italic" }}>like you</em>.
           </h2>
-          <p>Explore the collection, or write to our concierge for a private appointment.</p>
+                        <p>Explore the collection, or write to our concierge for a private appointment.</p>
           <div className="cta-actions">
             <Link to="/collections" className="btn btn-gold">
               Explore the Collection
             </Link>
-            <a href="mailto:concierge@aurea.example" className="btn btn-outline">
+            <a href="mailto:concierge@zarmahe.example" className="btn btn-outline">
               Book an Appointment
             </a>
           </div>

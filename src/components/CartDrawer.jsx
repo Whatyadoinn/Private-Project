@@ -154,7 +154,7 @@ export default function CartDrawer() {
             <div className="drawer-empty">
               <Bag />
               <h3>Your bag is empty</h3>
-              <p>Discover hand-finished pieces in 18k gold, pearls and ethical diamonds.</p>
+              <p>Discover handcrafted kundan, polki and gold jewellery inspired by Punjab.</p>
               <Link to="/collections" className="btn btn-outline" onClick={close}>
                 Explore the Collection
               </Link>
@@ -300,7 +300,7 @@ export default function CartDrawer() {
             <button type="button" className="btn btn-gold btn-block" onClick={startCheckout}>
               Proceed to Checkout
             </button>
-            <p className="drawer-note">Free 30-day returns · Lifetime care on every piece</p>
+            <p className="drawer-note">7-day easy returns · Free shipping over {formatINR(site.freeShippingThreshold)}</p>
           </div>
         )}
 

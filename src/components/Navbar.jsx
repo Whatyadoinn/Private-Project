@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
-import { Diamond, Search, Heart, Bag, Close, ArrowRight, User } from "./icons";
+import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -11,7 +11,7 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const { count, wishlist, setDrawerOpen, products, site, account } = useShop();
+  const { count, wishlist, account, setDrawerOpen, products, site } = useShop();
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -82,19 +82,20 @@ export default function Navbar() {
       <header className="site-header">
         <div className="announce" style={{ marginTop: scrolled ? "-34px" : "0" }}>
           {site.announcement.line} <span className="hide-sm">✦</span>
+          <span className="hide-sm">{site.announcement.right}</span>
           {site.announcement.code && (
             <>
-              <span className="hide-sm">Use code</span> <b>{site.announcement.code}</b>{" "}
+              <span className="hide-sm"> · Use code</span> <b>{site.announcement.code}</b>{" "}
               <span className="hide-sm">{site.announcement.note}</span>
             </>
           )}
         </div>
         <nav className={`nav ${solid ? "scrolled" : ""}`} aria-label="Main">
           <div className="nav-inner">
-            <Link to="/" className="brand" aria-label="AURÉA home">
+            <Link to="/" className="brand" aria-label="ZARMAHÉ home">
               <Diamond />
               <span>
-                AUR<em>É</em>A
+                ZARMAH<em>É</em>
               </span>
             </Link>
 
@@ -112,7 +113,7 @@ export default function Navbar() {
               <button type="button" className="icon-btn" aria-label="Search jewellery" onClick={() => setSearchOpen(true)}>
                 <Search />
               </button>
-              <Link to="/account" className="icon-btn" aria-label={account ? `Account, ${account.name}` : "Sign in to your account"}>
+              <Link to="/account" className="icon-btn" aria-label={account ? `Account, signed in as ${account.name}` : "Sign in"}>
                 <User />
                 {account && <span className="online-dot" />}
               </Link>
@@ -142,7 +143,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
-        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Account" }].map((l, i) => (
+        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
           <Link
             key={l.to}
             to={l.to}
@@ -154,7 +155,7 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
-        <div className="mobile-menu-foot">Jaipur · Mumbai · Worldwide delivery</div>
+        <div className="mobile-menu-foot">Amritsar · Ludhiana · Worldwide delivery</div>
       </div>
 
       {/* Search overlay */}
@@ -168,7 +169,7 @@ export default function Navbar() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search rings, pearls, diamonds…"
+                placeholder="Search jhumki, chooda, kundan…"
                 aria-label="Search jewellery"
               />
               <button type="button" className="search-close" onClick={() => setSearchOpen(false)}>
@@ -180,7 +181,7 @@ export default function Navbar() {
               <>
                 <p className="search-hint">Popular searches</p>
                 <div className="chips" style={{ marginTop: 12 }}>
-                  {["Diamond", "Pearl", "Gold", "Rings", "Earrings"].map((s) => (
+                  {["Kundan", "Jhumki", "Chooda", "Tikka", "Polki"].map((s) => (
                     <button key={s} type="button" className="chip" onClick={() => setQuery(s)}>
                       {s}
                     </button>
