@@ -34,7 +34,7 @@ export default function About() {
       </section>
 
       {/* ---------- STORY ---------- */}
-      <section className="section">
+      <section className="section band-ivory about-story">
         <div className="container">
           <div className="story">
             <div className="story-label">Our Story</div>
@@ -156,7 +156,7 @@ export default function About() {
       </section>
 
       {/* ---------- PROMISE ---------- */}
-      <section className="section" style={{ paddingTop: 40 }}>
+      <section className="section band-ivory promise-band">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -188,7 +188,8 @@ export default function About() {
       {/* ---------- CTA ---------- */}
       <section className="cta-band">
         <Reveal>
-          <div className="eyebrow">Your Piece Awaits</div>
+          <div className="script-accent">your piece awaits</div>
+          <div className="eyebrow">Visit the House of ZARMAHÉ</div>
           <h2>
             Find the one that feels <em style={{ color: "var(--gold-light)", fontStyle: "italic" }}>like you</em>.
           </h2>

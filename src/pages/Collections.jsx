@@ -80,23 +80,27 @@ export default function Collections() {
 
   return (
     <div className="page">
-      <div className="container">
-        <div className="page-head">
-          <div className="crumb">
-            <Link to="/">Home</Link>
-            <i>✦</i>
-            <span>Collections</span>
+      <div className="band-ivory page-head-band">
+        <div className="container">
+          <div className="page-head">
+            <div className="crumb">
+              <Link to="/">Home</Link>
+              <i>✦</i>
+              <span>Collections</span>
+            </div>
+            <h1>
+              Flat <em>40% off</em>
+            </h1>
+            <p>
+              Necklace sets, earrings, bangles and tikka — handcrafted kundan, polki and gold jewellery at 40% off. Filter,
+              search and find the one.
+            </p>
+            <div className="rule" />
           </div>
-          <h1>
-            Flat <em>40% off</em>
-          </h1>
-          <p>
-            Necklace sets, earrings, bangles and tikka — handcrafted kundan, polki and gold jewellery at 40% off. Filter,
-            search and find the one.
-          </p>
-          <div className="rule" />
         </div>
+      </div>
 
+      <div className="container">
         <div className="tools">
           <div className="chips" role="tablist" aria-label="Filter by category">
             <button

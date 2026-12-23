@@ -40,7 +40,10 @@ export default function Home() {
               Royal roots,
               <em>modern craft.</em>
             </h1>
-            <p className="hero-sub fade-up" style={{ animationDelay: "0.32s" }}>
+            <div className="hero-script fade-up" style={{ animationDelay: "0.28s" }}>
+              handcrafted in amritsar
+            </div>
+            <p className="hero-sub fade-up" style={{ animationDelay: "0.38s" }}>
               Rooted in Punjab's rich heritage, we bring timeless craftsmanship to life through handcrafted kundan,
               polki and gold jewellery — made for the wedding day and every celebration after.
             </p>
@@ -79,8 +82,9 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ---------- CATEGORIES ---------- */}
-      <section className="section" id="collections">
+      {/* ---------- CATEGORIES + BESTSELLERS (ivory band) ---------- */}
+      <div className="band-ivory home-ivory">
+      <section className="section cat-band" id="collections">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -95,19 +99,21 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="cat-grid">
+          <div className="cat-grid cat-grid-arch">
             {categories.map((cat, i) => (
               <Reveal key={cat.name} delay={i * 90}>
-                <Link to={`/collections?cat=${cat.name}`} className="cat-card" aria-label={`Shop ${cat.name}`}>
-                  <img src={cat.image} alt={cat.name} loading="lazy" />
-                  <div className="cat-shade" />
-                  <div className="cat-info">
-                    <span className="cat-go">
-                      <ArrowRight style={{ width: 16, height: 16 }} />
-                    </span>
+                <Link to={`/collections?cat=${cat.name}`} className="cat-arch" aria-label={`Shop ${cat.name}`}>
+                  <span className="cat-arch-media">
+                    <img src={cat.image} alt={cat.name} loading="lazy" />
+                    <span className="cat-arch-index">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
+                  <span className="cat-arch-body">
                     <h3>{cat.name}</h3>
                     <span>{cat.tagline}</span>
-                  </div>
+                    <em>
+                      Explore <ArrowRight style={{ width: 12, height: 12 }} />
+                    </em>
+                  </span>
                 </Link>
               </Reveal>
             ))}
@@ -116,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* ---------- BESTSELLERS ---------- */}
-      <section className="section" style={{ paddingTop: 20 }}>
+      <section className="section best-band">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -141,9 +147,70 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
+
+      {/* ---------- LOOKBOOK ---------- */}
+      <section className="section lookbook">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div className="eyebrow">The Bridal Lookbook</div>
+              <h2 className="section-title">
+                A jewel for <em>every ritual</em>
+              </h2>
+              <p className="section-sub">
+                From the chooda on your wrists to the tikka on your parting — pieces chosen for each ceremony of the
+                wedding week.
+              </p>
+            </div>
+          </Reveal>
+          <div className="lookbook-grid">
+            {[
+              {
+                img: images.hero,
+                script: "for the bride",
+                title: "The Bridal Set",
+                text: "Kundan · Polki · Pearls",
+                to: "/collections?cat=Necklace%20Sets",
+              },
+              {
+                img: images.hands,
+                script: "for the chooda",
+                title: "Bangles & Chooda",
+                text: "Antique gold & red enamel",
+                to: "/collections?cat=Bangles",
+                tall: true,
+              },
+              {
+                img: images.brooch,
+                script: "for the parting",
+                title: "Tikka & Kalire",
+                text: "A crown for the big day",
+                to: "/collections?cat=Tikka%20%26%20Kalire",
+              },
+            ].map((card, i) => (
+              <Reveal key={card.title} delay={i * 110}>
+                <Link
+                  to={card.to}
+                  className={`lookbook-card ${card.tall ? "tall" : ""}`}
+                  aria-label={card.title}
+                >
+                  <img src={card.img} alt={card.title} loading="lazy" />
+                  <span className="lookbook-shade" />
+                  <div className="lookbook-info">
+                    <span className="script-line">{card.script}</span>
+                    <h3>{card.title}</h3>
+                    <span>{card.text}</span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ---------- EDITORIAL / ATELIER ---------- */}
-      <section className="section" style={{ paddingTop: 40 }}>
+      <section className="section band-ivory editorial-band">
         <div className="container">
           <div className="editorial">
             <Reveal className="editorial-media">
@@ -199,7 +266,8 @@ export default function Home() {
         <div className="hero-bg" style={{ backgroundImage: `url(${images.herit})` }} />
         <div className="hero-overlay" />
         <Reveal className="heritage-content">
-          <div className="eyebrow">The Bride &amp; Groom Edit</div>
+          <div className="script-accent">the bridal edit</div>
+          <div className="eyebrow">Handcrafted for Weddings</div>
           <h2 className="section-title">
             Made for your <em>biggest day</em>
           </h2>
@@ -214,7 +282,7 @@ export default function Home() {
       </section>
 
       {/* ---------- PROMISE ---------- */}
-      <section className="section">
+      <section className="section band-ivory promise-band">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -269,9 +337,25 @@ function Testimonials() {
   const safeIndex = index % total;
   const current = list[safeIndex];
 
+  const initials = current.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
   return (
-    <section className="section" style={{ paddingTop: 20 }}>
+    <section className="section testi-section">
       <div className="container">
+        <Reveal>
+          <div className="section-head">
+            <div className="eyebrow">Kind Words</div>
+            <h2 className="section-title">
+              Loved by <em>every bride</em>
+            </h2>
+          </div>
+        </Reveal>
         <Reveal>
           <div className="testi">
             <span className="testi-quote-mark">“</span>
@@ -282,8 +366,15 @@ function Testimonials() {
                 ))}
               </div>
               <p className="testi-text">{current.quote}</p>
-              <div className="testi-name">{current.name}</div>
-              <div className="testi-role">{current.role}</div>
+              <div className="testi-author">
+                <span className="testi-medallion" aria-hidden="true">
+                  {initials}
+                </span>
+                <div>
+                  <div className="testi-name">{current.name}</div>
+                  <div className="testi-role">{current.role}</div>
+                </div>
+              </div>
             </div>
             <div className="testi-nav">
               <button

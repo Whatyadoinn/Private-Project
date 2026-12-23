@@ -13,6 +13,7 @@ export default function Footer() {
                 ZARMAH<em>É</em>
               </span>
             </Link>
+            <span className="brand-script">Heritage Jewellery Inspired by Punjab</span>
             <p>
               Heritage jewellery inspired by Punjab. Handcrafted kundan, polki and gold-plated pieces made for weddings,
               festivals and every day after.
