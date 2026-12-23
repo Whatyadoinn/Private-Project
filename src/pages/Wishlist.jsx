@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import { useShop } from "../store";
-import { PRODUCTS } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
 import { Heart } from "../components/icons";
 
 export default function Wishlist() {
-  const { wishlist } = useShop();
-  const saved = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const { wishlist, products } = useShop();
+  const saved = products.filter((p) => wishlist.includes(p.id));
 
   return (
     <div className="page">

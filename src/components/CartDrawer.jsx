@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useShop, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, PROMO_CODES } from "../store";
+import { useShop } from "../store";
 import { formatINR } from "../data/products";
 import { Close, Trash, Bag, Check, ArrowLeft } from "./icons";
 
 const EMPTY_FORM = { name: "", email: "", phone: "", address: "", city: "", pin: "" };
 
 export default function CartDrawer() {
-  const { items, count, subtotal, drawerOpen, setDrawerOpen, updateQty, removeItem, clearCart, toast } = useShop();
+  const { items, count, subtotal, drawerOpen, setDrawerOpen, updateQty, removeItem, toast, site, account, placeOrder: saveOrder } = useShop();
   const [step, setStep] = useState("bag"); // bag | checkout | done
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState(null);
@@ -35,24 +35,49 @@ export default function CartDrawer() {
     return () => window.removeEventListener("keydown", onKey);
   }, [drawerOpen]);
 
+  // Always show the bag view when the drawer opens again after an order.
+  useEffect(() => {
+    if (drawerOpen && step === "done") {
+      setStep("bag");
+      setOrder(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drawerOpen]);
+
+  const threshold = Number(site.freeShippingThreshold) || 0;
+  const fee = Number(site.shippingFee) || 0;
   const discount = promo ? Math.round(subtotal * promo.rate) : 0;
   const afterDiscount = subtotal - discount;
-  const shipping = afterDiscount === 0 ? 0 : afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const shipping = afterDiscount === 0 || afterDiscount >= threshold ? 0 : fee;
   const total = afterDiscount + shipping;
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const remaining = Math.max(0, threshold - subtotal);
+  const progress = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 100;
 
   const applyPromo = (e) => {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
-    if (PROMO_CODES[code]) {
-      setPromo({ code, rate: PROMO_CODES[code] });
+    const found = site.promos.find((p) => p.code.toUpperCase() === code && Number(p.percent) > 0);
+    if (found) {
+      setPromo({ code: found.code, rate: Number(found.percent) / 100 });
       setPromoInput("");
       setPromoError("");
-      toast(`Code ${code} applied`);
+      toast(`Code ${found.code} applied`);
     } else {
-      setPromoError("That code is not valid. Try ZARMAHE10.");
+      const first = site.promos[0]?.code;
+      setPromoError(first ? `That code is not valid. Try ${first}.` : "That code is not valid.");
     }
+  };
+
+  const startCheckout = () => {
+    if (account) {
+      setForm((f) => ({
+        ...f,
+        name: f.name || account.name || "",
+        email: f.email || account.email || "",
+        phone: f.phone || account.phone || "",
+      }));
+    }
+    setStep("checkout");
   };
 
   const setField = (key) => (e) => {
@@ -72,9 +97,9 @@ export default function CartDrawer() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    const number = "ZAR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    setOrder({ number, total, pieces: count, name: form.name.split(" ")[0], email: form.email });
-    clearCart();
+    const created = saveOrder(form, promo ? promo.code : null);
+    if (!created) return;
+    setOrder({ number: created.number, total: created.total, pieces: count, name: form.name.split(" ")[0], email: form.email });
     setPromo(null);
     setForm(EMPTY_FORM);
     setStep("done");
@@ -129,7 +154,7 @@ export default function CartDrawer() {
             <div className="drawer-empty">
               <Bag />
               <h3>Your bag is empty</h3>
-              <p>Discover handcrafted kundan, polki and gold jewellery inspired by Punjab.</p>
+              <p>Discover hand-finished pieces in 18k gold, pearls and ethical diamonds.</p>
               <Link to="/collections" className="btn btn-outline" onClick={close}>
                 Explore the Collection
               </Link>
@@ -215,6 +240,15 @@ export default function CartDrawer() {
               </div>
               <p style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.7 }}>
                 This is a demo checkout. No payment is taken and no data leaves your device.
+                {!account && (
+                  <>
+                    {" "}
+                    <Link to="/account" onClick={close} style={{ color: "var(--gold-2)", borderBottom: "1px solid rgba(201,162,75,.4)" }}>
+                      Sign in
+                    </Link>{" "}
+                    to save this order to your account.
+                  </>
+                )}
               </p>
             </form>
           )}
@@ -263,10 +297,10 @@ export default function CartDrawer() {
               <strong>{formatINR(total)}</strong>
             </div>
 
-            <button type="button" className="btn btn-gold btn-block" onClick={() => setStep("checkout")}>
+            <button type="button" className="btn btn-gold btn-block" onClick={startCheckout}>
               Proceed to Checkout
             </button>
-            <p className="drawer-note">7-day easy returns · Free shipping over ₹2,500</p>
+            <p className="drawer-note">Free 30-day returns · Lifetime care on every piece</p>
           </div>
         )}
 

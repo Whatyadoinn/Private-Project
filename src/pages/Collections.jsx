@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
-import { PRODUCTS, CATEGORIES } from "../data/products";
+import { useShop } from "../store";
 import { Search, Close } from "../components/icons";
 
 const PRICE_FILTERS = [
@@ -20,12 +20,12 @@ const SORTS = [
   { id: "name", label: "Name: A to Z" },
 ];
 
-const CATEGORY_NAMES = CATEGORIES.map((c) => c.name);
-
 export default function Collections() {
+  const { products, categories } = useShop();
+  const categoryNames = categories.map((c) => c.name);
   const [params, setParams] = useSearchParams();
   const rawCategory = params.get("cat");
-  const category = CATEGORY_NAMES.includes(rawCategory) ? rawCategory : "All";
+  const category = categoryNames.includes(rawCategory) ? rawCategory : "All";
   const query = params.get("q") || "";
   const [sort, setSort] = useState("featured");
   const [price, setPrice] = useState("all");
@@ -38,7 +38,7 @@ export default function Collections() {
   };
 
   const list = useMemo(() => {
-    let out = PRODUCTS.filter((p) => category === "All" || p.category === category);
+    let out = products.filter((p) => category === "All" || p.category === category);
 
     const q = query.trim().toLowerCase();
     if (q) {
@@ -66,7 +66,7 @@ export default function Collections() {
         break;
     }
     return sorted;
-  }, [category, query, price, sort]);
+  }, [products, category, query, price, sort]);
 
   const activeFilters = category !== "All" || query.trim() !== "" || price !== "all" || sort !== "featured";
 
@@ -76,7 +76,7 @@ export default function Collections() {
     setPrice("all");
   };
 
-  const countFor = (name) => PRODUCTS.filter((p) => p.category === name).length;
+  const countFor = (name) => products.filter((p) => p.category === name).length;
 
   return (
     <div className="page">
@@ -88,11 +88,11 @@ export default function Collections() {
             <span>Collections</span>
           </div>
           <h1>
-            Flat <em>40% off</em>
+            The <em>Collections</em>
           </h1>
           <p>
-            Necklace sets, earrings, bangles and tikka — handcrafted kundan, polki and gold jewellery at 40% off. Filter,
-            search and find the one.
+            Rings, earrings, necklaces and bracelets in 18k gold, pearls and ethical diamonds. Filter, search and find
+            the one.
           </p>
           <div className="rule" />
         </div>
@@ -104,9 +104,9 @@ export default function Collections() {
               className={`chip ${category === "All" ? "active" : ""}`}
               onClick={() => updateParam("cat", "")}
             >
-              All ({PRODUCTS.length})
+              All ({products.length})
             </button>
-            {CATEGORY_NAMES.map((name) => (
+            {categoryNames.map((name) => (
               <button
                 key={name}
                 type="button"

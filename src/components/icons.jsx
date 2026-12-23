@@ -27,13 +27,6 @@ export const Heart = ({ filled, ...p }) => (
   </svg>
 );
 
-export const User = (p) => (
-  <svg {...base} {...p}>
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
-  </svg>
-);
-
 export const Bag = (p) => (
   <svg {...base} {...p}>
     <path d="M5 8h14l1 12H4L5 8z" />
@@ -132,6 +125,47 @@ export const Pin = (p) => (
   <svg {...base} {...p}>
     <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
     <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+);
+
+export const User = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+  </svg>
+);
+
+export const Lock = (p) => (
+  <svg {...base} {...p}>
+    <rect x="5" y="10.5" width="14" height="10" rx="2" />
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+  </svg>
+);
+
+export const Plus = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+export const Edit = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+    <path d="M13.5 6.5l4 4" />
+  </svg>
+);
+
+export const LogOut = (p) => (
+  <svg {...base} {...p}>
+    <path d="M10 4H5v16h5" />
+    <path d="M14 8l4 4-4 4M18 12H9" />
+  </svg>
+);
+
+export const Settings = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" />
   </svg>
 );
 

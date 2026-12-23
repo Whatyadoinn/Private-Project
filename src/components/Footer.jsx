@@ -10,12 +10,12 @@ export default function Footer() {
             <Link to="/" className="brand">
               <Diamond />
               <span>
-                ZARMAH<em>É</em>
+                AUR<em>É</em>A
               </span>
             </Link>
             <p>
-              Heritage jewellery inspired by Punjab. Handcrafted kundan, polki and gold-plated pieces made for weddings,
-              festivals and every day after.
+              Fine jewellery, hand-finished by three generations of goldsmiths in Jaipur. Made to be worn every
+              day, and kept for a lifetime.
             </p>
             <div className="socials">
               <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -37,25 +37,28 @@ export default function Footer() {
                 <Link to="/collections">All Pieces</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Necklace%20Sets">Necklace Sets</Link>
+                <Link to="/collections?cat=Rings">Rings</Link>
               </li>
               <li>
                 <Link to="/collections?cat=Earrings">Earrings</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Bangles">Bangles</Link>
+                <Link to="/collections?cat=Necklaces">Necklaces</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Tikka%20%26%20Kalire">Tikka &amp; Kalire</Link>
+                <Link to="/collections?cat=Bracelets">Bracelets</Link>
               </li>
               <li>
                 <Link to="/wishlist">Wishlist</Link>
+              </li>
+              <li>
+                <Link to="/account">My Account</Link>
               </li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h4>The House</h4>
+            <h4>The Maison</h4>
             <ul>
               <li>
                 <Link to="/about">Our Story</Link>
@@ -64,13 +67,10 @@ export default function Footer() {
                 <Link to="/about">Craftsmanship</Link>
               </li>
               <li>
-                <Link to="/collections">Flat 40% Off</Link>
+                <Link to="/about">Ethical Sourcing</Link>
               </li>
-              <li>
-                <Link to="/account">Sign In / Create Account</Link>
-              </li>
-              <li>7-Day Returns</li>
-              <li>Free Shipping Over ₹2,500</li>
+              <li>Lifetime Care</li>
+              <li>30-Day Returns</li>
             </ul>
           </div>
 
@@ -78,20 +78,20 @@ export default function Footer() {
             <h4>Client Concierge</h4>
             <ul>
               <li>
-                <a href="mailto:concierge@zarmahe.example">
+                <a href="mailto:concierge@aurea.example">
                   <Mail style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
-                  concierge@zarmahe.example
+                  concierge@aurea.example
                 </a>
               </li>
               <li>
-                <a href="tel:+911832345678">
+                <a href="tel:+911412345678">
                   <Phone style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
-                  +91 183 234 5678
+                  +91 141 234 5678
                 </a>
               </li>
               <li>
                 <Pin style={{ width: 15, height: 15, display: "inline", marginRight: 8, verticalAlign: "-2px", color: "var(--gold-2)" }} />
-                Hall Bazaar, Amritsar
+                Johari Bazaar, Jaipur
               </li>
               <li>Mon – Sat · 10am to 7pm IST</li>
             </ul>
@@ -99,8 +99,10 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} ZARMAHÉ Heritage Jewellery. All rights reserved.</span>
-          <span>✦ Handcrafted in Amritsar · Inspired by Punjab</span>
+          <span>© {new Date().getFullYear()} AURÉA Fine Jewellery. All rights reserved.</span>
+          <span>
+            ✦ BIS Hallmarked · Conflict-free stones · <Link to="/admin" style={{ color: "var(--gold-2)" }}>Admin</Link>
+          </span>
         </div>
       </div>
     </footer>

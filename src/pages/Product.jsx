@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useShop } from "../store";
-import { findProduct, getRelated, formatINR } from "../data/products";
+import { getRelated, formatINR } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
 import { ArrowRight, Check, Heart, Shield, Star, Truck } from "../components/icons";
 
 export default function Product() {
   const { id } = useParams();
-  const product = findProduct(id);
-  const { addToCart, toggleWishlist, wishlist } = useShop();
+  const { addToCart, toggleWishlist, wishlist, products, site } = useShop();
+  const product = products.find((p) => p.id === id);
 
   const [size, setSize] = useState("Default");
   const [qty, setQty] = useState(1);
@@ -17,13 +17,11 @@ export default function Product() {
   const [openAcc, setOpenAcc] = useState(0);
 
   useEffect(() => {
-    if (product) {
-      setSize(product.sizes ? product.sizes[Math.floor(product.sizes.length / 2)] : "Default");
-    }
+    setSize(product && product.sizes && product.sizes.length ? product.sizes[Math.floor(product.sizes.length / 2)] : "Default");
     setQty(1);
     setActiveImg(0);
     setOpenAcc(0);
-  }, [id]);
+  }, [id, product]);
 
   if (!product) {
     return (
@@ -41,12 +39,16 @@ export default function Product() {
     );
   }
 
-  const images = [product.image, ...(product.more || [])];
+  const images = [product.image, ...(product.more || [])].filter(Boolean);
   const wished = wishlist.includes(product.id);
   const badgeText = product.badge || (product.isNew ? "New" : "");
   const savings = product.compareAt ? product.compareAt - product.price : 0;
-  const related = getRelated(product);
-  const lowStock = product.stock <= 5;
+  const related = getRelated(product, products);
+  const stock = Number(product.stock) || 0;
+  const lowStock = stock <= 5;
+  const soldOut = stock <= 0;
+  const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : null;
+  const specs = Array.isArray(product.specs) ? product.specs : [];
 
   const accordion = [
     { title: "Details", body: product.description },
@@ -56,11 +58,11 @@ export default function Product() {
     },
     {
       title: "Shipping & Returns",
-      body: "Free insured shipping on orders over ₹2,500; otherwise a flat ₹149. Every piece is dispatched from our Amritsar workshop in 1–2 working days and arrives in 2–5 working days. Returns are free within 7 days in original condition.",
+      body: `Complimentary insured shipping on orders over ${formatINR(site.freeShippingThreshold)}; otherwise a flat ${formatINR(site.shippingFee)}. Every piece is dispatched from our Jaipur atelier in 1–2 working days and arrives in 3–5 working days. Returns are free within 30 days in original condition.`,
     },
     {
       title: "Certificate",
-      body: "Each ZARMAHÉ piece ships with an authenticity card from our head artisan and a care guide. Every stone is checked by hand before it is boxed.",
+      body: "Each AURÉA piece ships with a BIS hallmark certificate and a signed authenticity card from our head goldsmith. Diamonds over 0.30 ct include an independent grading report.",
     },
   ];
 
@@ -105,10 +107,10 @@ export default function Product() {
             <h1>{product.name}</h1>
             <div className="pdp-rating">
               <span className="p-stars">
-                <Star style={{ width: 13, height: 13 }} /> {product.rating.toFixed(1)}
+                <Star style={{ width: 13, height: 13 }} /> {Number(product.rating || 0).toFixed(1)}
               </span>
               <span>·</span>
-              <span>{product.reviews} reviews</span>
+              <span>{product.reviews || 0} reviews</span>
               <span>·</span>
               <span>SKU {product.id.slice(0, 6).toUpperCase()}</span>
             </div>
@@ -126,18 +128,18 @@ export default function Product() {
             <p className="pdp-desc">{product.description}</p>
 
             <div className="spec-row">
-              {product.specs.map((s) => (
+              {specs.map((s) => (
                 <span className="spec" key={s}>
                   {s}
                 </span>
               ))}
             </div>
 
-            {product.sizes && (
+            {sizes && (
               <div className="size-block">
                 <div className="size-label">
                   <span>
-                    {product.sizeLabel}
+                    {product.sizeLabel || "Size"}
                     {product.sizeUnit ? ` (${product.sizeUnit})` : ""}
                   </span>
                   <button type="button" onClick={() => setOpenAcc(2)}>
@@ -145,7 +147,7 @@ export default function Product() {
                   </button>
                 </div>
                 <div className="size-row">
-                  {product.sizes.map((s) => (
+                  {sizes.map((s) => (
                     <button
                       key={s}
                       type="button"
@@ -157,7 +159,7 @@ export default function Product() {
                     </button>
                   ))}
                 </div>
-                <p className="size-help">{product.sizeHelp}</p>
+                {product.sizeHelp && <p className="size-help">{product.sizeHelp}</p>}
               </div>
             )}
 
@@ -171,8 +173,8 @@ export default function Product() {
                   +
                 </button>
               </div>
-              <button type="button" className="btn btn-gold" onClick={() => addToCart(product.id, size, qty)}>
-                Add to Bag · {formatINR(product.price * qty)}
+              <button type="button" className="btn btn-gold" disabled={soldOut} onClick={() => addToCart(product.id, size, qty)}>
+                {soldOut ? "Sold Out" : `Add to Bag · ${formatINR(product.price * qty)}`}
               </button>
               <button
                 type="button"
@@ -186,7 +188,11 @@ export default function Product() {
 
             <span className="stock-note">
               <span className={`stock-dot ${lowStock ? "low" : ""}`} />
-              {lowStock ? `Only ${product.stock} left — made in small batches` : `In stock · ${product.stock} available`}
+              {soldOut
+                ? "Sold out — new pieces are on the bench"
+                : lowStock
+                  ? `Only ${stock} left — made in small batches`
+                  : `In stock · ${stock} available`}
             </span>
 
             <div className="accordion">
@@ -216,7 +222,7 @@ export default function Product() {
                 <Shield /> Lifetime care
               </div>
               <div>
-                <Check /> 7-day returns
+                <Check /> 30-day returns
               </div>
             </div>
           </div>

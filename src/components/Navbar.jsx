@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useShop } from "../store";
-import { PRODUCTS, formatINR } from "../data/products";
-import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
+import { formatINR } from "../data/products";
+import { Diamond, Search, Heart, Bag, Close, ArrowRight, User } from "./icons";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -11,7 +11,7 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const { count, wishlist, user, setDrawerOpen } = useShop();
+  const { count, wishlist, setDrawerOpen, products, site, account } = useShop();
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -63,10 +63,10 @@ export default function Navbar() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return PRODUCTS.filter((p) =>
-      [p.name, p.category, p.note, p.material].join(" ").toLowerCase().includes(q)
-    ).slice(0, 6);
-  }, [query]);
+    return products
+      .filter((p) => [p.name, p.category, p.note, p.material].join(" ").toLowerCase().includes(q))
+      .slice(0, 6);
+  }, [query, products]);
 
   const solid = scrolled || !isHome;
 
@@ -81,15 +81,20 @@ export default function Navbar() {
     <>
       <header className="site-header">
         <div className="announce" style={{ marginTop: scrolled ? "-34px" : "0" }}>
-          Flat 40% off on all jewellery <span className="hide-sm">✦</span>
-          <span className="hide-sm">Free shipping over</span> <b>₹2,500</b>
+          {site.announcement.line} <span className="hide-sm">✦</span>
+          {site.announcement.code && (
+            <>
+              <span className="hide-sm">Use code</span> <b>{site.announcement.code}</b>{" "}
+              <span className="hide-sm">{site.announcement.note}</span>
+            </>
+          )}
         </div>
         <nav className={`nav ${solid ? "scrolled" : ""}`} aria-label="Main">
           <div className="nav-inner">
-            <Link to="/" className="brand" aria-label="ZARMAHÉ home">
+            <Link to="/" className="brand" aria-label="AURÉA home">
               <Diamond />
               <span>
-                ZARMAH<em>É</em>
+                AUR<em>É</em>A
               </span>
             </Link>
 
@@ -107,8 +112,9 @@ export default function Navbar() {
               <button type="button" className="icon-btn" aria-label="Search jewellery" onClick={() => setSearchOpen(true)}>
                 <Search />
               </button>
-              <Link to="/account" className="icon-btn" aria-label={user ? `Account, signed in as ${user.name}` : "Sign in"}>
+              <Link to="/account" className="icon-btn" aria-label={account ? `Account, ${account.name}` : "Sign in to your account"}>
                 <User />
+                {account && <span className="online-dot" />}
               </Link>
               <Link to="/wishlist" className="icon-btn" aria-label={`Wishlist, ${wishlist.length} saved`}>
                 <Heart filled={wishlist.length > 0} />
@@ -136,7 +142,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
-        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: user ? "My Account" : "Sign In" }].map((l, i) => (
+        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Account" }].map((l, i) => (
           <Link
             key={l.to}
             to={l.to}
@@ -148,7 +154,7 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
-        <div className="mobile-menu-foot">Amritsar · Ludhiana · Worldwide delivery</div>
+        <div className="mobile-menu-foot">Jaipur · Mumbai · Worldwide delivery</div>
       </div>
 
       {/* Search overlay */}
@@ -162,7 +168,7 @@ export default function Navbar() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search jhumki, chooda, kundan…"
+                placeholder="Search rings, pearls, diamonds…"
                 aria-label="Search jewellery"
               />
               <button type="button" className="search-close" onClick={() => setSearchOpen(false)}>
@@ -174,7 +180,7 @@ export default function Navbar() {
               <>
                 <p className="search-hint">Popular searches</p>
                 <div className="chips" style={{ marginTop: 12 }}>
-                  {["Kundan", "Jhumki", "Chooda", "Tikka", "Polki"].map((s) => (
+                  {["Diamond", "Pearl", "Gold", "Rings", "Earrings"].map((s) => (
                     <button key={s} type="button" className="chip" onClick={() => setQuery(s)}>
                       {s}
                     </button>

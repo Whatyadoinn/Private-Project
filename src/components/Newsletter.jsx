@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useShop } from "../store";
 import { Check } from "./icons";
 
 export default function Newsletter() {
+  const { subscribeNewsletter } = useShop();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -12,6 +14,7 @@ export default function Newsletter() {
       setError("Please enter a valid email address.");
       return;
     }
+    subscribeNewsletter(email);
     setError("");
     setDone(true);
     setEmail("");
@@ -26,8 +29,8 @@ export default function Newsletter() {
             First to see our <em>new arrivals</em>
           </h2>
           <p>
-            Private previews, wedding edit stories and 10% off your first order. One beautiful letter each month,
-            never more.
+            Private previews, atelier stories and 10% off your first order. One beautiful letter each month, never
+            more.
           </p>
 
           {done ? (

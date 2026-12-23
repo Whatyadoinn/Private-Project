@@ -1,13 +1,12 @@
 {
-  "name": "zarmahe-jewellery",
+  "name": "aurea-jewelry",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "browserless:example": "node --env-file-if-exists=.env.local scripts/browserless-example.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.6",
@@ -16,7 +15,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.1",
-    "playwright-core": "1.66.1",
     "vite": "^8.0.12"
   }
 }
