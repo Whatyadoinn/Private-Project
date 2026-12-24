@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import ProductCard from "../components/ProductCard";
-import Reveal from "../components/Reveal";
 import { useShop } from "../store";
+import { EASE } from "../motion";
 import { Search, Close } from "../components/icons";
 
 const PRICE_FILTERS = [
@@ -176,20 +177,36 @@ export default function Collections() {
 
         {list.length > 0 ? (
           <div className="product-grid" style={{ paddingBottom: 90 }}>
-            {list.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 70}>
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
+            <AnimatePresence mode="popLayout">
+              {list.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  layout
+                  className="reveal"
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+                  transition={{ duration: 0.5, ease: EASE, delay: (i % 4) * 0.05 }}
+                >
+                  <ProductCard product={p} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         ) : (
-          <div className="empty" style={{ marginBottom: 90 }}>
+          <motion.div
+            className="empty"
+            style={{ marginBottom: 90 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+          >
             <h3>No pieces found</h3>
             <p>We could not find anything that matches those filters. Try something else — or browse all pieces.</p>
             <button type="button" className="btn btn-gold" onClick={resetAll}>
               View All Pieces
             </button>
-          </div>
+          </motion.div>
         )}
       </div>
     </div>

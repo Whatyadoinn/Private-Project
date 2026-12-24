@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
 import { Close, Trash, Bag, Check, ArrowLeft } from "./icons";
@@ -107,9 +108,30 @@ export default function CartDrawer() {
   };
 
   return (
-    <>
-      <div className={`drawer-overlay ${drawerOpen ? "open" : ""}`} onClick={close} />
-      <aside className={`drawer ${drawerOpen ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden={!drawerOpen}>
+    <AnimatePresence>
+      {drawerOpen && (
+        <motion.div
+          key="overlay"
+          className="drawer-overlay open"
+          onClick={close}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        />
+      )}
+      {drawerOpen && (
+        <motion.aside
+          key="drawer"
+          className="drawer open"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping bag"
+          initial={{ x: "102%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "102%" }}
+          transition={{ type: "tween", duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        >
         <div className="drawer-head">
           <h2>
             {step === "checkout" && "Checkout"}
@@ -128,10 +150,20 @@ export default function CartDrawer() {
         <div className="drawer-body">
           {/* ---------- Confirmation ---------- */}
           {step === "done" && order && (
-            <div className="order-done">
-              <div className="order-check">
+            <motion.div
+              className="order-done"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.div
+                className="order-check"
+                initial={{ scale: 0, rotate: -12 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 320, damping: 15, delay: 0.08 }}
+              >
                 <Check />
-              </div>
+              </motion.div>
               <h3>Thank you, {order.name}.</h3>
               <p>
                 Your order of {order.pieces} {order.pieces === 1 ? "piece" : "pieces"} is confirmed. A receipt is on
@@ -146,19 +178,24 @@ export default function CartDrawer() {
               <button type="button" className="btn btn-gold btn-block" style={{ marginTop: 22 }} onClick={close}>
                 Continue Shopping
               </button>
-            </div>
+            </motion.div>
           )}
 
           {/* ---------- Empty ---------- */}
           {step !== "done" && items.length === 0 && (
-            <div className="drawer-empty">
+            <motion.div
+              className="drawer-empty"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
               <Bag />
               <h3>Your bag is empty</h3>
               <p>Discover handcrafted kundan, polki and gold jewellery inspired by Punjab.</p>
               <Link to="/collections" className="btn btn-outline" onClick={close}>
                 Explore the Collection
               </Link>
-            </div>
+            </motion.div>
           )}
 
           {/* ---------- Bag list ---------- */}
@@ -177,13 +214,27 @@ export default function CartDrawer() {
                   )}
                 </p>
                 <div className="ship-track">
-                  <div className="ship-fill" style={{ width: `${progress}%` }} />
+                  <motion.div
+                    className="ship-fill"
+                    initial={false}
+                    animate={{ width: `${progress}%` }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  />
                 </div>
               </div>
 
-              {items.map((item) => (
-                <div className="ci" key={`${item.id}-${item.size}`}>
-                  <img className="ci-img" src={item.product.image} alt={item.product.name} />
+              <AnimatePresence mode="popLayout">
+                {items.map((item) => (
+                  <motion.div
+                    className="ci"
+                    key={`${item.id}-${item.size}`}
+                    layout
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <img className="ci-img" src={item.product.image} alt={item.product.name} />
                   <div>
                     <div className="ci-top">
                       <div>
@@ -217,14 +268,23 @@ export default function CartDrawer() {
                       <span className="ci-price">{formatINR(item.lineTotal)}</span>
                     </div>
                   </div>
-                </div>
-              ))}
+                    </motion.div>
+                ))}
+              </AnimatePresence>
             </>
           )}
 
           {/* ---------- Checkout form ---------- */}
           {step === "checkout" && items.length > 0 && (
-            <form id="checkout-form" className="checkout" onSubmit={placeOrder} noValidate>
+            <motion.form
+              id="checkout-form"
+              className="checkout"
+              onSubmit={placeOrder}
+              noValidate
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
               <button type="button" className="back-link" onClick={() => setStep("bag")}>
                 <ArrowLeft style={{ width: 14, height: 14 }} /> Back to bag
               </button>
@@ -250,7 +310,7 @@ export default function CartDrawer() {
                   </>
                 )}
               </p>
-            </form>
+            </motion.form>
           )}
         </div>
 
@@ -317,8 +377,9 @@ export default function CartDrawer() {
             <p className="drawer-note">Insured delivery in 3–5 working days</p>
           </div>
         )}
-      </aside>
-    </>
+        </motion.aside>
+      )}
+    </AnimatePresence>
   );
 }
 

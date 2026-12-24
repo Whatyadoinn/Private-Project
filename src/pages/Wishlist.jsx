@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import ProductCard from "../components/ProductCard";
-import Reveal from "../components/Reveal";
+import { EASE } from "../motion";
 import { Heart } from "../components/icons";
 
 export default function Wishlist() {
@@ -25,14 +26,20 @@ export default function Wishlist() {
         </div>
 
         {saved.length === 0 ? (
-          <div className="empty" style={{ marginBottom: 90 }}>
+          <motion.div
+            className="empty"
+            style={{ marginBottom: 90 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+          >
             <Heart style={{ width: 46, height: 46, color: "rgba(201,162,75,.55)", margin: "0 auto 20px" }} />
             <h3>Nothing saved yet</h3>
             <p>Tap the heart on any piece to keep it here. Your wishlist stays with you on this device.</p>
             <Link to="/collections" className="btn btn-gold">
               Explore the Collection
             </Link>
-          </div>
+          </motion.div>
         ) : (
           <>
             <div className="results-line" style={{ marginBottom: 26 }}>
@@ -44,11 +51,21 @@ export default function Wishlist() {
               </Link>
             </div>
             <div className="product-grid" style={{ paddingBottom: 90 }}>
-              {saved.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 4) * 70}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
+              <AnimatePresence mode="popLayout">
+                {saved.map((p, i) => (
+                  <motion.div
+                    key={p.id}
+                    layout
+                    className="reveal"
+                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+                    transition={{ duration: 0.5, ease: EASE, delay: (i % 4) * 0.06 }}
+                  >
+                    <ProductCard product={p} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
           </>
         )}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
 import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
@@ -119,11 +120,37 @@ export default function Navbar() {
               </Link>
               <Link to="/wishlist" className="icon-btn" aria-label={`Wishlist, ${wishlist.length} saved`}>
                 <Heart filled={wishlist.length > 0} />
-                {wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}
+                <AnimatePresence initial={false}>
+                  {wishlist.length > 0 && (
+                    <motion.span
+                      key={wishlist.length}
+                      className="badge-count"
+                      initial={{ scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.4, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 520, damping: 18 }}
+                    >
+                      {wishlist.length}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </Link>
               <button type="button" className="icon-btn" aria-label={`Shopping bag, ${count} items`} onClick={() => setDrawerOpen(true)}>
                 <Bag />
-                {count > 0 && <span className="badge-count">{count}</span>}
+                <AnimatePresence initial={false}>
+                  {count > 0 && (
+                    <motion.span
+                      key={count}
+                      className="badge-count"
+                      initial={{ scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.4, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 520, damping: 18 }}
+                    >
+                      {count}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </button>
               <button
                 type="button"
@@ -142,26 +169,59 @@ export default function Navbar() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
-        {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
-          <Link
-            key={l.to}
-            to={l.to}
-            className="m-link"
-            style={{ transitionDelay: `${menuOpen ? 80 + i * 60 : 0}ms` }}
-            onClick={() => setMenuOpen(false)}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="mobile-menu open"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            <span>0{i + 1}</span>
-            {l.label}
-          </Link>
-        ))}
-        <div className="mobile-menu-foot">Amritsar · Ludhiana · Worldwide delivery</div>
-      </div>
+            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
+              <motion.div
+                key={l.to}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0, transition: { delay: 0.07 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
+                exit={{ opacity: 0, y: 8, transition: { duration: 0.18 } }}
+              >
+                <Link to={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
+                  <span>0{i + 1}</span>
+                  {l.label}
+                </Link>
+              </motion.div>
+            ))}
+            <motion.div
+              className="mobile-menu-foot"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 0.35 } }}
+              exit={{ opacity: 0 }}
+            >
+              Amritsar · Ludhiana · Worldwide delivery
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Search overlay */}
-      {searchOpen && (
-        <div className="search-overlay" onClick={() => setSearchOpen(false)}>
-          <div className="search-panel" onClick={(e) => e.stopPropagation()}>
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            className="search-overlay"
+            onClick={() => setSearchOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <motion.div
+              className="search-panel"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: -22 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
             <form className="search-row" onSubmit={submitSearch}>
               <Search />
               <input
@@ -214,9 +274,10 @@ export default function Navbar() {
                 )}
               </div>
             )}
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

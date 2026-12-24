@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
 import Newsletter from "../components/Newsletter";
+import { fadeUpItem, staggerParent } from "../motion";
 import { getAllImages } from "../data/products";
 import { useShop } from "../store";
 import { ArrowRight, Gem, Hand, Shield, Sparkle, Truck } from "../components/icons";
@@ -18,25 +20,27 @@ export default function About() {
         <div className="hero-bg" style={{ backgroundImage: `url(${images.herit})` }} />
         <div className="hero-overlay" />
         <div className="container">
-          <div className="about-hero-content fade-up">
-            <div className="eyebrow">Est. 1984 · Amritsar</div>
-            <h1>
+          <motion.div className="about-hero-content" variants={staggerParent} initial="hidden" animate="show">
+            <motion.div className="eyebrow" variants={fadeUpItem}>
+              Est. 1984 · Amritsar
+            </motion.div>
+            <motion.h1 variants={fadeUpItem}>
               Three generations.
               <br />
               <em>One obsession.</em>
-            </h1>
-            <p>
+            </motion.h1>
+            <motion.p variants={fadeUpItem}>
               ZARMAHÉ began at a single bench in Hall Bazaar, Amritsar. Today our pieces are worn in twenty-three
               countries — and the same family still signs off every setting.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
       </section>
 
       {/* ---------- STORY ---------- */}
       <section className="section band-ivory about-story">
         <div className="container">
-          <div className="story">
+          <Reveal className="story">
             <div className="story-label">Our Story</div>
             <div>
               <p className="story-lead">
@@ -80,7 +84,7 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

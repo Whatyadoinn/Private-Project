@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { getRelated, formatINR } from "../data/products";
 import ProductCard from "../components/ProductCard";
@@ -81,8 +82,18 @@ export default function Product() {
           {/* ---------- Media ---------- */}
           <div className="pdp-media">
             <div className="pdp-media-main">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={activeImg}
+                  src={images[activeImg]}
+                  alt={product.name}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                />
+              </AnimatePresence>
               {badgeText && <span className="pdp-badge">{badgeText}</span>}
-              <img src={images[activeImg]} alt={product.name} />
             </div>
             {images.length > 1 && (
               <div className="pdp-thumbs">
@@ -207,9 +218,19 @@ export default function Product() {
                     {a.title}
                     <i>+</i>
                   </button>
-                  <div className="acc-body">
-                    <div>{a.body}</div>
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {openAcc === i && (
+                      <motion.div
+                        className="acc-body"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div>{a.body}</div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ))}
             </div>

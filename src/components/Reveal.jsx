@@ -1,28 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE } from "../motion";
 
-export default function Reveal({ children, delay = 0, className = "" }) {
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+// Scroll reveal powered by Framer Motion. `delay` stays in milliseconds.
+export default function Reveal({ children, delay = 0, className = "", y = 28, once = true }) {
+  const reduce = useReducedMotion();
 
   return (
-    <div ref={ref} className={`reveal ${shown ? "in-view" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <motion.div
+      className={`reveal ${className}`}
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.9, ease: EASE, delay: delay / 1000 }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

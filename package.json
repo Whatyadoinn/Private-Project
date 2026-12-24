@@ -10,6 +10,7 @@
     "browserless:example": "node --env-file-if-exists=.env.local scripts/browserless-example.mjs"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.18.0"

@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Reveal from "../components/Reveal";
+import { EASE, fadeUpItem, staggerParent, testimonialSlide } from "../motion";
 import ProductCard from "../components/ProductCard";
 import Newsletter from "../components/Newsletter";
 import { getAllImages } from "../data/products";
@@ -25,37 +27,56 @@ export default function Home() {
   const loved = products.filter((p) => p.bestseller);
   const bestsellers = [...loved, ...products.filter((p) => !p.bestseller)].slice(0, 4);
 
+  const heroRef = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-4%", "8%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-16%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="hero">
-        <div className="hero-bg" style={{ backgroundImage: `url(${images.hero})` }} />
+      <section className="hero" ref={heroRef}>
+        <motion.div
+          className="hero-bg"
+          style={{ backgroundImage: `url(${images.hero})`, y: reduce ? 0 : bgY }}
+          initial={reduce ? false : { scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, ease: EASE }}
+        />
         <div className="hero-overlay" />
         <div className="container">
-          <div className="hero-content">
-            <div className="eyebrow fade-up" style={{ animationDelay: "0.05s" }}>
+          <motion.div
+            className="hero-content"
+            style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
+            variants={staggerParent}
+            initial={reduce ? false : "hidden"}
+            animate="show"
+          >
+            <motion.div className="eyebrow" variants={fadeUpItem}>
               Heritage Jewellery · Inspired by Punjab
-            </div>
-            <h1 className="hero-title fade-up" style={{ animationDelay: "0.18s" }}>
+            </motion.div>
+            <motion.h1 className="hero-title" variants={fadeUpItem}>
               Royal roots,
               <em>modern craft.</em>
-            </h1>
-            <div className="hero-script fade-up" style={{ animationDelay: "0.28s" }}>
+            </motion.h1>
+            <motion.div className="hero-script" variants={fadeUpItem}>
               handcrafted in amritsar
-            </div>
-            <p className="hero-sub fade-up" style={{ animationDelay: "0.38s" }}>
+            </motion.div>
+            <motion.p className="hero-sub" variants={fadeUpItem}>
               Rooted in Punjab's rich heritage, we bring timeless craftsmanship to life through handcrafted kundan,
               polki and gold jewellery — made for the wedding day and every celebration after.
-            </p>
-            <div className="hero-actions fade-up" style={{ animationDelay: "0.46s" }}>
+            </motion.p>
+            <motion.div className="hero-actions" variants={fadeUpItem}>
               <Link to="/collections" className="btn btn-gold">
                 Explore the Wedding Collection
               </Link>
               <Link to="/about" className="btn btn-outline">
                 Our Story
               </Link>
-            </div>
-            <div className="hero-badges fade-up" style={{ animationDelay: "0.6s" }}>
+            </motion.div>
+            <motion.div className="hero-badges" variants={fadeUpItem}>
               <span className="hero-badge">
                 <Diamond /> Flat 40% Off
               </span>
@@ -65,8 +86,8 @@ export default function Home() {
               <span className="hero-badge">
                 <Hand /> Hand-finished in Amritsar
               </span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
         <div className="hero-scroll">Scroll</div>
       </section>
@@ -323,19 +344,27 @@ export default function Home() {
 function Testimonials() {
   const { site } = useShop();
   const list = site.testimonials;
-  const [index, setIndex] = useState(0);
+  const [slide, setSlide] = useState({ index: 0, dir: 1 });
   const total = list.length;
 
   useEffect(() => {
     if (total === 0) return undefined;
-    setIndex((i) => (i >= total ? 0 : i));
-    const t = setInterval(() => setIndex((i) => (i + 1) % total), 7000);
+    setSlide((s) => (s.index >= total ? { index: 0, dir: s.dir } : s));
+    const t = setInterval(() => setSlide((s) => ({ index: (s.index + 1) % total, dir: 1 })), 7000);
     return () => clearInterval(t);
   }, [total]);
 
   if (total === 0) return null;
-  const safeIndex = index % total;
+  const safeIndex = slide.index % total;
+  const dir = slide.dir;
   const current = list[safeIndex];
+
+  const goTo = (next) =>
+    setSlide((s) => {
+      const wrapped = (next + total) % total;
+      const forward = next === s.index + 1 || (s.index === total - 1 && wrapped === 0);
+      return { index: wrapped, dir: forward ? 1 : -1 };
+    });
 
   const initials = current.name
     .split(/\s+/)
@@ -359,7 +388,16 @@ function Testimonials() {
         <Reveal>
           <div className="testi">
             <span className="testi-quote-mark">“</span>
-            <div className="testi-slide" key={safeIndex}>
+            <AnimatePresence mode="wait" initial={false} custom={dir}>
+              <motion.div
+                className="testi-slide"
+                key={safeIndex}
+                custom={dir}
+                variants={testimonialSlide}
+                initial="enter"
+                animate="center"
+                exit="exit"
+              >
               <div className="testi-stars" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((s) => (
                   <Star key={s} style={{ width: 13, height: 13, display: "inline", margin: "0 2px" }} />
@@ -375,13 +413,14 @@ function Testimonials() {
                   <div className="testi-role">{current.role}</div>
                 </div>
               </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
             <div className="testi-nav">
               <button
                 type="button"
                 className="testi-arrow"
                 aria-label="Previous testimonial"
-                onClick={() => setIndex((i) => (i - 1 + total) % total)}
+                onClick={() => goTo(safeIndex - 1)}
               >
                 <ArrowLeft style={{ width: 16, height: 16 }} />
               </button>
@@ -392,7 +431,7 @@ function Testimonials() {
                     type="button"
                     className={`dot ${i === safeIndex ? "active" : ""}`}
                     aria-label={`Show testimonial ${i + 1}`}
-                    onClick={() => setIndex(i)}
+                    onClick={() => goTo(i)}
                   />
                 ))}
               </div>
@@ -400,7 +439,7 @@ function Testimonials() {
                 type="button"
                 className="testi-arrow"
                 aria-label="Next testimonial"
-                onClick={() => setIndex((i) => (i + 1) % total)}
+                onClick={() => goTo(safeIndex + 1)}
               >
                 <ArrowRight style={{ width: 16, height: 16 }} />
               </button>

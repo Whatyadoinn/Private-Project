@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
+import { EASE } from "../motion";
 import { Check } from "./icons";
 
 export default function Newsletter() {
@@ -33,26 +35,44 @@ export default function Newsletter() {
             never more.
           </p>
 
-          {done ? (
-            <div className="nl-success">
-              <Check style={{ width: 20, height: 20, display: "inline", verticalAlign: "-3px", marginRight: 10 }} />
-              Welcome to the Inner Circle. Check your inbox for your code.
-            </div>
-          ) : (
-            <form className="nl-form" onSubmit={submit} noValidate>
-              <input
-                type="email"
-                className="nl-input"
-                placeholder="Your email address"
-                aria-label="Your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <button type="submit" className="btn btn-gold">
-                Subscribe
-              </button>
-            </form>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {done ? (
+              <motion.div
+                key="done"
+                className="nl-success"
+                initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: EASE }}
+              >
+                <Check style={{ width: 20, height: 20, display: "inline", verticalAlign: "-3px", marginRight: 10 }} />
+                Welcome to the Inner Circle. Check your inbox for your code.
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                className="nl-form"
+                onSubmit={submit}
+                noValidate
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <input
+                  type="email"
+                  className="nl-input"
+                  placeholder="Your email address"
+                  aria-label="Your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <button type="submit" className="btn btn-gold">
+                  Subscribe
+                </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
           {error && <p className="field-error" style={{ marginTop: 14 }}>{error}</p>}
           <p className="nl-note">No spam. Unsubscribe at any time.</p>
         </div>
