@@ -33,7 +33,7 @@ export default function Wishlist() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: EASE }}
           >
-            <Heart style={{ width: 46, height: 46, color: "rgba(201,162,75,.55)", margin: "0 auto 20px" }} />
+            <Heart style={{ width: 46, height: 46, color: "rgba(181, 154, 118,.55)", margin: "0 auto 20px" }} />
             <h3>Nothing saved yet</h3>
             <p>Tap the heart on any piece to keep it here. Your wishlist stays with you on this device.</p>
             <Link to="/collections" className="btn btn-gold">
@@ -46,7 +46,7 @@ export default function Wishlist() {
               <span>
                 {saved.length} {saved.length === 1 ? "piece" : "pieces"} saved
               </span>
-              <Link to="/collections" style={{ color: "var(--gold-2)", fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", borderBottom: "1px solid rgba(201,162,75,.4)", paddingBottom: 2 }}>
+              <Link to="/collections" style={{ color: "var(--gold-2)", fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", borderBottom: "1px solid rgba(181, 154, 118,.4)", paddingBottom: 2 }}>
                 Continue shopping
               </Link>
             </div>

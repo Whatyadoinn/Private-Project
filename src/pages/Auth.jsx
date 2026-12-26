@@ -409,7 +409,7 @@ function OrdersTab({ orders }) {
 
       {orders.length === 0 ? (
         <div className="empty" style={{ padding: "40px 10px" }}>
-          <Bag style={{ width: 42, height: 42, color: "rgba(201,162,75,.55)", margin: "0 auto 18px" }} />
+          <Bag style={{ width: 42, height: 42, color: "rgba(181, 154, 118,.55)", margin: "0 auto 18px" }} />
           <h3>No orders yet</h3>
           <p>When you place an order while signed in, you can track it here.</p>
           <Link to="/collections" className="btn btn-gold btn-sm">

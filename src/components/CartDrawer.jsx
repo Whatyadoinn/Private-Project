@@ -303,7 +303,7 @@ export default function CartDrawer() {
                 {!account && (
                   <>
                     {" "}
-                    <Link to="/account" onClick={close} style={{ color: "var(--gold-2)", borderBottom: "1px solid rgba(201,162,75,.4)" }}>
+                    <Link to="/account" onClick={close} style={{ color: "var(--gold-2)", borderBottom: "1px solid rgba(181, 154, 118,.4)" }}>
                       Sign in
                     </Link>{" "}
                     to save this order to your account.
