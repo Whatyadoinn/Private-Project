@@ -2933,6 +2933,31 @@ p {
   color: rgba(237,241,252,0.82);
 }
 
+/* ============ DAILYWEAR BAND (link to the main site) ============ */
+.dailywear-band {
+  position: relative;
+  padding: 96px 0;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(28,64,163,0.45) 0%, transparent 70%),
+    linear-gradient(180deg, #081230 0%, #060b1e 100%);
+  border-bottom: 1px solid rgba(181,154,118,0.4);
+}
+.dailywear-band .script-accent {
+  margin-bottom: 10px;
+}
+.dailywear-band .eyebrow {
+  margin-bottom: 16px;
+}
+.dailywear-band .section-title {
+  margin-bottom: 16px;
+}
+.dailywear-band .section-sub {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  color: rgba(237,241,252,0.82);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -5,6 +5,7 @@ import Reveal from "../components/Reveal";
 import { EASE, fadeUpItem, staggerParent, testimonialSlide } from "../motion";
 import ProductCard from "../components/ProductCard";
 import Newsletter from "../components/Newsletter";
+import { MAIN_URL } from "../links";
 import { getAllImages } from "../data/products";
 import { useShop } from "../store";
 import {
@@ -72,9 +73,9 @@ export default function Home() {
               <Link to="/collections" className="btn btn-gold">
                 Explore the Wedding Collection
               </Link>
-              <Link to="/about" className="btn btn-outline">
-                Our Story
-              </Link>
+              <a href={MAIN_URL} className="btn btn-outline">
+                Shop Dailywear
+              </a>
             </motion.div>
             <motion.div className="hero-badges" variants={fadeUpItem}>
               <span className="hero-badge">
@@ -300,6 +301,26 @@ export default function Home() {
             Explore the Wedding Collection
           </Link>
         </Reveal>
+      </section>
+
+      {/* ---------- DAILYWEAR BAND (link to the main site) ---------- */}
+      <section className="dailywear-band">
+        <div className="container">
+          <Reveal>
+            <div className="script-accent">the everyday edit</div>
+            <div className="eyebrow">For Every Day After</div>
+            <h2 className="section-title">
+              Light pieces for <em>every day</em>
+            </h2>
+            <p className="section-sub">
+              Pearls, gold hoops, crystal studs and delicate rings now live on our dailywear site. Simple pieces for
+              workdays, dinners and everything in between.
+            </p>
+            <a href={MAIN_URL} className="btn btn-gold">
+              Shop Dailywear
+            </a>
+          </Reveal>
+        </div>
       </section>
 
       {/* ---------- PROMISE ---------- */}

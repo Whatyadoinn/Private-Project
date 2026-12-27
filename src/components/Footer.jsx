@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Diamond, Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
+import { MAIN_URL } from "../links";
 
 export default function Footer() {
   return (
@@ -48,6 +49,9 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/collections?cat=Tikka%20%26%20Kalire">Tikka &amp; Kalire</Link>
+              </li>
+              <li>
+                <a href={MAIN_URL}>Dailywear Collection</a>
               </li>
               <li>
                 <Link to="/wishlist">Wishlist</Link>

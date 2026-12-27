@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
 import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
+import { MAIN_URL } from "../links";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -108,6 +109,11 @@ export default function Navbar() {
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <a href={MAIN_URL} className="nav-link">
+                  Dailywear
+                </a>
+              </li>
             </ul>
 
             <div className="nav-actions">
@@ -178,17 +184,24 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
+            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }, { to: MAIN_URL, label: "Dailywear Collection", external: true }].map((l, i) => (
               <motion.div
                 key={l.to}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.07 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
                 exit={{ opacity: 0, y: 8, transition: { duration: 0.18 } }}
               >
-                <Link to={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
-                  <span>0{i + 1}</span>
-                  {l.label}
-                </Link>
+                {l.external ? (
+                  <a href={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
+                    <span>0{i + 1}</span>
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link to={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
+                    <span>0{i + 1}</span>
+                    {l.label}
+                  </Link>
+                )}
               </motion.div>
             ))}
             <motion.div
