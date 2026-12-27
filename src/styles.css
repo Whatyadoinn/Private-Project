@@ -3243,6 +3243,54 @@ p {
 .auth-pw button:hover {
   color: var(--gold-light);
 }
+.auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(181, 154, 118, 0.55);
+  border-radius: 2px;
+  background: #fff;
+  color: #1f1f1f;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease;
+}
+.auth-google:hover {
+  filter: brightness(0.95);
+}
+.auth-google:disabled,
+.auth-form .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.auth-google svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
 .auth-form .btn {
   margin-top: 8px;
 }

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { PRODUCTS, CATEGORIES } from "./data/products";
 import { MARQUEE, PROMISES, TESTIMONIALS, VALUES } from "./data/content";
+import { AUTH_ENABLED, authError, authBaseUrl, supabase, toE164 } from "./supabase";
 
 const ShopContext = createContext(null);
 
@@ -50,10 +51,22 @@ export const DEFAULT_SITE = {
   shippingFee: 149,
 };
 
-export const DEFAULT_ADMIN = {
-  name: "Store Admin",
-  email: "admin@zarmahe.com",
-  password: "admin123",
+// Admin rights come from app_metadata, which only the Supabase dashboard or a
+// server key can set. User metadata is editable by the user, so it is not used.
+const isAdminAuthUser = (u) => Boolean(u?.app_metadata?.is_admin);
+
+const mapAuthAccount = (u) => {
+  if (!u) return null;
+  const meta = u.user_metadata || {};
+  const email = u.email || "";
+  return {
+    id: u.id,
+    name: meta.name || meta.full_name || (email ? email.split("@")[0] : "") || u.phone || "Member",
+    email,
+    phone: meta.phone || u.phone || "",
+    addresses: Array.isArray(meta.addresses) ? meta.addresses : [],
+    createdAt: u.created_at || new Date().toISOString(),
+  };
 };
 
 // This site shares an origin with the main ZARMAHÉ site, so its keys have their own prefix.
@@ -64,11 +77,7 @@ const K = {
   categories: "zarmahe_royal_categories_v1",
   site: "zarmahe_royal_site_v1",
   orders: "zarmahe_royal_orders_v1",
-  users: "zarmahe_royal_users_v1",
-  session: "zarmahe_royal_session_v1",
   subscribers: "zarmahe_royal_subscribers_v1",
-  admin: "zarmahe_royal_admin_v1",
-  adminSession: "zarmahe_royal_admin_session_v1",
 };
 
 const loadSite = () => {
@@ -80,8 +89,6 @@ const loadSite = () => {
   };
 };
 
-const loadAdmin = () => ({ ...DEFAULT_ADMIN, ...readStore(K.admin, {}) });
-
 export function ShopProvider({ children }) {
   const [cart, setCart] = usePersistent(K.cart, []);
   const [wishlist, setWishlist] = usePersistent(K.wishlist, []);
@@ -89,15 +96,32 @@ export function ShopProvider({ children }) {
   const [categories, setCategories] = usePersistent(K.categories, CATEGORIES);
   const [site, setSite] = usePersistent(K.site, loadSite);
   const [orders, setOrders] = usePersistent(K.orders, []);
-  const [users, setUsers] = usePersistent(K.users, []);
-  const [sessionId, setSessionId] = usePersistent(K.session, null);
   const [subscribers, setSubscribers] = usePersistent(K.subscribers, []);
-  const [adminCreds, setAdminCreds] = usePersistent(K.admin, loadAdmin);
-  const [adminLoggedIn, setAdminLoggedIn] = usePersistent(K.adminSession, false);
+  const [authUser, setAuthUser] = useState(null);
+  const [authReady, setAuthReady] = useState(!AUTH_ENABLED);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
+
+  // Keep the Supabase session in step with the page. It also finishes the
+  // Google sign in and password reset links when the browser comes back.
+  useEffect(() => {
+    if (!supabase) return undefined;
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setAuthUser(data.session?.user ?? null);
+      setAuthReady(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthUser(session?.user ?? null);
+    });
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -115,7 +139,23 @@ export function ShopProvider({ children }) {
   }, []);
 
   /* ---------------- Account ---------------- */
-  const account = useMemo(() => users.find((u) => u.id === sessionId) || null, [users, sessionId]);
+  const authAccount = useMemo(() => mapAuthAccount(authUser), [authUser]);
+  const account = authAccount;
+  const isAdmin = Boolean(authUser && isAdminAuthUser(authUser));
+  const adminCreds = authAccount
+    ? { name: authAccount.name, email: authAccount.email }
+    : { name: "", email: "" };
+  const adminLoggedIn = isAdmin;
+
+  const saveAuthAddresses = useCallback(
+    async (list) => {
+      if (!supabase) return false;
+      const { error } = await supabase.auth.updateUser({ data: { addresses: list } });
+      if (error) toast(authError(error, "Could not save the address."));
+      return !error;
+    },
+    [toast]
+  );
 
   /* ---------------- Cart ---------------- */
   const addToCart = useCallback(
@@ -265,141 +305,140 @@ export function ShopProvider({ children }) {
   );
 
   /* ---------------- Account actions ---------------- */
-  const register = useCallback(
-    ({ name, email, phone = "", password }) => {
-      const clean = email.trim().toLowerCase();
-      if (users.some((u) => u.email.toLowerCase() === clean)) {
-        return { ok: false, error: "An account with this email already exists. Sign in instead." };
-      }
-      const user = {
-        id: "USR-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        password,
-        addresses: [],
-        createdAt: new Date().toISOString(),
+  const register = useCallback(async ({ name, email, phone = "", password }) => {
+    if (!supabase) return { ok: false, error: "Sign in is not set up yet." };
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { name: name.trim(), phone: phone.trim() }, emailRedirectTo: authBaseUrl() },
+    });
+    if (error) return { ok: false, error: authError(error) };
+    if (!data.session) {
+      return {
+        ok: true,
+        user: { name: name.trim() },
+        message: "Check your email to confirm your account, then sign in.",
       };
-      setUsers((prev) => [...prev, user]);
-      setSessionId(user.id);
-      return { ok: true, user };
-    },
-    [users, setUsers, setSessionId]
-  );
+    }
+    return { ok: true, user: mapAuthAccount(data.user) };
+  }, []);
 
-  const login = useCallback(
-    ({ email, password }) => {
-      const clean = email.trim().toLowerCase();
-      const user = users.find((u) => u.email.toLowerCase() === clean);
-      if (!user || user.password !== password) {
-        return { ok: false, error: "Email or password is not correct. Create an account if you are new." };
-      }
-      setSessionId(user.id);
-      return { ok: true, user };
-    },
-    [users, setSessionId]
-  );
+  const login = useCallback(async ({ email, password }) => {
+    if (!supabase) return { ok: false, error: "Sign in is not set up yet." };
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) return { ok: false, error: authError(error) };
+    return { ok: true, user: mapAuthAccount(data.user) };
+  }, []);
 
-  const logout = useCallback(() => setSessionId(null), [setSessionId]);
+  const loginWithGoogle = useCallback(async () => {
+    if (!supabase) return { ok: false, error: "Google sign in is not set up on this site." };
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: authBaseUrl() },
+    });
+    if (error) return { ok: false, error: authError(error) };
+    return { ok: true };
+  }, []);
+
+  const sendPhoneOtp = useCallback(async (phone) => {
+    if (!supabase) return { ok: false, error: "Phone sign in is not set up on this site." };
+    const number = toE164(phone);
+    if (number.length < 11) return { ok: false, error: "Enter a valid phone number with country code." };
+    const { error } = await supabase.auth.signInWithOtp({ phone: number });
+    if (error) return { ok: false, error: authError(error) };
+    return { ok: true, phone: number };
+  }, []);
+
+  const verifyPhoneOtp = useCallback(async ({ phone, token, name = "" }) => {
+    if (!supabase) return { ok: false, error: "Phone sign in is not set up on this site." };
+    const { data, error } = await supabase.auth.verifyOtp({
+      phone: toE164(phone),
+      token: String(token).trim(),
+      type: "sms",
+    });
+    if (error) return { ok: false, error: authError(error) };
+    if (name.trim()) await supabase.auth.updateUser({ data: { name: name.trim() } });
+    return { ok: true, user: mapAuthAccount(data.user) };
+  }, []);
+
+  const resetPassword = useCallback(async (email) => {
+    if (!supabase) return { ok: false, error: "Password reset is not set up on this site." };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return { ok: false, error: "Enter your email address first." };
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: authBaseUrl() });
+    if (error) return { ok: false, error: authError(error) };
+    return { ok: true };
+  }, []);
+
+  const logout = useCallback(async () => {
+    if (supabase) await supabase.auth.signOut();
+  }, []);
 
   const updateProfile = useCallback(
-    ({ name, email, phone }) => {
-      if (!account) return { ok: false, error: "Sign in first." };
-      const clean = email.trim().toLowerCase();
-      if (users.some((u) => u.id !== account.id && u.email.toLowerCase() === clean)) {
-        return { ok: false, error: "That email belongs to another account." };
-      }
-      const oldEmail = account.email.toLowerCase();
-      const updated = { ...account, name: name.trim(), email: email.trim(), phone: (phone || "").trim() };
-      setUsers((prev) => prev.map((u) => (u.id === account.id ? updated : u)));
-      setOrders((prev) =>
-        prev.map((o) =>
-          o.accountEmail && o.accountEmail.toLowerCase() === oldEmail ? { ...o, accountEmail: updated.email } : o
-        )
-      );
-      return { ok: true };
+    async ({ name, email, phone }) => {
+      if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
+      const patch = { data: { name: name.trim(), phone: (phone || "").trim() } };
+      const emailChanged = email.trim().toLowerCase() !== (authAccount.email || "").toLowerCase();
+      if (emailChanged) patch.email = email.trim();
+      const { error } = await supabase.auth.updateUser(patch);
+      if (error) return { ok: false, error: authError(error) };
+      return { ok: true, message: emailChanged ? "Check your email to confirm the new address." : "" };
     },
-    [account, users, setUsers, setOrders]
+    [authAccount]
   );
 
   const changePassword = useCallback(
-    (current, next) => {
-      if (!account) return { ok: false, error: "Sign in first." };
-      if (account.password !== current) return { ok: false, error: "Current password is not correct." };
-      setUsers((prev) => prev.map((u) => (u.id === account.id ? { ...u, password: next } : u)));
+    async (_current, next) => {
+      if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
+      const { error } = await supabase.auth.updateUser({ password: next });
+      if (error) return { ok: false, error: authError(error) };
       return { ok: true };
     },
-    [account, setUsers]
+    [authAccount]
   );
 
   const addAddress = useCallback(
-    (address) => {
-      if (!account) return;
+    async (address) => {
+      if (!authAccount) return;
       const id = "ADR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-      setUsers((prev) =>
-        prev.map((u) => {
-          if (u.id !== account.id) return u;
-          const list = u.addresses || [];
-          const isDefault = Boolean(address.isDefault) || list.length === 0;
-          const cleared = list.map((a) => ({ ...a, isDefault: isDefault ? false : a.isDefault }));
-          return { ...u, addresses: [...cleared, { ...address, id, isDefault }] };
-        })
-      );
-      toast("Address saved");
+      const list = authAccount.addresses || [];
+      const isDefault = Boolean(address.isDefault) || list.length === 0;
+      const cleared = list.map((a) => ({ ...a, isDefault: isDefault ? false : a.isDefault }));
+      if (await saveAuthAddresses([...cleared, { ...address, id, isDefault }])) toast("Address saved");
     },
-    [account, setUsers, toast]
+    [authAccount, toast, saveAuthAddresses]
   );
 
   const updateAddress = useCallback(
-    (id, address) => {
-      if (!account) return;
-      setUsers((prev) =>
-        prev.map((u) => {
-          if (u.id !== account.id) return u;
-          const isDefault = Boolean(address.isDefault);
-          return {
-            ...u,
-            addresses: (u.addresses || []).map((a) =>
-              a.id === id
-                ? { ...a, ...address, id, isDefault }
-                : { ...a, isDefault: isDefault ? false : a.isDefault }
-            ),
-          };
-        })
+    async (id, address) => {
+      if (!authAccount) return;
+      const isDefault = Boolean(address.isDefault);
+      const next = (authAccount.addresses || []).map((a) =>
+        a.id === id ? { ...a, ...address, id, isDefault } : { ...a, isDefault: isDefault ? false : a.isDefault }
       );
-      toast("Address updated");
+      if (await saveAuthAddresses(next)) toast("Address updated");
     },
-    [account, setUsers, toast]
+    [authAccount, toast, saveAuthAddresses]
   );
 
   const removeAddress = useCallback(
-    (id) => {
-      if (!account) return;
-      setUsers((prev) =>
-        prev.map((u) => {
-          if (u.id !== account.id) return u;
-          const rest = (u.addresses || []).filter((a) => a.id !== id);
-          if (rest.length && !rest.some((a) => a.isDefault)) rest[0] = { ...rest[0], isDefault: true };
-          return { ...u, addresses: rest };
-        })
-      );
-      toast("Address removed");
+    async (id) => {
+      if (!authAccount) return;
+      const rest = (authAccount.addresses || []).filter((a) => a.id !== id);
+      if (rest.length && !rest.some((a) => a.isDefault)) rest[0] = { ...rest[0], isDefault: true };
+      if (await saveAuthAddresses(rest)) toast("Address removed");
     },
-    [account, setUsers, toast]
+    [authAccount, toast, saveAuthAddresses]
   );
 
   const setDefaultAddress = useCallback(
-    (id) => {
-      if (!account) return;
-      setUsers((prev) =>
-        prev.map((u) =>
-          u.id === account.id
-            ? { ...u, addresses: (u.addresses || []).map((a) => ({ ...a, isDefault: a.id === id })) }
-            : u
-        )
-      );
+    async (id) => {
+      if (!authAccount) return;
+      const next = (authAccount.addresses || []).map((a) => ({ ...a, isDefault: a.id === id }));
+      await saveAuthAddresses(next);
     },
-    [account, setUsers]
+    [authAccount, saveAuthAddresses]
   );
 
   /* ---------------- Admin actions ---------------- */
@@ -476,51 +515,47 @@ export function ShopProvider({ children }) {
     [setOrders, toast]
   );
 
-  const deleteUser = useCallback(
-    (id) => {
-      setUsers((prev) => prev.filter((u) => u.id !== id));
-      if (sessionId === id) setSessionId(null);
-      toast("Customer removed");
-    },
-    [sessionId, setUsers, setSessionId, toast]
-  );
+  const adminLogin = useCallback(async ({ email, password }) => {
+    if (!supabase) return { ok: false, error: "Admin sign in is not set up yet." };
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) return { ok: false, error: "Email or password is not correct." };
+    if (!isAdminAuthUser(data.user)) {
+      await supabase.auth.signOut();
+      return { ok: false, error: "This account is not an admin." };
+    }
+    return { ok: true };
+  }, []);
 
-  const adminLogin = useCallback(
-    ({ email, password }) => {
-      if (
-        email.trim().toLowerCase() === adminCreds.email.toLowerCase() &&
-        password === adminCreds.password
-      ) {
-        setAdminLoggedIn(true);
-        return { ok: true };
-      }
-      return { ok: false, error: "Email or password is not correct." };
-    },
-    [adminCreds, setAdminLoggedIn]
-  );
-
-  const adminLogout = useCallback(() => setAdminLoggedIn(false), [setAdminLoggedIn]);
+  const adminLogout = useCallback(async () => {
+    if (supabase) await supabase.auth.signOut();
+  }, []);
 
   const updateAdminProfile = useCallback(
-    ({ name, email }) => {
+    async ({ name, email }) => {
+      if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
       if (name.trim().length < 2) return { ok: false, error: "Enter an admin name." };
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return { ok: false, error: "Enter a valid email." };
-      setAdminCreds((c) => ({ ...c, name: name.trim(), email: email.trim() }));
-      toast("Admin profile saved");
+      const patch = { data: { name: name.trim() } };
+      const emailChanged = email.trim().toLowerCase() !== (authAccount.email || "").toLowerCase();
+      if (emailChanged) patch.email = email.trim();
+      const { error } = await supabase.auth.updateUser(patch);
+      if (error) return { ok: false, error: authError(error) };
+      toast(emailChanged ? "Admin profile saved. Check your email to confirm the new address." : "Admin profile saved");
       return { ok: true };
     },
-    [setAdminCreds, toast]
+    [authAccount, toast]
   );
 
   const changeAdminPassword = useCallback(
-    (current, next) => {
-      if (current !== adminCreds.password) return { ok: false, error: "Current password is not correct." };
+    async (_current, next) => {
       if (next.length < 6) return { ok: false, error: "New password must be at least 6 characters." };
-      setAdminCreds((c) => ({ ...c, password: next }));
+      if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
+      const { error } = await supabase.auth.updateUser({ password: next });
+      if (error) return { ok: false, error: authError(error) };
       toast("Admin password changed");
       return { ok: true };
     },
-    [adminCreds, setAdminCreds, toast]
+    [authAccount, toast]
   );
 
   const resetAllData = useCallback(() => {
@@ -528,14 +563,11 @@ export function ShopProvider({ children }) {
     setCategories(CATEGORIES);
     setSite({ ...DEFAULT_SITE });
     setOrders([]);
-    setUsers([]);
-    setSessionId(null);
     setSubscribers([]);
-    setAdminCreds({ ...DEFAULT_ADMIN });
     setCart([]);
     setWishlist([]);
-    toast("All data reset to defaults");
-  }, [setProducts, setCategories, setSite, setOrders, setUsers, setSessionId, setSubscribers, setAdminCreds, setCart, setWishlist, toast]);
+    toast("Shop data reset to defaults");
+  }, [setProducts, setCategories, setSite, setOrders, setSubscribers, setCart, setWishlist, toast]);
 
   const value = {
     cart,
@@ -556,11 +588,17 @@ export function ShopProvider({ children }) {
     categories,
     site,
     orders,
-    users,
     subscribers,
     account,
+    authEnabled: AUTH_ENABLED,
+    authReady,
+    isAdmin,
     register,
     login,
+    loginWithGoogle,
+    sendPhoneOtp,
+    verifyPhoneOtp,
+    resetPassword,
     logout,
     updateProfile,
     changePassword,
@@ -578,7 +616,6 @@ export function ShopProvider({ children }) {
     updateSite,
     updateOrderStatus,
     deleteOrder,
-    deleteUser,
     adminCreds,
     adminLoggedIn,
     adminLogin,

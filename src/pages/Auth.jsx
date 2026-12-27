@@ -53,11 +53,23 @@ function initialsOf(name) {
 
 /* ================= SIGN IN / CREATE ACCOUNT ================= */
 function AuthPanel({ images }) {
-  const { login, register, toast } = useShop();
+  const {
+    login,
+    register,
+    loginWithGoogle,
+    sendPhoneOtp,
+    verifyPhoneOtp,
+    resetPassword,
+    toast,
+    authEnabled,
+  } = useShop();
   const [mode, setMode] = useState("signin");
+  const [method, setMethod] = useState("email");
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [notice, setNotice] = useState("");
   const [showPw, setShowPw] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const setField = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -67,29 +79,65 @@ function AuthPanel({ images }) {
   const switchMode = (next) => {
     setMode(next);
     setErrors({});
+    setNotice("");
     setShowPw(false);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const next = {};
     if (mode === "signup" && form.name.trim().length < 2) next.name = "Please enter your full name.";
     if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email address.";
     if (form.password.length < 6) next.password = "Use at least 6 characters.";
     setErrors(next);
+    setNotice("");
     if (Object.keys(next).length > 0) return;
 
+    setBusy(true);
     const result =
       mode === "signup"
-        ? register({ name: form.name, email: form.email, password: form.password })
-        : login({ email: form.email, password: form.password });
+        ? await register({ name: form.name, email: form.email, password: form.password })
+        : await login({ email: form.email, password: form.password });
+    setBusy(false);
 
     if (!result.ok) {
       setErrors({ form: result.error });
       return;
     }
-    toast(mode === "signup" ? `Welcome to ZARMAHÉ, ${result.user.name.split(" ")[0]}` : `Welcome back, ${result.user.name.split(" ")[0]}`);
+    if (result.message) {
+      setNotice(result.message);
+      toast(result.message);
+      setForm(EMPTY_FORM);
+      return;
+    }
+    toast(
+      mode === "signup"
+        ? `Welcome to ZARMAHÉ, ${(result.user.name || "friend").split(" ")[0]}`
+        : `Welcome back, ${(result.user.name || "friend").split(" ")[0]}`
+    );
     setForm(EMPTY_FORM);
+  };
+
+  const google = async () => {
+    setErrors({});
+    setNotice("");
+    setBusy(true);
+    const res = await loginWithGoogle();
+    if (!res.ok) {
+      setBusy(false);
+      setErrors({ form: res.error });
+    }
+    // When it works, the browser goes to Google and comes back signed in.
+  };
+
+  const forgot = async () => {
+    setErrors((er) => ({ ...er, email: "", form: "" }));
+    const res = await resetPassword(form.email);
+    if (!res.ok) {
+      setErrors((er) => ({ ...er, email: res.error }));
+      return;
+    }
+    toast(`Password reset link sent to ${form.email.trim()}.`);
   };
 
   return (
@@ -104,6 +152,12 @@ function AuthPanel({ images }) {
 
       <div className="auth-panel">
         <div className="eyebrow">My Account</div>
+
+        {!authEnabled && (
+          <p className="note-box" style={{ marginBottom: 18 }}>
+            Sign in is not set up yet. Add the Supabase values to switch it on.
+          </p>
+        )}
 
         {mode === "signin" ? (
           <>
@@ -121,6 +175,14 @@ function AuthPanel({ images }) {
           </>
         )}
 
+        <button type="button" className="auth-google" onClick={google} disabled={busy}>
+          <GoogleMark /> Continue with Google
+        </button>
+        <div className="auth-or">
+          <span>or</span>
+        </div>
+
+        {method === "email" && (
         <div className="auth-tabs" role="tablist" aria-label="Account options">
           <button
             type="button"
@@ -141,7 +203,11 @@ function AuthPanel({ images }) {
             Create account
           </button>
         </div>
+        )}
 
+        {method === "phone" ? (
+          <PhoneForm sendPhoneOtp={sendPhoneOtp} verifyPhoneOtp={verifyPhoneOtp} toast={toast} />
+        ) : (
         <form className="auth-form" onSubmit={submit} noValidate>
           {mode === "signup" && (
             <div className="field">
@@ -177,11 +243,7 @@ function AuthPanel({ images }) {
             <div className="auth-label-row">
               <label htmlFor="auth-password">Password</label>
               {mode === "signin" ? (
-                <button
-                  type="button"
-                  className="auth-forgot"
-                  onClick={() => toast("Password reset is not set up yet. Write to concierge@zarmahe.example.")}
-                >
+                <button type="button" className="auth-forgot" onClick={forgot}>
                   Forgot password?
                 </button>
               ) : (
@@ -206,12 +268,36 @@ function AuthPanel({ images }) {
           </div>
 
           {errors.form && <p className="field-error">{errors.form}</p>}
+          {notice && <p className="form-ok">{notice}</p>}
 
-          <button className="btn btn-gold btn-block" type="submit">
+          <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
             {mode === "signin" ? "Sign in" : "Create account"}
             <ArrowRight style={{ width: 15, height: 15 }} />
           </button>
         </form>
+        )}
+
+        {method === "email" && (
+          <p className="auth-switch">
+            <button
+              type="button"
+              onClick={() => {
+                setMethod("phone");
+                setErrors({});
+                setNotice("");
+              }}
+            >
+              Use phone number instead
+            </button>
+          </p>
+        )}
+        {method === "phone" && (
+          <p className="auth-switch">
+            <button type="button" onClick={() => setMethod("email")}>
+              Use email instead
+            </button>
+          </p>
+        )}
 
         <p className="auth-switch">
           {mode === "signin" ? (
@@ -232,12 +318,134 @@ function AuthPanel({ images }) {
         </p>
 
         <p className="auth-note">
-          Demo account: details stay in this browser only. Do not use a real password. Need help signing in? Write to{" "}
+          Sign in runs through Supabase. Google, email and phone are handled there, and your password is never stored
+          in this browser. Need help signing in? Write to{" "}
           <a href="mailto:concierge@zarmahe.example">concierge@zarmahe.example</a> or call +91 183 234 5678, Mon to
           Sat, 10am to 7pm IST.
         </p>
       </div>
     </div>
+  );
+}
+
+const GoogleMark = () => (
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 2.9-2.2 5.4-4.7 7l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.4z" />
+    <path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z" />
+    <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
+  </svg>
+);
+
+/* ================= PHONE SIGN IN ================= */
+function PhoneForm({ sendPhoneOtp, verifyPhoneOtp, toast }) {
+  const [phone, setPhone] = useState("");
+  const [token, setToken] = useState("");
+  const [name, setName] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const sendCode = async (e) => {
+    e.preventDefault();
+    setError("");
+    setBusy(true);
+    const res = await sendPhoneOtp(phone);
+    setBusy(false);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    setSent(true);
+    toast(`Code sent to ${res.phone}`);
+  };
+
+  const verify = async (e) => {
+    e.preventDefault();
+    setError("");
+    if (!/^\d{6}$/.test(token.trim())) {
+      setError("Enter the 6-digit code from the SMS.");
+      return;
+    }
+    setBusy(true);
+    const res = await verifyPhoneOtp({ phone, token, name });
+    setBusy(false);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    toast(`Welcome to ZARMAHÉ, ${(res.user?.name || "friend").split(" ")[0]}`);
+  };
+
+  return (
+    <form className="auth-form" onSubmit={sent ? verify : sendCode} noValidate>
+      <div className="field">
+        <label htmlFor="auth-phone">Phone number</label>
+        <input
+          id="auth-phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+          value={phone}
+          onChange={(e) => {
+            setPhone(e.target.value);
+            setError("");
+          }}
+          disabled={sent}
+        />
+        <span className="auth-hint">Add your country code. India: +91.</span>
+      </div>
+      {sent && (
+        <>
+          <div className="field">
+            <label htmlFor="auth-phone-name">Your name</label>
+            <input
+              id="auth-phone-name"
+              type="text"
+              autoComplete="name"
+              placeholder="Simran Kaur"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <span className="auth-hint">Only used when you make a new account.</span>
+          </div>
+          <div className="field">
+            <label htmlFor="auth-otp">6-digit code</label>
+            <input
+              id="auth-otp"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              value={token}
+              onChange={(e) => {
+                setToken(e.target.value);
+                setError("");
+              }}
+            />
+          </div>
+        </>
+      )}
+      {error && <p className="field-error">{error}</p>}
+      <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
+        {sent ? "Verify and sign in" : "Send code"}
+        <ArrowRight style={{ width: 15, height: 15 }} />
+      </button>
+      {sent && (
+        <button
+          type="button"
+          className="link-arrow"
+          style={{ background: "transparent", alignSelf: "flex-start" }}
+          onClick={() => {
+            setSent(false);
+            setToken("");
+            setError("");
+          }}
+        >
+          Change phone number
+        </button>
+      )}
+    </form>
   );
 }
 
@@ -324,7 +532,7 @@ function ProfileTab({ account, stats }) {
     setSaved(false);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const next = {};
     if (form.name.trim().length < 2) next.name = "Please enter your full name";
@@ -334,13 +542,13 @@ function ProfileTab({ account, stats }) {
     }
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    const res = updateProfile(form);
+    const res = await updateProfile(form);
     if (!res.ok) {
       setErrors({ form: res.error });
       return;
     }
     setSaved(true);
-    toast("Profile saved");
+    toast(res.message || "Profile saved");
   };
 
   return (
@@ -626,15 +834,15 @@ function SecurityTab() {
     setSaved(false);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const errs = {};
-    if (!form.current) errs.current = "Enter your current password";
+    if (!form.current) errs.current = "Enter your password";
     if (form.next.length < 6) errs.next = "Use at least 6 characters";
     if (form.confirm !== form.next) errs.confirm = "Passwords do not match";
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
-    const res = changePassword(form.current, form.next);
+    const res = await changePassword(form.current, form.next);
     if (!res.ok) {
       setErrors({ current: res.error });
       return;
@@ -647,13 +855,8 @@ function SecurityTab() {
   return (
     <section className="panel">
       <h2>Security</h2>
-      <p className="panel-sub">Change the password you use to sign in on this browser.</p>
+      <p className="panel-sub">Set a new password. Use the same email and password to sign in on any device.</p>
       <form className="form-stack" onSubmit={submit} noValidate style={{ maxWidth: 420 }}>
-        <div className="field">
-          <label htmlFor="se-current">Current password</label>
-          <input id="se-current" type="password" value={form.current} onChange={setField("current")} autoComplete="current-password" className={errors.current ? "invalid" : ""} />
-          {errors.current && <span className="field-error">{errors.current}</span>}
-        </div>
         <div className="field">
           <label htmlFor="se-next">New password</label>
           <input id="se-next" type="password" value={form.next} onChange={setField("next")} autoComplete="new-password" className={errors.next ? "invalid" : ""} />
