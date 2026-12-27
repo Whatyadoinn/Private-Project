@@ -1,7 +1,7 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-It uses the LuxeHer colour palette: oxblood, gold and ivory.
+This is the royal blue edition. It uses a royal blue, porcelain and gold palette.
 
 ## Run it
 
