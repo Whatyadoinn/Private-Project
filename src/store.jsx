@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { PRODUCTS, CATEGORIES } from "./data/products";
 import { MARQUEE, PROMISES, TESTIMONIALS, VALUES } from "./data/content";
-import { AUTH_ENABLED, authError, authBaseUrl, supabase, toE164 } from "./supabase";
+import { AUTH_ENABLED, authError, authBaseUrl, supabase } from "./supabase";
 
 const ShopContext = createContext(null);
 
@@ -339,27 +339,6 @@ export function ShopProvider({ children }) {
     return { ok: true };
   }, []);
 
-  const sendPhoneOtp = useCallback(async (phone) => {
-    if (!supabase) return { ok: false, error: "Phone sign in is not set up on this site." };
-    const number = toE164(phone);
-    if (number.length < 11) return { ok: false, error: "Enter a valid phone number with country code." };
-    const { error } = await supabase.auth.signInWithOtp({ phone: number });
-    if (error) return { ok: false, error: authError(error) };
-    return { ok: true, phone: number };
-  }, []);
-
-  const verifyPhoneOtp = useCallback(async ({ phone, token, name = "" }) => {
-    if (!supabase) return { ok: false, error: "Phone sign in is not set up on this site." };
-    const { data, error } = await supabase.auth.verifyOtp({
-      phone: toE164(phone),
-      token: String(token).trim(),
-      type: "sms",
-    });
-    if (error) return { ok: false, error: authError(error) };
-    if (name.trim()) await supabase.auth.updateUser({ data: { name: name.trim() } });
-    return { ok: true, user: mapAuthAccount(data.user) };
-  }, []);
-
   const resetPassword = useCallback(async (email) => {
     if (!supabase) return { ok: false, error: "Password reset is not set up on this site." };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -595,8 +574,6 @@ export function ShopProvider({ children }) {
     register,
     login,
     loginWithGoogle,
-    sendPhoneOtp,
-    verifyPhoneOtp,
     resetPassword,
     logout,
     updateProfile,

@@ -4,7 +4,7 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 // Real sign-in runs through Supabase when both public values are set.
-// Without them the site stays in demo mode and keeps accounts in this browser.
+// Without them the site shows "Sign in is not set up yet" and sign-in is disabled.
 export const AUTH_ENABLED = Boolean(url && anonKey);
 
 export const supabase = AUTH_ENABLED
@@ -22,15 +22,6 @@ export const supabase = AUTH_ENABLED
 // The hash is left out on purpose: the app uses hash routes.
 export const authBaseUrl = () => `${window.location.origin}${window.location.pathname}`;
 
-// Turn a typed phone number into the +country format that SMS sign in needs.
-// A 10-digit number is taken as an Indian number (+91).
-export const toE164 = (raw) => {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (digits.length === 10) return `+91${digits}`;
-  if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;
-  return digits ? `+${digits}` : "";
-};
-
 const ERROR_TEXT = {
   "Invalid login credentials": "Email or password is not correct.",
   "Email not confirmed": "Check your email to confirm your account first.",
@@ -39,8 +30,6 @@ const ERROR_TEXT = {
   "New password should be different from the old password": "Use a new password that is different from the old one.",
   "For security purposes, you can only request this after": "Please wait a moment, then try again.",
   "Signups not allowed for this instance": "New sign ups are switched off.",
-  "Phone signups are disabled": "Phone sign in is not switched on yet.",
-  "Unsupported phone provider": "Phone sign in is not switched on yet.",
   "Failed to fetch": "Cannot reach the sign-in service. Check your connection and try again.",
 };
 

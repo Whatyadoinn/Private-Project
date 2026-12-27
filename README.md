@@ -36,14 +36,13 @@ The built files go to `dist/`.
 - **Checkout:** a demo form with validation and an order confirmation. No real payment is taken. Orders placed while signed in show in the account and in the admin panel.
 - **Saved data:** the cart, wishlist, accounts, orders and admin changes stay in the browser with `localStorage`.
 
-## Sign in with Supabase (Google, email and phone)
+## Sign in with Supabase (Google and email)
 
 The site keeps its static Vercel setup. Sign in runs through Supabase and passwords
 are checked by Supabase, not the browser:
 
 - **Google:** "Continue with Google" button on the Account page.
 - **Email:** sign in, create account and "Forgot password?" link.
-- **Phone:** "Use phone number instead", with a 6-digit SMS code.
 
 There is no demo login. The site needs two values to sign in:
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Without them the Account and
@@ -67,10 +66,7 @@ Open `/#/admin` and sign in with your admin account. Change the password in
    Make an OAuth client in the Google Cloud console, add the Supabase callback URL
    (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorised redirect
    URI, then paste the Client ID and Client Secret into Supabase.
-5. **Phone:** open **Authentication -> Providers -> Phone** and add an SMS provider
-   (Twilio, MessageBird and others are listed there). SMS has a cost per message.
-   Phone sign in stays off until a provider is added.
-6. **Admin:** in **Authentication -> Users**, add a user with your admin email and a
+5. **Admin:** in **Authentication -> Users**, add a user with your admin email and a
    strong password. Then set `is_admin` to `true` in that user's **Raw App Meta
    Data** (`app_metadata`). Only admins can open `/#/admin`.
 
