@@ -57,14 +57,11 @@ function AuthPanel({ images }) {
     login,
     register,
     loginWithGoogle,
-    sendPhoneOtp,
-    verifyPhoneOtp,
     resetPassword,
     toast,
     authEnabled,
   } = useShop();
   const [mode, setMode] = useState("signin");
-  const [method, setMethod] = useState("email");
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [notice, setNotice] = useState("");
@@ -182,7 +179,6 @@ function AuthPanel({ images }) {
           <span>or</span>
         </div>
 
-        {method === "email" && (
         <div className="auth-tabs" role="tablist" aria-label="Account options">
           <button
             type="button"
@@ -203,11 +199,7 @@ function AuthPanel({ images }) {
             Create account
           </button>
         </div>
-        )}
 
-        {method === "phone" ? (
-          <PhoneForm sendPhoneOtp={sendPhoneOtp} verifyPhoneOtp={verifyPhoneOtp} toast={toast} />
-        ) : (
         <form className="auth-form" onSubmit={submit} noValidate>
           {mode === "signup" && (
             <div className="field">
@@ -275,29 +267,6 @@ function AuthPanel({ images }) {
             <ArrowRight style={{ width: 15, height: 15 }} />
           </button>
         </form>
-        )}
-
-        {method === "email" && (
-          <p className="auth-switch">
-            <button
-              type="button"
-              onClick={() => {
-                setMethod("phone");
-                setErrors({});
-                setNotice("");
-              }}
-            >
-              Use phone number instead
-            </button>
-          </p>
-        )}
-        {method === "phone" && (
-          <p className="auth-switch">
-            <button type="button" onClick={() => setMethod("email")}>
-              Use email instead
-            </button>
-          </p>
-        )}
 
         <p className="auth-switch">
           {mode === "signin" ? (
@@ -318,7 +287,7 @@ function AuthPanel({ images }) {
         </p>
 
         <p className="auth-note">
-          Sign in runs through Supabase. Google, email and phone are handled there, and your password is never stored
+          Sign in runs through Supabase. Google and email are handled there, and your password is never stored
           in this browser. Need help signing in? Write to{" "}
           <a href="mailto:concierge@zarmahe.example">concierge@zarmahe.example</a> or call +91 183 234 5678, Mon to
           Sat, 10am to 7pm IST.
@@ -336,118 +305,6 @@ const GoogleMark = () => (
     <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
   </svg>
 );
-
-/* ================= PHONE SIGN IN ================= */
-function PhoneForm({ sendPhoneOtp, verifyPhoneOtp, toast }) {
-  const [phone, setPhone] = useState("");
-  const [token, setToken] = useState("");
-  const [name, setName] = useState("");
-  const [sent, setSent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  const sendCode = async (e) => {
-    e.preventDefault();
-    setError("");
-    setBusy(true);
-    const res = await sendPhoneOtp(phone);
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error);
-      return;
-    }
-    setSent(true);
-    toast(`Code sent to ${res.phone}`);
-  };
-
-  const verify = async (e) => {
-    e.preventDefault();
-    setError("");
-    if (!/^\d{6}$/.test(token.trim())) {
-      setError("Enter the 6-digit code from the SMS.");
-      return;
-    }
-    setBusy(true);
-    const res = await verifyPhoneOtp({ phone, token, name });
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error);
-      return;
-    }
-    toast(`Welcome to ZARMAHÉ, ${(res.user?.name || "friend").split(" ")[0]}`);
-  };
-
-  return (
-    <form className="auth-form" onSubmit={sent ? verify : sendCode} noValidate>
-      <div className="field">
-        <label htmlFor="auth-phone">Phone number</label>
-        <input
-          id="auth-phone"
-          type="tel"
-          autoComplete="tel"
-          placeholder="+91 98765 43210"
-          value={phone}
-          onChange={(e) => {
-            setPhone(e.target.value);
-            setError("");
-          }}
-          disabled={sent}
-        />
-        <span className="auth-hint">Add your country code. India: +91.</span>
-      </div>
-      {sent && (
-        <>
-          <div className="field">
-            <label htmlFor="auth-phone-name">Your name</label>
-            <input
-              id="auth-phone-name"
-              type="text"
-              autoComplete="name"
-              placeholder="Simran Kaur"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <span className="auth-hint">Only used when you make a new account.</span>
-          </div>
-          <div className="field">
-            <label htmlFor="auth-otp">6-digit code</label>
-            <input
-              id="auth-otp"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              value={token}
-              onChange={(e) => {
-                setToken(e.target.value);
-                setError("");
-              }}
-            />
-          </div>
-        </>
-      )}
-      {error && <p className="field-error">{error}</p>}
-      <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
-        {sent ? "Verify and sign in" : "Send code"}
-        <ArrowRight style={{ width: 15, height: 15 }} />
-      </button>
-      {sent && (
-        <button
-          type="button"
-          className="link-arrow"
-          style={{ background: "transparent", alignSelf: "flex-start" }}
-          onClick={() => {
-            setSent(false);
-            setToken("");
-            setError("");
-          }}
-        >
-          Change phone number
-        </button>
-      )}
-    </form>
-  );
-}
 
 /* ================= DASHBOARD ================= */
 function Dashboard({ account }) {
