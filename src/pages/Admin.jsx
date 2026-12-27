@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ORDER_STATUSES, DEFAULT_ADMIN, useShop } from "../store";
+import { ORDER_STATUSES, useShop } from "../store";
 import { formatINR } from "../data/products";
 import { Check, Lock, LogOut, Plus, Search, Trash } from "../components/icons";
 
@@ -47,18 +47,20 @@ export default function Admin() {
 }
 
 function AdminLogin() {
-  const { adminLogin, adminCreds } = useShop();
+  const { adminLogin, authEnabled } = useShop();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
-  const isDefault = adminCreds.email === DEFAULT_ADMIN.email && adminCreds.password === DEFAULT_ADMIN.password;
+  const [busy, setBusy] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!form.email.trim() || !form.password) {
       setError("Enter your email and password.");
       return;
     }
-    const res = adminLogin(form);
+    setBusy(true);
+    const res = await adminLogin(form);
+    setBusy(false);
     if (!res.ok) setError(res.error);
   };
 
@@ -111,15 +113,15 @@ function AdminLogin() {
               />
             </div>
             {error && <p className="field-error">{error}</p>}
-            <button type="submit" className="btn btn-gold btn-block" style={{ marginTop: 6 }}>
+            <button type="submit" className="btn btn-gold btn-block" style={{ marginTop: 6 }} disabled={busy}>
               Sign In
             </button>
           </form>
-          {isDefault && (
-            <p className="note-box" style={{ marginTop: 20 }}>
-              Demo login: <b>{DEFAULT_ADMIN.email}</b> / <b>{DEFAULT_ADMIN.password}</b>. You can change it in Settings after you sign in.
-            </p>
-          )}
+          <p className="note-box" style={{ marginTop: 20 }}>
+            {authEnabled
+              ? "Admin sign in uses your Supabase account. Admin rights are given in the Supabase dashboard, not from this page."
+              : "Sign in is not set up yet. Add the Supabase values to switch it on."}
+          </p>
         </div>
       </div>
     </div>
@@ -225,7 +227,7 @@ function AreaField({ id, label, value, onChange, rows = 3, hint, full = true }) 
 
 /* ================= OVERVIEW ================= */
 function Overview({ onTab }) {
-  const { products, categories, orders, users, subscribers } = useShop();
+  const { products, categories, orders, subscribers } = useShop();
   const revenue = orders.filter((o) => o.status !== "Cancelled").reduce((sum, o) => sum + o.total, 0);
   const low = products.filter((p) => Number(p.stock) <= 5);
   const recent = orders.slice(0, 5);
@@ -248,10 +250,6 @@ function Overview({ onTab }) {
         <div className="stat-card">
           <strong>{formatINR(revenue)}</strong>
           <span>Order value</span>
-        </div>
-        <div className="stat-card">
-          <strong>{users.length}</strong>
-          <span>Customers</span>
         </div>
         <div className="stat-card">
           <strong>{subscribers.length}</strong>
@@ -1037,75 +1035,16 @@ function OrdersAdmin() {
 
 /* ================= CUSTOMERS ================= */
 function CustomersAdmin() {
-  const { users, orders, subscribers, deleteUser, removeSubscriber } = useShop();
-  const [delId, setDelId] = useState(null);
+  const { subscribers, removeSubscriber } = useShop();
 
   return (
     <>
       <section className="panel" style={{ marginBottom: 24 }}>
-        <div className="panel-title-row">
-          <div>
-            <h2>Customers</h2>
-            <p className="panel-sub">Accounts created on this store.</p>
-          </div>
-          <span className="pill">{users.length} total</span>
-        </div>
-
-        {users.length === 0 ? (
-          <div className="note-box">No customer accounts yet. Create one from the Account page.</div>
-        ) : (
-          <div className="table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Joined</th>
-                  <th>Orders</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => {
-                  const count = orders.filter(
-                    (o) => o.accountEmail && o.accountEmail.toLowerCase() === u.email.toLowerCase()
-                  ).length;
-                  return (
-                    <tr key={u.id}>
-                      <td>
-                        <b>{u.name}</b>
-                        <div className="order-date">{u.id}</div>
-                      </td>
-                      <td>{u.email}</td>
-                      <td>{u.phone || "—"}</td>
-                      <td>{formatDate(u.createdAt)}</td>
-                      <td>{count}</td>
-                      <td>
-                        {delId === u.id ? (
-                          <button
-                            type="button"
-                            className="mini-btn danger"
-                            onClick={() => {
-                              deleteUser(u.id);
-                              setDelId(null);
-                            }}
-                          >
-                            Confirm Delete
-                          </button>
-                        ) : (
-                          <button type="button" className="mini-btn danger" onClick={() => setDelId(u.id)}>
-                            Delete
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <h2>Customers</h2>
+        <p className="panel-sub">
+          Customer accounts live in Supabase. Open Authentication &rarr; Users in the Supabase dashboard to see or
+          remove them, and use app_metadata <b>is_admin</b> to give admin rights.
+        </p>
       </section>
 
       <section className="panel">
@@ -1254,14 +1193,14 @@ function SettingsAdmin() {
   const [pwErr, setPwErr] = useState("");
   const [resetStep, setResetStep] = useState(false);
 
-  const saveProfile = (e) => {
+  const saveProfile = async (e) => {
     e.preventDefault();
-    const res = updateAdminProfile(profile);
+    const res = await updateAdminProfile(profile);
     setProfileErr(res.ok ? "" : res.error);
     setProfileMsg(res.ok ? "Admin profile saved" : "");
   };
 
-  const savePassword = (e) => {
+  const savePassword = async (e) => {
     e.preventDefault();
     setPwMsg("");
     if (pw.next.length < 6) {
@@ -1272,7 +1211,7 @@ function SettingsAdmin() {
       setPwErr("The new passwords do not match.");
       return;
     }
-    const res = changeAdminPassword(pw.current, pw.next);
+    const res = await changeAdminPassword(pw.current, pw.next);
     if (!res.ok) {
       setPwErr(res.error);
       return;
@@ -1327,19 +1266,6 @@ function SettingsAdmin() {
         <p className="panel-sub">Use at least 6 characters.</p>
         <form className="form-stack" onSubmit={savePassword} noValidate style={{ maxWidth: 480 }}>
           <div className="field">
-            <label htmlFor="set-cur">Current password</label>
-            <input
-              id="set-cur"
-              type="password"
-              autoComplete="current-password"
-              value={pw.current}
-              onChange={(e) => {
-                setPw((p) => ({ ...p, current: e.target.value }));
-                setPwErr("");
-              }}
-            />
-          </div>
-          <div className="field">
             <label htmlFor="set-new">New password</label>
             <input
               id="set-new"
@@ -1383,8 +1309,8 @@ function SettingsAdmin() {
       <section className="panel danger-zone">
         <h2>Reset all data</h2>
         <p className="panel-sub">
-          This removes every change in this browser: products, collections, content, orders, customers, promo codes
-          and the admin login go back to the default. This cannot be undone.
+          This removes every change in this browser: products, collections, content, orders, newsletter subscribers,
+          promo codes and the cart go back to the default. Customer accounts in Supabase stay. This cannot be undone.
         </p>
         {resetStep ? (
           <div className="admin-actions">
@@ -1394,7 +1320,7 @@ function SettingsAdmin() {
               onClick={() => {
                 resetAllData();
                 setResetStep(false);
-                setProfile({ name: DEFAULT_ADMIN.name, email: DEFAULT_ADMIN.email });
+                setProfile({ name: adminCreds.name, email: adminCreds.email });
                 setPw({ current: "", next: "", confirm: "" });
               }}
             >
