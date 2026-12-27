@@ -1,7 +1,9 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-This is the royal blue edition. It uses a royal blue, porcelain and gold palette.
+This is the royal blue bridal edition. It uses a royal blue, porcelain and gold
+palette, and sells only bridalwear. The deploy workflow publishes it in the `bridal/`
+folder of the main site, and the main site links to it.
 
 ## Run it
 
@@ -29,7 +31,7 @@ The built files go to `dist/`.
 - **Account:** create an account, sign in, edit your profile, save delivery addresses, change your password and see your orders.
 - **Admin:** edit products, collections, site content (announcement bar, marquee, promises, testimonials, values), orders, customers, newsletter subscribers, promo codes, shipping rules and admin login details.
 - **Checkout:** a demo form with validation and an order confirmation. No real payment is taken. Orders placed while signed in show in the account and in the admin panel.
-- **Saved data:** the cart, wishlist, accounts, orders and admin changes stay in the browser with `localStorage`.
+- **Saved data:** the cart, wishlist, accounts, orders and admin changes stay in the browser with `localStorage`, under keys that start with `zarmahe_royal_` so they do not mix with the main site.
 
 ## Admin login
 

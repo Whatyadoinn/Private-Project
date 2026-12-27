@@ -56,18 +56,19 @@ export const DEFAULT_ADMIN = {
   password: "admin123",
 };
 
+// This site shares an origin with the main ZARMAHÉ site, so its keys have their own prefix.
 const K = {
-  cart: "zarmahe_cart",
-  wishlist: "zarmahe_wishlist",
-  products: "zarmahe_products_v1",
-  categories: "zarmahe_categories_v1",
-  site: "zarmahe_site_v1",
-  orders: "zarmahe_orders_v1",
-  users: "zarmahe_users_v1",
-  session: "zarmahe_session_v1",
-  subscribers: "zarmahe_subscribers_v1",
-  admin: "zarmahe_admin_v1",
-  adminSession: "zarmahe_admin_session_v1",
+  cart: "zarmahe_royal_cart",
+  wishlist: "zarmahe_royal_wishlist",
+  products: "zarmahe_royal_products_v1",
+  categories: "zarmahe_royal_categories_v1",
+  site: "zarmahe_royal_site_v1",
+  orders: "zarmahe_royal_orders_v1",
+  users: "zarmahe_royal_users_v1",
+  session: "zarmahe_royal_session_v1",
+  subscribers: "zarmahe_royal_subscribers_v1",
+  admin: "zarmahe_royal_admin_v1",
+  adminSession: "zarmahe_royal_admin_session_v1",
 };
 
 const loadSite = () => {
