@@ -57,6 +57,20 @@ puts the royal blue site. Set `VITE_BRIDAL_URL` to use another address, for exam
 
 ## Deploy
 
+### Vercel
+
+`vercel.json` runs `node scripts/build-for-vercel.mjs` on every Vercel build. That
+script builds this site, clones the `royal-blue` branch and builds it into
+`dist/bridal/`, so the Bridal buttons work on Vercel too. Deploy with:
+
+```bash
+vercel --prod
+```
+
+Or import the GitHub repo in Vercel and set **Root Directory** to `jewelry`.
+
+### GitHub Pages
+
 Every push to `main` runs `.github/workflows/deploy.yml`. It builds this site, then
 builds the `royal-blue` branch into `dist/bridal/`, and sends both to GitHub Pages.
 In the repo settings, set **Pages → Build and deployment → Source** to

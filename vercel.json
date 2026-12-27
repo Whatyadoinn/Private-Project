@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "node scripts/build-for-vercel.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/bridal", "destination": "/bridal/index.html" },
+    { "source": "/bridal/", "destination": "/bridal/index.html" }
+  ]
+}
