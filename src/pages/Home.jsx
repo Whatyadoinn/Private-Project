@@ -6,6 +6,7 @@ import { EASE, fadeUpItem, staggerParent, testimonialSlide } from "../motion";
 import ProductCard from "../components/ProductCard";
 import Newsletter from "../components/Newsletter";
 import { getAllImages } from "../data/products";
+import { BRIDAL_URL } from "../links";
 import { useShop } from "../store";
 import {
   ArrowRight,
@@ -65,23 +66,23 @@ export default function Home() {
               handcrafted in amritsar
             </motion.div>
             <motion.p className="hero-sub" variants={fadeUpItem}>
-              Rooted in Punjab's rich heritage, we bring timeless craftsmanship to life through handcrafted kundan,
-              polki and gold jewellery — made for the wedding day and every celebration after.
+              Rooted in Punjab's rich heritage, we bring timeless craftsmanship to life through handcrafted gold,
+              pearl and crystal jewellery — light pieces made for every day.
             </motion.p>
             <motion.div className="hero-actions" variants={fadeUpItem}>
               <Link to="/collections" className="btn btn-gold">
-                Explore the Wedding Collection
+                Shop Dailywear
               </Link>
-              <Link to="/about" className="btn btn-outline">
-                Our Story
-              </Link>
+              <a href={BRIDAL_URL} className="btn btn-outline">
+                Bridal Collection
+              </a>
             </motion.div>
             <motion.div className="hero-badges" variants={fadeUpItem}>
               <span className="hero-badge">
                 <Diamond /> Flat 40% Off
               </span>
               <span className="hero-badge">
-                <Gem /> Kundan &amp; Polki
+                <Gem /> Everyday Gold
               </span>
               <span className="hero-badge">
                 <Hand /> Hand-finished in Amritsar
@@ -114,7 +115,7 @@ export default function Home() {
                 Find your <em>forever piece</em>
               </h2>
               <p className="section-sub">
-                Necklace sets, earrings, bangles and tikka — one standard of craft. Every piece is designed in-house
+                Necklaces, earrings, bracelets and rings — one standard of craft. Every piece is designed in-house
                 and finished by hand.
               </p>
             </div>
@@ -151,7 +152,7 @@ export default function Home() {
               <h2 className="section-title">
                 The pieces everyone <em>asks about</em>
               </h2>
-              <p className="section-sub">Our bestsellers, now 40% off — chosen by the brides who wear them every day.</p>
+              <p className="section-sub">Our bestsellers, now 40% off — chosen by the women who wear them every day.</p>
             </div>
           </Reveal>
           <div className="product-grid">
@@ -175,39 +176,38 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-head">
-              <div className="eyebrow">The Bridal Lookbook</div>
+              <div className="eyebrow">The Everyday Edit</div>
               <h2 className="section-title">
-                A jewel for <em>every ritual</em>
+                A jewel for <em>every day</em>
               </h2>
               <p className="section-sub">
-                From the chooda on your wrists to the tikka on your parting — pieces chosen for each ceremony of the
-                wedding week.
+                Fine chains, pearls and small gold pieces chosen for work days, weekends and everything between.
               </p>
             </div>
           </Reveal>
           <div className="lookbook-grid">
             {[
               {
-                img: images.hero,
-                script: "for the bride",
-                title: "The Bridal Set",
-                text: "Kundan · Polki · Pearls",
-                to: "/collections?cat=Necklace%20Sets",
+                img: images.editorial,
+                script: "for the collar",
+                title: "Necklaces & Pendants",
+                text: "Pearls · Chains · Crystal",
+                to: "/collections?cat=Necklaces",
               },
               {
                 img: images.hands,
-                script: "for the chooda",
-                title: "Bangles & Chooda",
-                text: "Antique gold & red enamel",
-                to: "/collections?cat=Bangles",
+                script: "for the wrist",
+                title: "Bracelets",
+                text: "Gold links · Rose gold · Crystals",
+                to: "/collections?cat=Bracelets",
                 tall: true,
               },
               {
                 img: images.brooch,
-                script: "for the parting",
-                title: "Tikka & Kalire",
-                text: "A crown for the big day",
-                to: "/collections?cat=Tikka%20%26%20Kalire",
+                script: "for the ears",
+                title: "Earrings",
+                text: "Hoops · Studs · Drops",
+                to: "/collections?cat=Earrings",
               },
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 110}>
@@ -236,7 +236,7 @@ export default function Home() {
           <div className="editorial">
             <Reveal className="editorial-media">
               <div className="editorial-frame" />
-              <img src={images.editorial} alt="Handcrafted temple necklace in the ZARMAHÉ atelier" loading="lazy" />
+              <img src={images.editorial} alt="Handcrafted chains in the ZARMAHÉ atelier" loading="lazy" />
               <div className="editorial-tag">
                 <strong>40+</strong>
                 <span>Years of craft</span>
@@ -269,7 +269,7 @@ export default function Home() {
                 <li>
                   <Shield />
                   <div>
-                    <b>Care after the wedding</b>
+                    <b>Care, year after year</b>
                     <small>Free cleaning and re-plating for the first year, so your set stays as new.</small>
                   </div>
                 </li>
@@ -284,21 +284,21 @@ export default function Home() {
 
       {/* ---------- HERITAGE BAND ---------- */}
       <section className="heritage">
-        <div className="hero-bg" style={{ backgroundImage: `url(${images.herit})` }} />
+        <div className="hero-bg" style={{ backgroundImage: `url(${images.bride})` }} />
         <div className="hero-overlay" />
         <Reveal className="heritage-content">
           <div className="script-accent">the bridal edit</div>
-          <div className="eyebrow">Handcrafted for Weddings</div>
+          <div className="eyebrow">The Bridal Collection</div>
           <h2 className="section-title">
             Made for your <em>biggest day</em>
           </h2>
           <p className="section-sub" style={{ marginBottom: 30 }}>
-            From a single bench in Hall Bazaar to homes across the world — the craft has not changed, only the hands
-            it passes through.
+            Kundan, polki, chooda and tikka now live on their own royal blue site. Step in for the full bridal
+            collection.
           </p>
-          <Link to="/collections" className="btn btn-outline">
-            Explore the Wedding Collection
-          </Link>
+          <a href={BRIDAL_URL} className="btn btn-outline">
+            Visit the Bridal Site
+          </a>
         </Reveal>
       </section>
 
@@ -381,7 +381,7 @@ function Testimonials() {
           <div className="section-head">
             <div className="eyebrow">Kind Words</div>
             <h2 className="section-title">
-              Loved by <em>every bride</em>
+              Loved by <em>our customers</em>
             </h2>
           </div>
         </Reveal>

@@ -119,7 +119,7 @@ export default function About() {
           <div className="editorial">
             <Reveal className="editorial-media">
               <div className="editorial-frame" />
-              <img src={images.hands} alt="Antique gold bangles from the ZARMAHÉ atelier" loading="lazy" />
+              <img src={images.hands} alt="Gold rings and chains from the ZARMAHÉ atelier" loading="lazy" />
               <div className="editorial-tag">
                 <strong>11</strong>
                 <span>Pairs of hands per piece</span>
@@ -147,7 +147,7 @@ export default function About() {
                   <Gem />
                   <div>
                     <b>Trusted materials</b>
-                    <small>Kundan, polki and semi-precious stones, checked by hand and set in gold-plated brass.</small>
+                    <small>Pearls, crystals and semi-precious stones, checked by hand and set in gold-plated brass.</small>
                   </div>
                 </li>
               </ul>

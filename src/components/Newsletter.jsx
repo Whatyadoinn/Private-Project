@@ -31,8 +31,8 @@ export default function Newsletter() {
             First to see our <em>new arrivals</em>
           </h2>
           <p>
-            Private previews, wedding edit stories and 10% off your first order. One beautiful letter each month,
-            never more.
+            Private previews, styling notes and 10% off your first order. One beautiful letter each month, never
+            more.
           </p>
 
           <AnimatePresence mode="wait" initial={false}>

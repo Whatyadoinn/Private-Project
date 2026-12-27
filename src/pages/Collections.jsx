@@ -8,9 +8,9 @@ import { Search, Close } from "../components/icons";
 
 const PRICE_FILTERS = [
   { id: "all", label: "All prices", test: () => true },
-  { id: "under-30000", label: "Under ₹30,000", test: (p) => p.price < 30000 },
-  { id: "mid", label: "₹30,000 – ₹70,000", test: (p) => p.price >= 30000 && p.price <= 70000 },
-  { id: "over-70000", label: "Above ₹70,000", test: (p) => p.price > 70000 },
+  { id: "under-1500", label: "Under ₹1,500", test: (p) => p.price < 1500 },
+  { id: "mid", label: "₹1,500 – ₹2,500", test: (p) => p.price >= 1500 && p.price <= 2500 },
+  { id: "over-2500", label: "Above ₹2,500", test: (p) => p.price > 2500 },
 ];
 
 const SORTS = [
@@ -93,8 +93,8 @@ export default function Collections() {
               Flat <em>40% off</em>
             </h1>
             <p>
-              Necklace sets, earrings, bangles and tikka — handcrafted kundan, polki and gold jewellery at 40% off. Filter,
-              search and find the one.
+              Necklaces, earrings, bracelets and rings — handcrafted gold, pearl and crystal jewellery at 40% off.
+              Filter, search and find the one.
             </p>
             <div className="rule" />
           </div>

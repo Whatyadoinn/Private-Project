@@ -191,7 +191,7 @@ export default function CartDrawer() {
             >
               <Bag />
               <h3>Your bag is empty</h3>
-              <p>Discover handcrafted kundan, polki and gold jewellery inspired by Punjab.</p>
+              <p>Discover handcrafted gold, pearl and crystal jewellery inspired by Punjab.</p>
               <Link to="/collections" className="btn btn-outline" onClick={close}>
                 Explore the Collection
               </Link>

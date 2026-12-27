@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Diamond, Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
+import { BRIDAL_URL } from "../links";
 
 export default function Footer() {
   return (
@@ -15,8 +16,8 @@ export default function Footer() {
             </Link>
             <span className="brand-script">Heritage Jewellery Inspired by Punjab</span>
             <p>
-              Heritage jewellery inspired by Punjab. Handcrafted kundan, polki and gold-plated pieces made for weddings,
-              festivals and every day after.
+              Heritage jewellery inspired by Punjab. Handcrafted gold-plated, pearl and crystal pieces made for every
+              day, with a bridal collection for the big day.
             </p>
             <div className="socials">
               <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -38,16 +39,19 @@ export default function Footer() {
                 <Link to="/collections">All Pieces</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Necklace%20Sets">Necklace Sets</Link>
+                <Link to="/collections?cat=Necklaces">Necklaces</Link>
               </li>
               <li>
                 <Link to="/collections?cat=Earrings">Earrings</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Bangles">Bangles</Link>
+                <Link to="/collections?cat=Bracelets">Bracelets</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Tikka%20%26%20Kalire">Tikka &amp; Kalire</Link>
+                <Link to="/collections?cat=Rings">Rings</Link>
+              </li>
+              <li>
+                <a href={BRIDAL_URL}>Bridal Collection</a>
               </li>
               <li>
                 <Link to="/wishlist">Wishlist</Link>

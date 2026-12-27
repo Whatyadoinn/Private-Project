@@ -1,7 +1,12 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-It uses the LuxeHer colour palette: oxblood, gold and ivory.
+This is the dailywear site. It uses the oxblood, gold and ivory palette, and sells
+everyday pieces.
+
+The bridal collection has its own royal blue site. It comes from the `royal-blue`
+branch and sells only bridalwear. The main site links to it from the hero, the nav,
+the bridal band and the footer.
 
 ## Run it
 
@@ -24,7 +29,7 @@ The built files go to `dist/`.
 ## What is inside
 
 - **Pages:** Home, Collections, Product, About, Wishlist, Account (`/#/account`), Admin (`/#/admin`).
-- **Catalog:** 10 handcrafted pieces in Necklace Sets, Earrings, Bangles and Tikka & Kalire. Prices in INR, all at 40% off.
+- **Catalog:** 14 everyday pieces in Necklaces, Earrings, Bracelets and Rings. Prices in INR, all at 40% off.
 - **Shopping:** search, category and price filters, sort, size and quantity, cart drawer, promo codes (`ZARMAHE10`, `FIRSTLIGHT`), wishlist, WhatsApp "Chat Now" button.
 - **Account:** create an account, sign in, edit your profile, save delivery addresses, change your password and see your orders.
 - **Admin:** edit products, collections, site content (announcement bar, marquee, promises, testimonials, values), orders, customers, newsletter subscribers, promo codes, shipping rules and admin login details.
@@ -43,6 +48,19 @@ Change them in **Admin → Settings**. Use **Reset All Data** there to go back t
 > Note: this is a front-end demo. Login checks and data live in the browser only, so they are not safe for real customer data or real payments.
 
 Product data starts in `src/data/products.js`, and content starts in `src/data/content.js`. Images are in `public/images/`.
+
+## Bridal site link
+
+The bridal buttons point to `./bridal/` by default. That is where the deploy workflow
+puts the royal blue site. Set `VITE_BRIDAL_URL` to use another address, for example
+`http://127.0.0.1:5182/` in local dev.
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`. It builds this site, then
+builds the `royal-blue` branch into `dist/bridal/`, and sends both to GitHub Pages.
+In the repo settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions** once before the first deploy.
 
 ## Run a browser on Browserless (optional)
 

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
+import { BRIDAL_URL } from "../links";
 import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
 
 const LINKS = [
@@ -108,6 +109,11 @@ export default function Navbar() {
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <a href={BRIDAL_URL} className="nav-link">
+                  Bridal
+                </a>
+              </li>
             </ul>
 
             <div className="nav-actions">
@@ -178,17 +184,24 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
+            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }, { to: BRIDAL_URL, label: "Bridal Collection", external: true }].map((l, i) => (
               <motion.div
                 key={l.to}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.07 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
                 exit={{ opacity: 0, y: 8, transition: { duration: 0.18 } }}
               >
-                <Link to={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
-                  <span>0{i + 1}</span>
-                  {l.label}
-                </Link>
+                {l.external ? (
+                  <a href={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
+                    <span>0{i + 1}</span>
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link to={l.to} className="m-link" onClick={() => setMenuOpen(false)}>
+                    <span>0{i + 1}</span>
+                    {l.label}
+                  </Link>
+                )}
               </motion.div>
             ))}
             <motion.div
@@ -229,7 +242,7 @@ export default function Navbar() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search jhumki, chooda, kundan…"
+                placeholder="Search hoops, pearls, rings…"
                 aria-label="Search jewellery"
               />
               <button type="button" className="search-close" onClick={() => setSearchOpen(false)}>
@@ -241,7 +254,7 @@ export default function Navbar() {
               <>
                 <p className="search-hint">Popular searches</p>
                 <div className="chips" style={{ marginTop: 12 }}>
-                  {["Kundan", "Jhumki", "Chooda", "Tikka", "Polki"].map((s) => (
+                  {["Hoops", "Pearls", "Rings", "Pendants", "Bracelets"].map((s) => (
                     <button key={s} type="button" className="chip" onClick={() => setQuery(s)}>
                       {s}
                     </button>
