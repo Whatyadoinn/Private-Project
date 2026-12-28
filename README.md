@@ -42,6 +42,9 @@ are checked by Supabase, not the browser:
 - **Google:** "Continue with Google" button on the Account page.
 - **Email:** sign in, create account and "Forgot password?" link.
 
+Supabase sends the password reset email automatically. When the user opens the
+link, the site shows a "Set a new password" form and saves the new password.
+
 There is no demo login. The site needs two values to sign in:
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Without them the Account and
 Admin pages show "Sign in is not set up yet".

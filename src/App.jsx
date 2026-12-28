@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { HashRouter, Link, Routes, Route, useLocation } from "react-router-dom";
+import { HashRouter, Link, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ShopProvider, useShop } from "./store";
 import Navbar from "./components/Navbar";
@@ -22,6 +22,15 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
+  return null;
+}
+
+function RecoveryRedirect() {
+  const { recoveryMode } = useShop();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (recoveryMode) navigate("/account");
+  }, [recoveryMode, navigate]);
   return null;
 }
 
@@ -133,6 +142,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <HashRouter>
           <ScrollToTop />
+          <RecoveryRedirect />
           <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />
           <main id="main-content">

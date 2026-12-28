@@ -99,6 +99,7 @@ export function ShopProvider({ children }) {
   const [subscribers, setSubscribers] = usePersistent(K.subscribers, []);
   const [authUser, setAuthUser] = useState(null);
   const [authReady, setAuthReady] = useState(!AUTH_ENABLED);
+  const [recoveryMode, setRecoveryMode] = useState(false);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -114,8 +115,9 @@ export function ShopProvider({ children }) {
       setAuthUser(data.session?.user ?? null);
       setAuthReady(true);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       setAuthUser(session?.user ?? null);
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
     });
     return () => {
       active = false;
@@ -350,6 +352,19 @@ export function ShopProvider({ children }) {
     return { ok: true };
   }, []);
 
+  const completePasswordReset = useCallback(async (nextPassword) => {
+    if (!supabase) return { ok: false, error: "Password reset is not set up on this site." };
+    const { error } = await supabase.auth.updateUser({ password: nextPassword });
+    if (error) return { ok: false, error: authError(error) };
+    setRecoveryMode(false);
+    return { ok: true };
+  }, []);
+
+  const cancelPasswordReset = useCallback(async () => {
+    setRecoveryMode(false);
+    if (supabase) await supabase.auth.signOut();
+  }, []);
+
   const logout = useCallback(async () => {
     if (supabase) await supabase.auth.signOut();
   }, []);
@@ -576,6 +591,9 @@ export function ShopProvider({ children }) {
     login,
     loginWithGoogle,
     resetPassword,
+    recoveryMode,
+    completePasswordReset,
+    cancelPasswordReset,
     logout,
     updateProfile,
     changePassword,

@@ -12,13 +12,15 @@ const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export default function Auth() {
-  const { account } = useShop();
+  const { account, recoveryMode } = useShop();
   const images = getAllImages();
 
   return (
     <section className="auth">
       <div className="container">
-        {account ? (
+        {recoveryMode ? (
+          <ResetPasswordPanel />
+        ) : account ? (
           <div className="account-shell">
             <div className="account-hero">
               <div className="eyebrow">My Account</div>
@@ -39,6 +41,83 @@ export default function Auth() {
         )}
       </div>
     </section>
+  );
+}
+
+function ResetPasswordPanel() {
+  const { completePasswordReset, cancelPasswordReset, toast } = useShop();
+  const [form, setForm] = useState({ next: "", confirm: "" });
+  const [errors, setErrors] = useState({});
+  const [busy, setBusy] = useState(false);
+
+  const setField = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    if (errors[key] || errors.form) setErrors((er) => ({ ...er, [key]: "", form: "" }));
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const next = {};
+    if (form.next.length < 6) next.next = "Use at least 6 characters.";
+    if (form.confirm !== form.next) next.confirm = "Passwords do not match.";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+    setBusy(true);
+    const res = await completePasswordReset(form.next);
+    setBusy(false);
+    if (!res.ok) {
+      setErrors({ form: res.error });
+      return;
+    }
+    toast("Password updated. You are signed in.");
+  };
+
+  return (
+    <div className="auth-wrap">
+      <div className="auth-panel">
+        <div className="eyebrow">Account security</div>
+        <h1>
+          Set a <em>new password</em>
+        </h1>
+        <p className="auth-lede">You opened the password reset link. Choose a new password to finish.</p>
+        <form className="auth-form" onSubmit={submit} noValidate style={{ marginTop: 22 }}>
+          <div className="field">
+            <label htmlFor="rp-next">New password</label>
+            <input
+              id="rp-next"
+              type="password"
+              autoComplete="new-password"
+              value={form.next}
+              onChange={setField("next")}
+              className={errors.next ? "invalid" : ""}
+            />
+            {errors.next && <span className="field-error">{errors.next}</span>}
+          </div>
+          <div className="field">
+            <label htmlFor="rp-confirm">Confirm new password</label>
+            <input
+              id="rp-confirm"
+              type="password"
+              autoComplete="new-password"
+              value={form.confirm}
+              onChange={setField("confirm")}
+              className={errors.confirm ? "invalid" : ""}
+            />
+            {errors.confirm && <span className="field-error">{errors.confirm}</span>}
+          </div>
+          {errors.form && <p className="field-error">{errors.form}</p>}
+          <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
+            Save new password
+            <ArrowRight style={{ width: 15, height: 15 }} />
+          </button>
+        </form>
+        <p className="auth-switch">
+          <button type="button" onClick={() => cancelPasswordReset()}>
+            Cancel and sign out
+          </button>
+        </p>
+      </div>
+    </div>
   );
 }
 
