@@ -5,10 +5,12 @@ import { ShopProvider, useShop } from "./store";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
+import CookieBanner from "./components/CookieBanner";
 import Home from "./pages/Home";
 import Collections from "./pages/Collections";
 import Product from "./pages/Product";
 import About from "./pages/About";
+import Legal from "./pages/Legal";
 import Wishlist from "./pages/Wishlist";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
@@ -40,6 +42,11 @@ function AnimatedRoutes() {
           <Route path="/collections" element={<Collections />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/about" element={<About />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="/privacy" element={<Legal />} />
+          <Route path="/terms" element={<Legal />} />
+          <Route path="/refund" element={<Legal />} />
+          <Route path="/cookies" element={<Legal />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/account" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
@@ -126,12 +133,14 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <HashRouter>
           <ScrollToTop />
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />
-          <main>
+          <main id="main-content">
             <AnimatedRoutes />
           </main>
           <Footer />
           <CartDrawer />
+          <CookieBanner />
           <ChatNow />
           <Toasts />
         </HashRouter>

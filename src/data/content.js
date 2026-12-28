@@ -30,26 +30,7 @@ export const PROMISES = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "The Mehar choker arrived in the most beautiful box I have ever opened. Every guest at my mehndi asked where it was from — I have not stopped smiling since.",
-    name: "Simran Kaur",
-    role: "Ludhiana · Mehar Kundan Choker Set",
-  },
-  {
-    quote:
-      "I ordered the jhumkis for my sister's wedding. The craft is flawless, and the team helped me choose the right set over WhatsApp in minutes.",
-    name: "Harleen Grewal",
-    role: "Chandigarh · Ruby Jhumki Earrings",
-  },
-  {
-    quote:
-      "My third order from ZARMAHÉ and still no regrets. The gold finish has a warmth that cheaper jewellery simply does not. It feels like it was made for me.",
-    name: "Jaspreet Sethi",
-    role: "Delhi · Darshan Maang Tikka",
-  },
-];
+export const TESTIMONIALS = [];
 
 export const VALUES = [
   {
