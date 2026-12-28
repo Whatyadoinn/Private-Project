@@ -16,6 +16,7 @@ export default function CartDrawer() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [order, setOrder] = useState(null);
+  const [ageOk, setAgeOk] = useState(false);
 
   const close = () => {
     setDrawerOpen(false);
@@ -23,6 +24,7 @@ export default function CartDrawer() {
       setStep("bag");
       setErrors({});
       setOrder(null);
+      setAgeOk(false);
       setPromoError("");
     }, 450);
   };
@@ -95,6 +97,7 @@ export default function CartDrawer() {
     if (form.address.trim().length < 6) next.address = "Please enter your delivery address";
     if (form.city.trim().length < 2) next.city = "Please enter your city";
     if (!/^[0-9]{6}$/.test(form.pin.trim())) next.pin = "Enter a 6-digit PIN code";
+    if (!ageOk) next.age = "Please confirm you are 18 or older, or have a parent or guardian's consent.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -103,6 +106,7 @@ export default function CartDrawer() {
     setOrder({ number: created.number, total: created.total, pieces: count, name: form.name.split(" ")[0], email: form.email });
     setPromo(null);
     setForm(EMPTY_FORM);
+    setAgeOk(false);
     setStep("done");
     toast("Order placed — thank you");
   };
@@ -298,6 +302,19 @@ export default function CartDrawer() {
                 <Field label="City" value={form.city} onChange={setField("city")} error={errors.city} autoComplete="address-level2" />
                 <Field label="PIN code" value={form.pin} onChange={setField("pin")} error={errors.pin} autoComplete="postal-code" />
               </div>
+              <label className="check-field" htmlFor="co-age">
+                <input
+                  id="co-age"
+                  type="checkbox"
+                  checked={ageOk}
+                  onChange={(e) => {
+                    setAgeOk(e.target.checked);
+                    if (errors.age) setErrors((p) => ({ ...p, age: undefined }));
+                  }}
+                />
+                I am 18 or older, or I have a parent or guardian&apos;s consent.
+              </label>
+              {errors.age && <span className="field-error">{errors.age}</span>}
               <p style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.7 }}>
                 This is a demo checkout. No payment is taken and no data leaves your device.
                 {!account && (

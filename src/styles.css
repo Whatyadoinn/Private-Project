@@ -5140,3 +5140,20 @@ select:focus-visible {
 .footer-legal a:hover {
   text-decoration: underline;
 }
+
+/* ============ PASSWORD RESET PANEL ============ */
+.auth-wrap.auth-wrap-single {
+  grid-template-columns: 1fr;
+  max-width: 560px;
+}
+.auth-wrap.auth-wrap-single .auth-panel {
+  width: 100%;
+}
+@media (max-width: 680px) {
+  .auth-wrap.auth-wrap-single .auth-panel {
+    padding: 26px 18px 30px;
+  }
+  .auth-wrap.auth-wrap-single h1 {
+    font-size: 2rem;
+  }
+}

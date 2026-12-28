@@ -73,7 +73,7 @@ function ResetPasswordPanel() {
   };
 
   return (
-    <div className="auth-wrap">
+    <div className="auth-wrap auth-wrap-single">
       <div className="auth-panel">
         <div className="eyebrow">Account security</div>
         <h1>
@@ -147,6 +147,7 @@ function AuthPanel({ images }) {
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [ageConsent, setAgeConsent] = useState(false);
 
   const setField = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -165,6 +166,8 @@ function AuthPanel({ images }) {
     const next = {};
     if (mode === "signup" && form.name.trim().length < 2) next.name = "Please enter your full name.";
     if (mode === "signup" && !consent) next.consent = "Please agree to the Terms and Privacy Policy.";
+    if (mode === "signup" && !ageConsent)
+      next.age = "Please confirm you are 18 or older, or have a parent or guardian's consent.";
     if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email address.";
     if (form.password.length < 6) next.password = "Use at least 6 characters.";
     setErrors(next);
@@ -344,13 +347,20 @@ function AuthPanel({ images }) {
           {notice && <p className="form-ok">{notice}</p>}
 
           {mode === "signup" && (
-            <label className="check-field" style={{ marginBottom: 14 }}>
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              I agree to the <Link to="/terms">Terms of Service</Link> and{" "}
-              <Link to="/privacy">Privacy Policy</Link>.
-            </label>
+            <>
+              <label className="check-field" style={{ marginBottom: 14 }}>
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                I agree to the <Link to="/terms">Terms of Service</Link> and{" "}
+                <Link to="/privacy">Privacy Policy</Link>.
+              </label>
+              {errors.consent && <span className="field-error">{errors.consent}</span>}
+              <label className="check-field" style={{ marginBottom: 14 }}>
+                <input type="checkbox" checked={ageConsent} onChange={(e) => setAgeConsent(e.target.checked)} />
+                I am 18 or older, or I have a parent or guardian&apos;s consent.
+              </label>
+              {errors.age && <span className="field-error">{errors.age}</span>}
+            </>
           )}
-          {errors.consent && <span className="field-error">{errors.consent}</span>}
 
           <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
             {mode === "signin" ? "Sign in" : "Create account"}
