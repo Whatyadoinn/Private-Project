@@ -30,8 +30,8 @@ export default function About() {
               <em>One obsession.</em>
             </motion.h1>
             <motion.p variants={fadeUpItem}>
-              ZARMAHÉ began at a single bench in Hall Bazaar, Amritsar. Today our pieces are worn in twenty-three
-              countries — and the same family still signs off every setting.
+              ZARMAHÉ began at a single bench in Hall Bazaar, Amritsar. Our pieces are made by hand and sent
+              across India and beyond — and the same family still signs off every setting.
             </motion.p>
           </motion.div>
         </div>
@@ -75,12 +75,12 @@ export default function About() {
                   <span>Master artisans</span>
                 </div>
                 <div>
-                  <strong>12k+</strong>
-                  <span>Pieces delivered</span>
+                  <strong>7-Day</strong>
+                  <span>Easy returns</span>
                 </div>
                 <div>
-                  <strong>4.9★</strong>
-                  <span>Average rating</span>
+                  <strong>Free</strong>
+                  <span>Shipping over ₹2,500</span>
                 </div>
               </div>
             </div>

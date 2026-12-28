@@ -67,6 +67,7 @@ function AuthPanel({ images }) {
   const [notice, setNotice] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [consent, setConsent] = useState(false);
 
   const setField = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -84,6 +85,7 @@ function AuthPanel({ images }) {
     e.preventDefault();
     const next = {};
     if (mode === "signup" && form.name.trim().length < 2) next.name = "Please enter your full name.";
+    if (mode === "signup" && !consent) next.consent = "Please agree to the Terms and Privacy Policy.";
     if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email address.";
     if (form.password.length < 6) next.password = "Use at least 6 characters.";
     setErrors(next);
@@ -261,6 +263,15 @@ function AuthPanel({ images }) {
 
           {errors.form && <p className="field-error">{errors.form}</p>}
           {notice && <p className="form-ok">{notice}</p>}
+
+          {mode === "signup" && (
+            <label className="check-field" style={{ marginBottom: 14 }}>
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              I agree to the <Link to="/terms">Terms of Service</Link> and{" "}
+              <Link to="/privacy">Privacy Policy</Link>.
+            </label>
+          )}
+          {errors.consent && <span className="field-error">{errors.consent}</span>}
 
           <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
             {mode === "signin" ? "Sign in" : "Create account"}
@@ -681,7 +692,7 @@ function AddressesTab({ addresses }) {
 }
 
 function SecurityTab() {
-  const { changePassword, toast } = useShop();
+  const { changePassword, logout, clearCart, clearWishlist, toast } = useShop();
   const [form, setForm] = useState({ current: "", next: "", confirm: "" });
   const [errors, setErrors] = useState({});
   const [saved, setSaved] = useState(false);
@@ -731,6 +742,26 @@ function SecurityTab() {
           {saved && <span className="form-ok">Password updated</span>}
         </div>
       </form>
+
+      <div className="delete-account" style={{ marginTop: 32, paddingTop: 24, borderTop: "1px solid rgba(0,0,0,0.08)" }}>
+        <h3>Delete my data</h3>
+        <p className="panel-sub">
+          This clears your cart and wishlist on this device and signs you out. To fully delete your account and
+          stored personal data, email <a href="mailto:concierge@zarmahe.example">concierge@zarmahe.example</a>.
+        </p>
+        <button
+          type="button"
+          className="mini-btn danger"
+          onClick={() => {
+            clearCart();
+            clearWishlist();
+            logout();
+            toast("Signed out. Your cart and wishlist were cleared on this device.");
+          }}
+        >
+          Clear my data and sign out
+        </button>
+      </div>
     </section>
   );
 }

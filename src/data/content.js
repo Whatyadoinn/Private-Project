@@ -30,26 +30,7 @@ export const PROMISES = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "The Moti Pearl Necklace arrived in the most beautiful box I have ever opened. I wear it to work almost every day — my colleagues keep asking where it is from.",
-    name: "Simran Kaur",
-    role: "Ludhiana · Moti Pearl Necklace",
-  },
-  {
-    quote:
-      "I ordered the Twist Gold Hoops on a whim. They are so light that I forget I am wearing them, and the gold finish still looks new after months.",
-    name: "Harleen Grewal",
-    role: "Chandigarh · Twist Gold Hoops",
-  },
-  {
-    quote:
-      "My third order from ZARMAHÉ and still no regrets. The crystal tennis bracelet has a warmth and shine that cheaper jewellery simply does not. It feels like it was made for me.",
-    name: "Jaspreet Sethi",
-    role: "Delhi · Crystal Tennis Bracelet",
-  },
-];
+export const TESTIMONIALS = [];
 
 export const VALUES = [
   {

@@ -105,6 +105,10 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} ZARMAHÉ Heritage Jewellery. All rights reserved.</span>
+          <span className="footer-legal">
+            <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link> ·{" "}
+            <Link to="/refund">Refund</Link> · <Link to="/cookies">Cookies</Link>
+          </span>
           <span>
             ✦ Handcrafted in Amritsar · Inspired by Punjab · <Link to="/admin" style={{ color: "var(--gold-2)" }}>Admin</Link>
           </span>
