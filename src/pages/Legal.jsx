@@ -70,8 +70,9 @@ export default function Legal() {
         <section id="terms" className="legal-section">
           <h2>Terms of Service</h2>
           <p>
-            By using this site you agree to these terms. You must be at least 18 years old to create an account and
-            place an order. You agree to give accurate information when you register and check out.
+            By using this site you agree to these terms. You must be at least 18 years old, or have a parent or
+            guardian's consent, to create an account and place an order. You agree to give accurate information when
+            you register and check out.
           </p>
           <h3>Orders and pricing</h3>
           <p>
