@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { HashRouter, Link, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ShopProvider, useShop } from "./store";
@@ -7,13 +7,14 @@ import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import CookieBanner from "./components/CookieBanner";
 import Home from "./pages/Home";
-import Collections from "./pages/Collections";
-import Product from "./pages/Product";
-import About from "./pages/About";
-import Legal from "./pages/Legal";
-import Wishlist from "./pages/Wishlist";
-import Auth from "./pages/Auth";
-import Admin from "./pages/Admin";
+
+const Collections = lazy(() => import("./pages/Collections"));
+const Product = lazy(() => import("./pages/Product"));
+const About = lazy(() => import("./pages/About"));
+const Legal = lazy(() => import("./pages/Legal"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Admin = lazy(() => import("./pages/Admin"));
 import { Check } from "./components/icons";
 import { EASE } from "./motion";
 
@@ -38,14 +39,13 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.34, ease: EASE }}
-      >
+    <motion.div
+      key={location.pathname}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: EASE }}
+    >
+      <Suspense fallback={<div className="page" aria-busy="true" />}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/collections" element={<Collections />} />
@@ -61,8 +61,8 @@ function AnimatedRoutes() {
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </motion.div>
-    </AnimatePresence>
+      </Suspense>
+    </motion.div>
   );
 }
 

@@ -1,5 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
-
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
@@ -7,16 +5,25 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 // Without them the site shows "Sign in is not set up yet" and sign-in is disabled.
 export const AUTH_ENABLED = Boolean(url && anonKey);
 
-export const supabase = AUTH_ENABLED
-  ? createClient(url, anonKey, {
-      auth: {
-        flowType: "pkce",
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-      },
-    })
-  : null;
+let clientPromise = null;
+
+// Load Supabase only when it is first needed, so the page can render faster.
+export const getSupabase = () => {
+  if (!AUTH_ENABLED) return Promise.resolve(null);
+  if (!clientPromise) {
+    clientPromise = import("@supabase/supabase-js").then(({ createClient }) =>
+      createClient(url, anonKey, {
+        auth: {
+          flowType: "pkce",
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+        },
+      })
+    );
+  }
+  return clientPromise;
+};
 
 // Where Supabase sends the browser back after Google sign in or a password email.
 // The hash is left out on purpose: the app uses hash routes.

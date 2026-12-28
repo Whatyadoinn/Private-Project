@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { PRODUCTS, CATEGORIES } from "./data/products";
 import { MARQUEE, PROMISES, TESTIMONIALS, VALUES } from "./data/content";
-import { AUTH_ENABLED, authError, authBaseUrl, supabase } from "./supabase";
+import { AUTH_ENABLED, authError, authBaseUrl, getSupabase } from "./supabase";
 
 const ShopContext = createContext(null);
 
@@ -107,20 +107,25 @@ export function ShopProvider({ children }) {
   // Keep the Supabase session in step with the page. It also finishes the
   // Google sign in and password reset links when the browser comes back.
   useEffect(() => {
-    if (!supabase) return undefined;
+    if (!AUTH_ENABLED) return undefined;
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setAuthUser(data.session?.user ?? null);
-      setAuthReady(true);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      setAuthUser(session?.user ?? null);
-      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
+    let sub;
+    getSupabase().then((supabase) => {
+      if (!active || !supabase) return;
+      supabase.auth.getSession().then(({ data }) => {
+        if (!active) return;
+        setAuthUser(data.session?.user ?? null);
+        setAuthReady(true);
+      });
+      const { data } = supabase.auth.onAuthStateChange((event, session) => {
+        setAuthUser(session?.user ?? null);
+        if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
+      });
+      sub = data.subscription;
     });
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
+      if (sub) sub.unsubscribe();
     };
   }, []);
 
@@ -150,6 +155,7 @@ export function ShopProvider({ children }) {
 
   const saveAuthAddresses = useCallback(
     async (list) => {
+      const supabase = await getSupabase();
       if (!supabase) return false;
       const { error } = await supabase.auth.updateUser({ data: { addresses: list } });
       if (error) toast(authError(error, "Could not save the address."));
@@ -307,6 +313,7 @@ export function ShopProvider({ children }) {
 
   /* ---------------- Account actions ---------------- */
   const register = useCallback(async ({ name, email, phone = "", password }) => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Sign in is not set up yet." };
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -325,6 +332,7 @@ export function ShopProvider({ children }) {
   }, []);
 
   const login = useCallback(async ({ email, password }) => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Sign in is not set up yet." };
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) return { ok: false, error: authError(error) };
@@ -332,6 +340,7 @@ export function ShopProvider({ children }) {
   }, []);
 
   const loginWithGoogle = useCallback(async () => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Google sign in is not set up on this site." };
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -342,6 +351,7 @@ export function ShopProvider({ children }) {
   }, []);
 
   const resetPassword = useCallback(async (email) => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Password reset is not set up on this site." };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return { ok: false, error: "Enter your email address first." };
@@ -352,6 +362,7 @@ export function ShopProvider({ children }) {
   }, []);
 
   const completePasswordReset = useCallback(async (nextPassword) => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Password reset is not set up on this site." };
     const { error } = await supabase.auth.updateUser({ password: nextPassword });
     if (error) return { ok: false, error: authError(error) };
@@ -361,15 +372,18 @@ export function ShopProvider({ children }) {
 
   const cancelPasswordReset = useCallback(async () => {
     setRecoveryMode(false);
+    const supabase = await getSupabase();
     if (supabase) await supabase.auth.signOut();
   }, []);
 
   const logout = useCallback(async () => {
+    const supabase = await getSupabase();
     if (supabase) await supabase.auth.signOut();
   }, []);
 
   const updateProfile = useCallback(
     async ({ name, email, phone }) => {
+      const supabase = await getSupabase();
       if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
       const patch = { data: { name: name.trim(), phone: (phone || "").trim() } };
       const emailChanged = email.trim().toLowerCase() !== (authAccount.email || "").toLowerCase();
@@ -383,6 +397,7 @@ export function ShopProvider({ children }) {
 
   const changePassword = useCallback(
     async (_current, next) => {
+      const supabase = await getSupabase();
       if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
       const { error } = await supabase.auth.updateUser({ password: next });
       if (error) return { ok: false, error: authError(error) };
@@ -509,6 +524,7 @@ export function ShopProvider({ children }) {
   );
 
   const adminLogin = useCallback(async ({ email, password }) => {
+    const supabase = await getSupabase();
     if (!supabase) return { ok: false, error: "Admin sign in is not set up yet." };
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) return { ok: false, error: "Email or password is not correct." };
@@ -520,11 +536,13 @@ export function ShopProvider({ children }) {
   }, []);
 
   const adminLogout = useCallback(async () => {
+    const supabase = await getSupabase();
     if (supabase) await supabase.auth.signOut();
   }, []);
 
   const updateAdminProfile = useCallback(
     async ({ name, email }) => {
+      const supabase = await getSupabase();
       if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
       if (name.trim().length < 2) return { ok: false, error: "Enter an admin name." };
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return { ok: false, error: "Enter a valid email." };
@@ -542,6 +560,7 @@ export function ShopProvider({ children }) {
   const changeAdminPassword = useCallback(
     async (_current, next) => {
       if (next.length < 6) return { ok: false, error: "New password must be at least 6 characters." };
+      const supabase = await getSupabase();
       if (!supabase || !authAccount) return { ok: false, error: "Sign in first." };
       const { error } = await supabase.auth.updateUser({ password: next });
       if (error) return { ok: false, error: authError(error) };
