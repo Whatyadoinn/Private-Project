@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
+import useWineRoute from "../useWineRoute";
 import { Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
 
 const LOGO_MARK = `${import.meta.env.BASE_URL}images/logo-mark-blue.png`;
 
 export default function Footer() {
+  const wine = useWineRoute();
   return (
-    <footer className="footer">
+    <footer className={`footer ${wine ? "footer-wine" : ""}`}>
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">

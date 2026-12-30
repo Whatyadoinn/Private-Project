@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
+import useWineRoute from "../useWineRoute";
 import { formatINR } from "../data/products";
 import { Search, Heart, Bag, User, ArrowRight } from "./icons";
 
@@ -16,6 +17,7 @@ const LINKS = [
 
 export default function Navbar() {
   const { count, wishlist, account, setDrawerOpen, products, site } = useShop();
+  const wine = useWineRoute();
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -83,7 +85,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${wine ? "site-header-wine" : ""}`}>
         <div className="announce" style={{ marginTop: scrolled ? "-34px" : "0" }}>
           {site.announcement.line} <span className="hide-sm">✦</span>
           <span className="hide-sm">{site.announcement.right}</span>
@@ -175,7 +177,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="mobile-menu open"
+            className={`mobile-menu open ${wine ? "mobile-menu-wine" : ""}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -225,7 +227,7 @@ export default function Navbar() {
             transition={{ duration: 0.22 }}
           >
             <motion.div
-              className="search-panel"
+              className={`search-panel ${wine ? "search-panel-wine" : ""}`}
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, y: -22 }}
               animate={{ opacity: 1, y: 0 }}

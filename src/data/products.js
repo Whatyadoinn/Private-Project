@@ -14,6 +14,17 @@ export const CATEGORIES = [
 const BANGLE_SIZES = ["2.4", "2.6", "2.8"];
 const BANGLE_HELP = "Not sure of your size? Choose 2.6 and we will exchange it once, free of charge.";
 
+export const BRIDAL_TYPES = ["Necklaces", "Earrings", "Bangles", "Tikka"];
+
+// Type of a bridal piece, read from its name (Necklaces, Earrings, Bangles or Tikka).
+export const getBridalType = (product) => {
+  const name = (product?.name || "").toLowerCase();
+  if (/earring|jhumki|chandbali|stud/.test(name)) return "Earrings";
+  if (/bangle|chooda|karra|bracelet/.test(name)) return "Bangles";
+  if (/tikka|maang|matha/.test(name)) return "Tikka";
+  return "Necklaces";
+};
+
 export const PRODUCTS = [
   {
     id: "moti-pearl-necklace",

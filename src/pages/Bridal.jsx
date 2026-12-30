@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import ProductCard from "../components/ProductCard";
 import { useShop } from "../store";
 import { EASE } from "../motion";
+import { BRIDAL_TYPES, getBridalType } from "../data/products";
 import { Search, Close, ArrowRight } from "../components/icons";
 
 const PRICE_FILTERS = [
@@ -23,12 +24,16 @@ const SORTS = [
 
 export default function Bridal() {
   const { products } = useShop();
+  const [type, setType] = useState("All");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
   const [price, setPrice] = useState("all");
 
+  const bridal = useMemo(() => products.filter((p) => p.category === "Bridal"), [products]);
+  const countType = (name) => bridal.filter((p) => getBridalType(p) === name).length;
+
   const list = useMemo(() => {
-    let out = products.filter((p) => p.category === "Bridal");
+    let out = type === "All" ? bridal : bridal.filter((p) => getBridalType(p) === type);
 
     const q = query.trim().toLowerCase();
     if (q) {
@@ -56,11 +61,12 @@ export default function Bridal() {
         break;
     }
     return sorted;
-  }, [products, query, price, sort]);
+  }, [bridal, type, query, price, sort]);
 
-  const activeFilters = query.trim() !== "" || price !== "all" || sort !== "featured";
+  const activeFilters = type !== "All" || query.trim() !== "" || price !== "all" || sort !== "featured";
 
   const resetAll = () => {
+    setType("All");
     setQuery("");
     setSort("featured");
     setPrice("all");
@@ -95,6 +101,19 @@ export default function Bridal() {
 
       <div className="container">
         <div className="tools">
+          <div className="chips" role="tablist" aria-label="Filter by bridal type">
+            {["All", ...BRIDAL_TYPES].map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={`chip ${type === name ? "active" : ""}`}
+                onClick={() => setType(name)}
+              >
+                {name} ({name === "All" ? bridal.length : countType(name)})
+              </button>
+            ))}
+          </div>
+
           <div className="tools-row">
             <div className="tools-right" style={{ width: "100%" }}>
               <div className="search-box">

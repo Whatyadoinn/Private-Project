@@ -5212,6 +5212,46 @@ select:focus-visible {
   border-color: rgba(171, 140, 106, 0.26);
 }
 
+/* Header and footer take the wine theme on the bridal pages */
+.site-header-wine .announce {
+  background: linear-gradient(90deg, #2d0310 0%, #4a0718 50%, #2d0310 100%);
+  color: #f2e5d4;
+}
+.site-header-wine .nav.scrolled,
+.site-header-wine .nav.solid {
+  background: rgba(36, 1, 12, 0.92);
+  border-bottom-color: rgba(171, 140, 106, 0.35);
+}
+.site-header-wine .brand em {
+  color: #d3b896;
+}
+.site-header-wine .nav-link {
+  color: rgba(242, 229, 212, 0.82);
+}
+.site-header-wine .nav-link:hover {
+  color: #ecdfcd;
+}
+.site-header-wine .nav-link::after {
+  background: #b9997a;
+}
+.site-header-wine .nav-link.active {
+  color: #d3b896;
+}
+.mobile-menu.mobile-menu-wine {
+  background: rgba(36, 1, 12, 0.97);
+}
+.search-panel.search-panel-wine {
+  background: linear-gradient(180deg, #3a0514 0%, #24010c 100%);
+  border-color: rgba(171, 140, 106, 0.35);
+}
+.footer.footer-wine {
+  margin-top: 0;
+  border-top-color: rgba(171, 140, 106, 0.35);
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 0%, rgba(74, 7, 24, 0.6), transparent 65%),
+    linear-gradient(180deg, #2d0310 0%, #24010c 100%);
+}
+
 /* ============ BRAND LOGOS — blue mark on the navy site, red crest on the wine bridal views ============ */
 .brand .brand-mark {
   height: 40px;
