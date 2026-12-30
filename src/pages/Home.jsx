@@ -6,7 +6,6 @@ import { EASE, fadeUpItem, staggerParent, testimonialSlide } from "../motion";
 import ProductCard from "../components/ProductCard";
 import Newsletter from "../components/Newsletter";
 import { getAllImages } from "../data/products";
-import { BRIDAL_URL } from "../links";
 import { useShop } from "../store";
 import {
   ArrowRight,
@@ -25,8 +24,11 @@ const ICONS = { truck: Truck, shield: Shield, gem: Gem, sparkle: Sparkle };
 export default function Home() {
   const images = getAllImages();
   const { products, categories, site } = useShop();
-  const loved = products.filter((p) => p.bestseller);
-  const bestsellers = [...loved, ...products.filter((p) => !p.bestseller)].slice(0, 4);
+  const daily = products.filter((p) => p.category !== "Bridal");
+  const loved = daily.filter((p) => p.bestseller);
+  const bestsellers = [...loved, ...daily.filter((p) => !p.bestseller)].slice(0, 4);
+  const bridal = products.filter((p) => p.category === "Bridal");
+  const bridalPicks = [...bridal.filter((p) => p.bestseller), ...bridal.filter((p) => !p.bestseller)].slice(0, 4);
 
   const heroRef = useRef(null);
   const reduce = useReducedMotion();
@@ -73,9 +75,9 @@ export default function Home() {
               <Link to="/collections" className="btn btn-gold">
                 Shop Dailywear
               </Link>
-              <a href={BRIDAL_URL} className="btn btn-outline">
+              <Link to="/collections?cat=Bridal" className="btn btn-outline">
                 Bridal Collection
-              </a>
+              </Link>
             </motion.div>
             <motion.div className="hero-badges" variants={fadeUpItem}>
               <span className="hero-badge">
@@ -115,8 +117,8 @@ export default function Home() {
                 Find your <em>forever piece</em>
               </h2>
               <p className="section-sub">
-                Necklaces, earrings, bracelets and rings — one standard of craft. Every piece is designed in-house
-                and finished by hand.
+                Necklaces, earrings, bracelets, rings and the bridal collection — one standard of craft. Every piece
+                is designed in-house and finished by hand.
               </p>
             </div>
           </Reveal>
@@ -293,13 +295,42 @@ export default function Home() {
             Made for your <em>biggest day</em>
           </h2>
           <p className="section-sub" style={{ marginBottom: 30 }}>
-            Kundan, polki, chooda and tikka now live on their own wine red site. Step in for the full bridal
-            collection.
+            Kundan, polki, chooda and tikka — the full bridal collection now sits right here on the main site.
           </p>
-          <a href={BRIDAL_URL} className="btn btn-outline">
-            Visit the Bridal Site
-          </a>
+          <Link to="/collections?cat=Bridal" className="btn btn-outline">
+            Explore the Bridal Collection
+          </Link>
         </Reveal>
+      </section>
+
+      {/* ---------- BRIDAL COLLECTION (wine red band) ---------- */}
+      <section className="section band-wine bridal-home" id="bridal">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div className="eyebrow">Inside the Main Store</div>
+              <h2 className="section-title">
+                The <em>bridal</em> collection
+              </h2>
+              <p className="section-sub">
+                Necklace sets, jhumki, chooda and tikka — handcrafted kundan and polki for the wedding week, now
+                part of this store.
+              </p>
+            </div>
+          </Reveal>
+          <div className="product-grid">
+            {bridalPicks.map((p, i) => (
+              <Reveal key={p.id} delay={i * 80}>
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="section-foot">
+            <Link to="/collections?cat=Bridal" className="link-arrow">
+              View all {bridal.length} bridal pieces <ArrowRight style={{ width: 15, height: 15 }} />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* ---------- PROMISE ---------- */}

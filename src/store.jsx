@@ -79,6 +79,20 @@ const K = {
   subscribers: "zarmahe_subscribers_v1",
 };
 
+const loadProducts = () => {
+  const saved = readStore(K.products, null);
+  if (!Array.isArray(saved)) return PRODUCTS;
+  const ids = new Set(saved.map((p) => p.id));
+  return [...saved, ...PRODUCTS.filter((p) => !ids.has(p.id))];
+};
+
+const loadCategories = () => {
+  const saved = readStore(K.categories, null);
+  if (!Array.isArray(saved)) return CATEGORIES;
+  const names = new Set(saved.map((c) => c.name));
+  return [...saved, ...CATEGORIES.filter((c) => !names.has(c.name))];
+};
+
 const loadSite = () => {
   const saved = readStore(K.site, {});
   return {
@@ -91,8 +105,8 @@ const loadSite = () => {
 export function ShopProvider({ children }) {
   const [cart, setCart] = usePersistent(K.cart, []);
   const [wishlist, setWishlist] = usePersistent(K.wishlist, []);
-  const [products, setProducts] = usePersistent(K.products, PRODUCTS);
-  const [categories, setCategories] = usePersistent(K.categories, CATEGORIES);
+  const [products, setProducts] = usePersistent(K.products, loadProducts);
+  const [categories, setCategories] = usePersistent(K.categories, loadCategories);
   const [site, setSite] = usePersistent(K.site, loadSite);
   const [orders, setOrders] = usePersistent(K.orders, []);
   const [subscribers, setSubscribers] = usePersistent(K.subscribers, []);

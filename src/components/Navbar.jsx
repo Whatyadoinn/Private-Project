@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
-import { BRIDAL_URL } from "../links";
 import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
 
 const LINKS = [
@@ -110,9 +109,12 @@ export default function Navbar() {
                 </li>
               ))}
               <li>
-                <a href={BRIDAL_URL} className="nav-link">
+                <NavLink
+                  to="/collections?cat=Bridal"
+                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+                >
                   Bridal
-                </a>
+                </NavLink>
               </li>
             </ul>
 
@@ -184,7 +186,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }, { to: BRIDAL_URL, label: "Bridal Collection", external: true }].map((l, i) => (
+            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }, { to: "/collections?cat=Bridal", label: "Bridal Collection" }].map((l, i) => (
               <motion.div
                 key={l.to}
                 initial={{ opacity: 0, y: 18 }}

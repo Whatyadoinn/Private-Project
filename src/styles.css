@@ -5104,3 +5104,65 @@ select:focus-visible {
     font-size: 2rem;
   }
 }
+
+/* ============ BRIDAL COLLECTION — wine red band on the main site ============ */
+.band-wine {
+  --ink: #1e0309;
+  --ink-2: #280411;
+  --wine: #52091b;
+  --wine-2: #3a0718;
+  --oxblood: #6e0f24;
+  --oxblood-2: #8a1530;
+  --champagne: #e3d9ce;
+  --ivory: #f2ebe1;
+  --muted: #c9b3a6;
+  position: relative;
+  color: var(--ivory);
+  background-color: #22030c;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(110, 15, 36, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(82, 9, 27, 0.55) 0%, transparent 62%),
+    linear-gradient(180deg, #2a0512 0%, #20030b 55%, #1e0309 100%);
+  border-top: 1px solid rgba(181, 154, 118, 0.4);
+  border-bottom: 1px solid rgba(181, 154, 118, 0.4);
+}
+.band-wine .section-title em {
+  color: var(--gold-2);
+}
+.band-wine .p-card {
+  background: linear-gradient(180deg, rgba(82, 9, 27, 0.55) 0%, rgba(38, 4, 14, 0.75) 100%);
+  border-color: rgba(181, 154, 118, 0.22);
+}
+.band-wine .p-card:hover {
+  border-color: rgba(220, 200, 169, 0.5);
+}
+.band-wine .p-media {
+  background: #2e0714;
+}
+.band-wine .p-media-shade {
+  background: linear-gradient(180deg, transparent 55%, rgba(23, 2, 9, 0.55) 100%);
+}
+.band-wine .p-wish {
+  border-color: rgba(220, 200, 169, 0.35);
+  background: rgba(28, 3, 11, 0.45);
+}
+.band-wine .p-badge.sale {
+  background: #8a1c27;
+  color: #f2ebe1;
+  border-color: rgba(242, 235, 225, 0.4);
+}
+.band-wine .p-ready {
+  background: rgba(28, 3, 11, 0.72);
+  color: #f2ebe1;
+  border-color: rgba(242, 235, 225, 0.35);
+}
+.band-wine .p-quick button {
+  color: #1e0309;
+}
+.band-wine .p-quick button:disabled {
+  background: rgba(23, 2, 9, 0.8);
+  color: var(--muted);
+}
+.band-wine .p-wish.on {
+  color: var(--oxblood);
+}

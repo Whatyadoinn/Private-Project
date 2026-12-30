@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Diamond, Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
-import { BRIDAL_URL } from "../links";
 
 export default function Footer() {
   return (
@@ -51,7 +50,7 @@ export default function Footer() {
                 <Link to="/collections?cat=Rings">Rings</Link>
               </li>
               <li>
-                <a href={BRIDAL_URL}>Bridal Collection</a>
+                <Link to="/collections?cat=Bridal">Bridal Collection</Link>
               </li>
               <li>
                 <Link to="/wishlist">Wishlist</Link>
