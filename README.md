@@ -1,7 +1,7 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-This is the dailywear site. It uses the royal blue, porcelain and gold palette, and sells
+This is the dailywear site. It uses the navy, cream and burnished brass palette, and sells
 everyday pieces.
 
 The bridal collection has its own wine red site. It comes from the `royal-blue`
