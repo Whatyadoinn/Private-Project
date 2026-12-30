@@ -5105,32 +5105,33 @@ select:focus-visible {
   }
 }
 
-/* ============ BRIDAL COLLECTION — Zhuravleva moodboard (deep wine, cream, taupe gold, crimson) ============ */
+/* ============ BRIDAL COLLECTION — Zhuravleva velvet moodboard (dark wine, sand cream, antique gold, berry accent) ============ */
 .band-wine {
-  --cream: #e4d9d1;
-  --cream-deep: #d2c0ba;
-  --ink-warm: #2c0009;
-  --muted-warm: #6b5a55;
-  --ink: #210006;
-  --ink-2: #2c0009;
-  --wine: #450614;
-  --wine-2: #390412;
-  --oxblood: #5a0a1c;
-  --oxblood-2: #8d0a26;
+  --cream: #e8d2b7;
+  --cream-deep: #c9b298;
+  --ink-warm: #24010c;
+  --muted-warm: #6b5745;
+  --ink: #1f0009;
+  --ink-2: #24010c;
+  --wine: #3d0514;
+  --wine-2: #2d0310;
+  --oxblood: #51081a;
+  --oxblood-2: #7c0c26;
   --gold: #ab8c6a;
   --gold-2: #b9997a;
-  --gold-light: #d8c2a6;
+  --gold-light: #d3b896;
   --gold-bright: #ecdfcd;
-  --champagne: #d2c0ba;
-  --ivory: #f0e7e0;
-  --muted: #c9b5a8;
+  --champagne: #d3b896;
+  --ivory: #f2e5d4;
+  --muted: #cdb79f;
   position: relative;
   color: var(--ivory);
-  background-color: #2d0210;
+  background-color: #24010c;
   background-image:
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(82, 9, 25, 0.6) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(69, 6, 20, 0.65) 0%, transparent 62%),
-    linear-gradient(180deg, #2d0210 0%, #450614 45%, #2c0009 100%);
+    radial-gradient(ellipse 70% 80% at 76% 6%, rgba(94, 14, 32, 0.78) 0%, transparent 66%),
+    radial-gradient(ellipse 55% 65% at 0% 35%, rgba(62, 8, 23, 0.7) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(69, 6, 20, 0.6) 0%, transparent 62%),
+    linear-gradient(180deg, #2d0310 0%, #3f0515 45%, #24010c 100%);
   border-top: 1px solid rgba(171, 140, 106, 0.45);
   border-bottom: 1px solid rgba(171, 140, 106, 0.45);
 }
@@ -5138,37 +5139,37 @@ select:focus-visible {
   color: var(--gold-2);
 }
 .band-wine .p-card {
-  background: linear-gradient(180deg, rgba(69, 6, 20, 0.6) 0%, rgba(44, 0, 9, 0.8) 100%);
-  border-color: rgba(171, 140, 106, 0.24);
+  background: linear-gradient(180deg, rgba(61, 5, 20, 0.68) 0%, rgba(36, 1, 12, 0.85) 100%);
+  border-color: rgba(171, 140, 106, 0.26);
 }
 .band-wine .p-card:hover {
-  border-color: rgba(216, 194, 166, 0.5);
+  border-color: rgba(211, 184, 150, 0.55);
 }
 .band-wine .p-media {
-  background: #2c0009;
+  background: #24010c;
 }
 .band-wine .p-media-shade {
-  background: linear-gradient(180deg, transparent 55%, rgba(33, 0, 6, 0.55) 100%);
+  background: linear-gradient(180deg, transparent 55%, rgba(36, 1, 12, 0.6) 100%);
 }
 .band-wine .p-wish {
-  border-color: rgba(216, 194, 166, 0.35);
-  background: rgba(33, 0, 6, 0.45);
+  border-color: rgba(211, 184, 150, 0.35);
+  background: rgba(36, 1, 12, 0.5);
 }
 .band-wine .p-badge.sale {
-  background: #8d0a26;
-  color: #f0e7e0;
-  border-color: rgba(240, 231, 224, 0.4);
+  background: #7c0c26;
+  color: #f2e5d4;
+  border-color: rgba(242, 229, 212, 0.4);
 }
 .band-wine .p-ready {
-  background: rgba(33, 0, 6, 0.72);
-  color: #f0e7e0;
-  border-color: rgba(240, 231, 224, 0.35);
+  background: rgba(36, 1, 12, 0.75);
+  color: #f2e5d4;
+  border-color: rgba(242, 229, 212, 0.35);
 }
 .band-wine .p-quick button {
-  color: #210006;
+  color: #24010c;
 }
 .band-wine .p-quick button:disabled {
-  background: rgba(33, 0, 6, 0.8);
+  background: rgba(36, 1, 12, 0.82);
   color: var(--muted);
 }
 .band-wine .p-wish.on {
@@ -5179,36 +5180,36 @@ select:focus-visible {
   border-bottom: 0;
 }
 .band-wine .band-ivory {
-  background-color: #d9cbc3;
+  background-color: #c9b298;
   background-image:
-    radial-gradient(ellipse 75% 55% at 8% 0%, rgba(255, 250, 245, 0.9) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(174, 144, 109, 0.35) 0%, transparent 60%),
-    linear-gradient(180deg, #e4d9d1 0%, #d2c0ba 100%);
+    radial-gradient(ellipse 75% 55% at 10% 0%, rgba(255, 238, 216, 0.75) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(164, 133, 100, 0.45) 0%, transparent 60%),
+    linear-gradient(180deg, #e8d2b7 0%, #d3bda1 52%, #c4af97 100%);
   border-top: 1px solid rgba(171, 140, 106, 0.45);
   border-bottom: 1px solid rgba(171, 140, 106, 0.45);
 }
 .band-wine .band-ivory .section-title em,
 .band-wine .band-ivory .page-head h1 em {
-  color: #8d0a26;
+  color: #7c0c26;
 }
 .band-wine .band-ivory .section-sub,
 .band-wine .band-ivory .page-head p,
 .band-wine .band-ivory .crumb {
-  color: #6b5a55;
+  color: #6b5745;
 }
 .band-wine .search-box,
 .band-wine .select {
-  background: rgba(33, 0, 6, 0.45);
+  background: rgba(36, 1, 12, 0.45);
 }
 .band-wine .search-box input::placeholder {
-  color: rgba(201, 181, 168, 0.75);
+  color: rgba(205, 183, 159, 0.75);
 }
 .band-wine .chip.active {
-  color: #210006;
+  color: #24010c;
 }
 .band-wine .pdp-media-main {
-  background: #2c0009;
-  border-color: rgba(171, 140, 106, 0.24);
+  background: #24010c;
+  border-color: rgba(171, 140, 106, 0.26);
 }
 
 /* ============ BRAND LOGOS — blue mark on the navy site, red crest on the wine bridal views ============ */
