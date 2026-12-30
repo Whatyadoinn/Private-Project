@@ -3,7 +3,9 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useShop } from "../store";
 import { formatINR } from "../data/products";
-import { Diamond, Search, Heart, Bag, User, ArrowRight } from "./icons";
+import { Search, Heart, Bag, User, ArrowRight } from "./icons";
+
+const LOGO_MARK = `${import.meta.env.BASE_URL}images/logo-mark-blue.png`;
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -94,7 +96,7 @@ export default function Navbar() {
         <nav className={`nav ${solid ? "scrolled" : ""}`} aria-label="Main">
           <div className="nav-inner">
             <Link to="/" className="brand" aria-label="ZARMAHÉ home">
-              <Diamond />
+              <img className="brand-mark" src={LOGO_MARK} alt="" />
               <span>
                 ZARMAH<em>É</em>
               </span>

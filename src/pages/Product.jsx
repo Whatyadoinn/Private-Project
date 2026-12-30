@@ -71,6 +71,13 @@ export default function Product() {
   return (
     <div className={`page ${isBridal ? "band-wine page-wine" : ""}`}>
       <div className="container">
+        {isBridal && (
+          <img
+            className="bridal-crest bridal-crest--pdp"
+            src={`${import.meta.env.BASE_URL}images/logo-red.png`}
+            alt="ZARMAHÉ Jewellery"
+          />
+        )}
         <div className="crumb" style={{ justifyContent: "flex-start" }}>
           <Link to="/">Home</Link>
           <i>✦</i>

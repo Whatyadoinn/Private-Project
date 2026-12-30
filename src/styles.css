@@ -5210,3 +5210,34 @@ select:focus-visible {
   background: #2c0009;
   border-color: rgba(171, 140, 106, 0.24);
 }
+
+/* ============ BRAND LOGOS — blue mark on the navy site, red crest on the wine bridal views ============ */
+.brand .brand-mark {
+  height: 40px;
+  width: auto;
+  flex: none;
+  display: block;
+  filter: brightness(1.35) saturate(1.1);
+}
+.bridal-crest {
+  display: block;
+  width: clamp(140px, 16vw, 190px);
+  height: auto;
+  margin: 0 auto 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(171, 140, 106, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.bridal-crest--head {
+  width: clamp(120px, 13vw, 160px);
+  margin-bottom: 24px;
+}
+.bridal-crest--pdp {
+  width: clamp(120px, 13vw, 160px);
+  margin: 28px auto 26px;
+}
+@media (max-width: 600px) {
+  .brand .brand-mark {
+    height: 28px;
+  }
+}

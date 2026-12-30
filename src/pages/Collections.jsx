@@ -85,6 +85,13 @@ export default function Collections() {
       <div className="band-ivory page-head-band">
         <div className="container">
           <div className="page-head">
+            {isBridal && (
+              <img
+                className="bridal-crest bridal-crest--head"
+                src={`${import.meta.env.BASE_URL}images/logo-red.png`}
+                alt="ZARMAHÉ Jewellery"
+              />
+            )}
             <div className="crumb">
               <Link to="/">Home</Link>
               <i>✦</i>

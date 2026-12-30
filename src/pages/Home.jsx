@@ -307,6 +307,12 @@ export default function Home() {
       <section className="section band-wine bridal-home" id="bridal">
         <div className="container">
           <Reveal>
+            <img
+              className="bridal-crest"
+              src={`${import.meta.env.BASE_URL}images/logo-red.png`}
+              alt="ZARMAHÉ Jewellery"
+              loading="lazy"
+            />
             <div className="section-head">
               <div className="eyebrow">Inside the Main Store</div>
               <h2 className="section-title">

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { Diamond, Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
+import { Instagram, Facebook, Pinterest, Mail, Phone, Pin } from "./icons";
+
+const LOGO_MARK = `${import.meta.env.BASE_URL}images/logo-mark-blue.png`;
 
 export default function Footer() {
   return (
@@ -8,7 +10,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <Diamond />
+              <img className="brand-mark" src={LOGO_MARK} alt="" />
               <span>
                 ZARMAH<em>É</em>
               </span>
