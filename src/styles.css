@@ -5157,3 +5157,17 @@ select:focus-visible {
     font-size: 2rem;
   }
 }
+
+/* ============ BRAND LOGO — red mark on the wine bridal site ============ */
+.brand .brand-mark {
+  height: 40px;
+  width: auto;
+  flex: none;
+  display: block;
+  filter: brightness(1.35) saturate(1.1);
+}
+@media (max-width: 600px) {
+  .brand .brand-mark {
+    height: 28px;
+  }
+}
