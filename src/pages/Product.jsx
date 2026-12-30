@@ -50,6 +50,7 @@ export default function Product() {
   const soldOut = stock <= 0;
   const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : null;
   const specs = Array.isArray(product.specs) ? product.specs : [];
+  const isBridal = product.category === "Bridal";
 
   const accordion = [
     { title: "Details", body: product.description },
@@ -68,7 +69,7 @@ export default function Product() {
   ];
 
   return (
-    <div className="page">
+    <div className={`page ${isBridal ? "band-wine page-wine" : ""}`}>
       <div className="container">
         <div className="crumb" style={{ justifyContent: "flex-start" }}>
           <Link to="/">Home</Link>

@@ -78,9 +78,10 @@ export default function Collections() {
   };
 
   const countFor = (name) => products.filter((p) => p.category === name).length;
+  const isBridal = category === "Bridal";
 
   return (
-    <div className="page">
+    <div className={`page ${isBridal ? "band-wine page-wine" : ""}`}>
       <div className="band-ivory page-head-band">
         <div className="container">
           <div className="page-head">
