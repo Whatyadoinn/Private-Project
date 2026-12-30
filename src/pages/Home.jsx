@@ -293,7 +293,7 @@ export default function Home() {
             Made for your <em>biggest day</em>
           </h2>
           <p className="section-sub" style={{ marginBottom: 30 }}>
-            Kundan, polki, chooda and tikka now live on their own royal blue site. Step in for the full bridal
+            Kundan, polki, chooda and tikka now live on their own wine red site. Step in for the full bridal
             collection.
           </p>
           <a href={BRIDAL_URL} className="btn btn-outline">

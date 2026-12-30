@@ -1,10 +1,10 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-This is the dailywear site. It uses the oxblood, gold and ivory palette, and sells
+This is the dailywear site. It uses the royal blue, porcelain and gold palette, and sells
 everyday pieces.
 
-The bridal collection has its own royal blue site. It comes from the `royal-blue`
+The bridal collection has its own wine red site. It comes from the `royal-blue`
 branch and sells only bridalwear. The main site links to it from the hero, the nav,
 the bridal band and the footer.
 
@@ -85,7 +85,7 @@ Product data starts in `src/data/products.js`, and content starts in `src/data/c
 ## Bridal site link
 
 The bridal buttons point to `./bridal/` by default. That is where the deploy workflow
-puts the royal blue site. Set `VITE_BRIDAL_URL` to use another address, for example
+puts the wine red site. Set `VITE_BRIDAL_URL` to use another address, for example
 `http://127.0.0.1:5182/` in local dev.
 
 ## Deploy
