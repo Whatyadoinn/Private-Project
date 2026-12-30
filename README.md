@@ -1,7 +1,7 @@
 # ZARMAHÉ — Heritage Jewellery Inspired by Punjab
 
 A heritage jewellery shopping site. Built with React, Vite and React Router.
-This is the royal blue bridal edition. It uses a royal blue, porcelain and gold
+This is the wine red bridal edition. It uses a deep wine, soft cream and rose-gold
 palette, and sells only bridalwear. The deploy workflow publishes it in the `bridal/`
 folder of the main site, and the main site links to it. This site links back to the
 main dailywear site from the nav, the hero, the home band and the footer.
