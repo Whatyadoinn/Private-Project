@@ -2918,7 +2918,7 @@ p {
   background-position: center;
 }
 .heritage .hero-overlay {
-  background: linear-gradient(180deg, rgba(28,3,11,0.78) 0%, rgba(28,3,11,0.62) 50%, rgba(28,3,11,0.86) 100%);
+  background: linear-gradient(180deg, rgba(45,2,16,0.86) 0%, rgba(69,6,20,0.72) 50%, rgba(45,2,16,0.9) 100%);
 }
 .heritage-content {
   position: relative;
@@ -2930,7 +2930,7 @@ p {
   max-width: 540px;
   margin-left: auto;
   margin-right: auto;
-  color: rgba(242,235,225,0.82);
+  color: rgba(240,231,224,0.82);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5105,104 +5105,108 @@ select:focus-visible {
   }
 }
 
-/* ============ BRIDAL COLLECTION — wine red band on the main site ============ */
+/* ============ BRIDAL COLLECTION — Zhuravleva moodboard (deep wine, cream, taupe gold, crimson) ============ */
 .band-wine {
-  --cream: #f2e5d4;
-  --cream-deep: #eedcc7;
-  --ink-warm: #1e0309;
-  --muted-warm: #6f5752;
-  --ink: #1e0309;
-  --ink-2: #280411;
-  --wine: #52091b;
-  --wine-2: #3a0718;
-  --oxblood: #6e0f24;
-  --oxblood-2: #8a1530;
-  --champagne: #e3d9ce;
-  --ivory: #f2ebe1;
-  --muted: #c9b3a6;
+  --cream: #e4d9d1;
+  --cream-deep: #d2c0ba;
+  --ink-warm: #2c0009;
+  --muted-warm: #6b5a55;
+  --ink: #210006;
+  --ink-2: #2c0009;
+  --wine: #450614;
+  --wine-2: #390412;
+  --oxblood: #5a0a1c;
+  --oxblood-2: #8d0a26;
+  --gold: #ab8c6a;
+  --gold-2: #b9997a;
+  --gold-light: #d8c2a6;
+  --gold-bright: #ecdfcd;
+  --champagne: #d2c0ba;
+  --ivory: #f0e7e0;
+  --muted: #c9b5a8;
   position: relative;
   color: var(--ivory);
-  background-color: #22030c;
+  background-color: #2d0210;
   background-image:
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(110, 15, 36, 0.5) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(82, 9, 27, 0.55) 0%, transparent 62%),
-    linear-gradient(180deg, #2a0512 0%, #20030b 55%, #1e0309 100%);
-  border-top: 1px solid rgba(181, 154, 118, 0.4);
-  border-bottom: 1px solid rgba(181, 154, 118, 0.4);
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(82, 9, 25, 0.6) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(69, 6, 20, 0.65) 0%, transparent 62%),
+    linear-gradient(180deg, #2d0210 0%, #450614 45%, #2c0009 100%);
+  border-top: 1px solid rgba(171, 140, 106, 0.45);
+  border-bottom: 1px solid rgba(171, 140, 106, 0.45);
 }
 .band-wine .section-title em {
   color: var(--gold-2);
 }
 .band-wine .p-card {
-  background: linear-gradient(180deg, rgba(82, 9, 27, 0.55) 0%, rgba(38, 4, 14, 0.75) 100%);
-  border-color: rgba(181, 154, 118, 0.22);
+  background: linear-gradient(180deg, rgba(69, 6, 20, 0.6) 0%, rgba(44, 0, 9, 0.8) 100%);
+  border-color: rgba(171, 140, 106, 0.24);
 }
 .band-wine .p-card:hover {
-  border-color: rgba(220, 200, 169, 0.5);
+  border-color: rgba(216, 194, 166, 0.5);
 }
 .band-wine .p-media {
-  background: #2e0714;
+  background: #2c0009;
 }
 .band-wine .p-media-shade {
-  background: linear-gradient(180deg, transparent 55%, rgba(23, 2, 9, 0.55) 100%);
+  background: linear-gradient(180deg, transparent 55%, rgba(33, 0, 6, 0.55) 100%);
 }
 .band-wine .p-wish {
-  border-color: rgba(220, 200, 169, 0.35);
-  background: rgba(28, 3, 11, 0.45);
+  border-color: rgba(216, 194, 166, 0.35);
+  background: rgba(33, 0, 6, 0.45);
 }
 .band-wine .p-badge.sale {
-  background: #8a1c27;
-  color: #f2ebe1;
-  border-color: rgba(242, 235, 225, 0.4);
+  background: #8d0a26;
+  color: #f0e7e0;
+  border-color: rgba(240, 231, 224, 0.4);
 }
 .band-wine .p-ready {
-  background: rgba(28, 3, 11, 0.72);
-  color: #f2ebe1;
-  border-color: rgba(242, 235, 225, 0.35);
+  background: rgba(33, 0, 6, 0.72);
+  color: #f0e7e0;
+  border-color: rgba(240, 231, 224, 0.35);
 }
 .band-wine .p-quick button {
-  color: #1e0309;
+  color: #210006;
 }
 .band-wine .p-quick button:disabled {
-  background: rgba(23, 2, 9, 0.8);
+  background: rgba(33, 0, 6, 0.8);
   color: var(--muted);
 }
 .band-wine .p-wish.on {
-  color: var(--oxblood);
+  color: var(--ink-2);
 }
 .band-wine.page-wine {
   border-top: 0;
   border-bottom: 0;
 }
 .band-wine .band-ivory {
-  background-color: #f2e5d4;
+  background-color: #d9cbc3;
   background-image:
-    radial-gradient(ellipse 75% 55% at 8% 0%, rgba(255, 252, 246, 0.95) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(198, 146, 112, 0.24) 0%, transparent 60%),
-    linear-gradient(180deg, #f6ecdf 0%, #eedcc7 100%);
-  border-top: 1px solid rgba(181, 154, 118, 0.4);
-  border-bottom: 1px solid rgba(181, 154, 118, 0.4);
+    radial-gradient(ellipse 75% 55% at 8% 0%, rgba(255, 250, 245, 0.9) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(174, 144, 109, 0.35) 0%, transparent 60%),
+    linear-gradient(180deg, #e4d9d1 0%, #d2c0ba 100%);
+  border-top: 1px solid rgba(171, 140, 106, 0.45);
+  border-bottom: 1px solid rgba(171, 140, 106, 0.45);
 }
 .band-wine .band-ivory .section-title em,
 .band-wine .band-ivory .page-head h1 em {
-  color: #8a1c27;
+  color: #8d0a26;
 }
 .band-wine .band-ivory .section-sub,
 .band-wine .band-ivory .page-head p,
 .band-wine .band-ivory .crumb {
-  color: #6f5752;
+  color: #6b5a55;
 }
 .band-wine .search-box,
 .band-wine .select {
-  background: rgba(28, 3, 11, 0.45);
+  background: rgba(33, 0, 6, 0.45);
 }
 .band-wine .search-box input::placeholder {
-  color: rgba(201, 179, 166, 0.75);
+  color: rgba(201, 181, 168, 0.75);
 }
 .band-wine .chip.active {
-  color: #1e0309;
+  color: #210006;
 }
 .band-wine .pdp-media-main {
-  background: #2e0714;
-  border-color: rgba(181, 154, 118, 0.22);
+  background: #2c0009;
+  border-color: rgba(171, 140, 106, 0.24);
 }
