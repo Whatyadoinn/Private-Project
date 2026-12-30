@@ -9,6 +9,7 @@ import CookieBanner from "./components/CookieBanner";
 import Home from "./pages/Home";
 
 const Collections = lazy(() => import("./pages/Collections"));
+const Bridal = lazy(() => import("./pages/Bridal"));
 const Product = lazy(() => import("./pages/Product"));
 const About = lazy(() => import("./pages/About"));
 const Legal = lazy(() => import("./pages/Legal"));
@@ -49,6 +50,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/collections" element={<Collections />} />
+          <Route path="/bridal" element={<Bridal />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/about" element={<About />} />
           <Route path="/legal" element={<Legal />} />

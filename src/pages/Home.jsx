@@ -75,7 +75,7 @@ export default function Home() {
               <Link to="/collections" className="btn btn-gold">
                 Shop Dailywear
               </Link>
-              <Link to="/collections?cat=Bridal" className="btn btn-outline">
+              <Link to="/bridal" className="btn btn-outline">
                 Bridal Collection
               </Link>
             </motion.div>
@@ -126,7 +126,11 @@ export default function Home() {
           <div className="cat-grid cat-grid-arch">
             {categories.map((cat, i) => (
               <Reveal key={cat.name} delay={i * 90}>
-                <Link to={`/collections?cat=${cat.name}`} className="cat-arch" aria-label={`Shop ${cat.name}`}>
+                <Link
+                  to={cat.name === "Bridal" ? "/bridal" : `/collections?cat=${cat.name}`}
+                  className="cat-arch"
+                  aria-label={`Shop ${cat.name}`}
+                >
                   <span className="cat-arch-media">
                     <img src={cat.image} alt={cat.name} loading="lazy" />
                     <span className="cat-arch-index">{String(i + 1).padStart(2, "0")}</span>
@@ -297,7 +301,7 @@ export default function Home() {
           <p className="section-sub" style={{ marginBottom: 30 }}>
             Kundan, polki, chooda and tikka — the full bridal collection now sits right here on the main site.
           </p>
-          <Link to="/collections?cat=Bridal" className="btn btn-outline">
+          <Link to="/bridal" className="btn btn-outline">
             Explore the Bridal Collection
           </Link>
         </Reveal>
@@ -332,7 +336,7 @@ export default function Home() {
             ))}
           </div>
           <div className="section-foot">
-            <Link to="/collections?cat=Bridal" className="link-arrow">
+            <Link to="/bridal" className="link-arrow">
               View all {bridal.length} bridal pieces <ArrowRight style={{ width: 15, height: 15 }} />
             </Link>
           </div>

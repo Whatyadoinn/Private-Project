@@ -52,7 +52,7 @@ export default function Footer() {
                 <Link to="/collections?cat=Rings">Rings</Link>
               </li>
               <li>
-                <Link to="/collections?cat=Bridal">Bridal Collection</Link>
+                <Link to="/bridal">Bridal Collection</Link>
               </li>
               <li>
                 <Link to="/wishlist">Wishlist</Link>

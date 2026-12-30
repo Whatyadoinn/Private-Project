@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import ProductCard from "../components/ProductCard";
 import { useShop } from "../store";
@@ -23,7 +23,7 @@ const SORTS = [
 
 export default function Collections() {
   const { products, categories } = useShop();
-  const categoryNames = categories.map((c) => c.name);
+  const categoryNames = categories.map((c) => c.name).filter((name) => name !== "Bridal");
   const [params, setParams] = useSearchParams();
   const rawCategory = params.get("cat");
   const category = categoryNames.includes(rawCategory) ? rawCategory : "All";
@@ -78,20 +78,15 @@ export default function Collections() {
   };
 
   const countFor = (name) => products.filter((p) => p.category === name).length;
-  const isBridal = category === "Bridal";
+
+  // The bridal collection has its own page. Send old links there.
+  if (rawCategory === "Bridal") return <Navigate to="/bridal" replace />;
 
   return (
-    <div className={`page ${isBridal ? "band-wine page-wine" : ""}`}>
+    <div className="page">
       <div className="band-ivory page-head-band">
         <div className="container">
           <div className="page-head">
-            {isBridal && (
-              <img
-                className="bridal-crest bridal-crest--head"
-                src={`${import.meta.env.BASE_URL}images/logo-red.png`}
-                alt="ZARMAHÉ Jewellery"
-              />
-            )}
             <div className="crumb">
               <Link to="/">Home</Link>
               <i>✦</i>

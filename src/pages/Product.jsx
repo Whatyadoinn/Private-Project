@@ -81,7 +81,7 @@ export default function Product() {
         <div className="crumb" style={{ justifyContent: "flex-start" }}>
           <Link to="/">Home</Link>
           <i>✦</i>
-          <Link to="/collections">{product.category}</Link>
+          <Link to={isBridal ? "/bridal" : "/collections"}>{product.category}</Link>
           <i>✦</i>
           <span>{product.name}</span>
         </div>
@@ -274,8 +274,8 @@ export default function Product() {
               ))}
             </div>
             <div className="section-foot">
-              <Link to="/collections" className="link-arrow">
-                Browse all pieces <ArrowRight style={{ width: 15, height: 15 }} />
+              <Link to={isBridal ? "/bridal" : "/collections"} className="link-arrow">
+                {isBridal ? "Browse all bridal pieces" : "Browse all pieces"} <ArrowRight style={{ width: 15, height: 15 }} />
               </Link>
             </div>
           </section>

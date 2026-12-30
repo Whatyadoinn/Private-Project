@@ -11,6 +11,7 @@ const LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/collections", label: "Collections" },
   { to: "/about", label: "About" },
+  { to: "/bridal", label: "Bridal" },
 ];
 
 export default function Navbar() {
@@ -110,14 +111,6 @@ export default function Navbar() {
                   </NavLink>
                 </li>
               ))}
-              <li>
-                <NavLink
-                  to="/collections?cat=Bridal"
-                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
-                >
-                  Bridal
-                </NavLink>
-              </li>
             </ul>
 
             <div className="nav-actions">
@@ -188,7 +181,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }, { to: "/collections?cat=Bridal", label: "Bridal Collection" }].map((l, i) => (
+            {[...LINKS, { to: "/wishlist", label: "Wishlist" }, { to: "/account", label: account ? "My Account" : "Sign In" }].map((l, i) => (
               <motion.div
                 key={l.to}
                 initial={{ opacity: 0, y: 18 }}
